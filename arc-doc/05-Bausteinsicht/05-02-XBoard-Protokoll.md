@@ -1,43 +1,38 @@
-# XBoard-Protokoll
+# XBoard Protocol
 
-## 5.2 XBoard-Protokoll (Blackbox)
+## 5.2 XBoard Protocol (Black Box)
 
-### Zweck/Verantwortlichkeit
+### Purpose and responsibilities
 
-Dieses Subsystem realisiert die Kommunikation mit einem Client (z.B. einer grafischen Oberfläche) mit Hilfe des textbasierten XBoard-Protokolls ([→ Entscheidung 9.1](../09-Entscheidungen/09-01-Anbindung.md)).
-Das Subsystem liest Befehle über die Standardeingabe ein, prüft sie gegen die Spielregeln und setzt sie für die Engine um.
-Antworten der Engine (insbesondere ihre Züge) werden vom Subsystem als Ereignisse entgegengenommen, gemäß Protokoll formatiert und über die Standardausgabe zurückgesendet.
-Das Subsystem treibt somit das ganze Spielgeschehen. Es enthält auch die main-Methode.
+This subsystem implements communication with a client (e.g. a graphical frontend) using the text-based XBoard protocol ([→ Decision 9.1](../09-Entscheidungen/09-01-Anbindung.md)).
 
-### Schnittstellen
+It reads commands from standard input, validates them against the game rules, and passes them to the engine. The subsystem receives the engine's responses (especially its moves) as events, formats them according to the protocol, and sends them back through standard output. It therefore drives the entire game and also contains the `main` method.
 
-Das Subsystem stellt seine Funktionalität über die Java-Klassen *de.dokchess.xboard.XBoard* und *de.dokchess.xboard.Main* bereit:
+### Interfaces
 
-![Klassen XBoard und Main](../images/Abb09_09_Schnittstellen_Xboard.png)
-*Bild: Klassen XBoard und Main*
+The subsystem exposes its functionality through the Java classes *de.dokchess.xboard.XBoard* and *de.dokchess.xboard.Main*:
 
----
+![XBoard and Main classes](../images/Abb09_09_Schnittstellen_Xboard.png)
+*Figure: XBoard and Main classes*
 
-| Methode | Kurzbeschreibung |
+| Method | Brief description |
 | --- | --- |
-| setEingabe | Setzt die Protokoll-Eingabe per Dependency Injection ([→ Konzept 8.1](../08-Konzepte/08-01-Abhaengigkeiten.md)). Typischerweise ist das die Standardeingabe (stdin), automatische Tests z.B. verwenden eine andere Quelle. |
-| setAusgabe | Setzt die Protokoll-Ausgabe. Typischerweise ist das die Standardausgabe (stdout), automatische Tests verwenden eine andere Senke. |
-| setSpielregeln | Setzt eine Implementierung der Spielregeln, [→ 5.3 Spielregeln (Blackbox)](05-03-Spielregeln.md) |
-| setEngine | Setzt eine Implementierung der Engine, [→ 5.4 Engine (Blackbox)](05-04-Engine.md) |
-| spielen | Startet die eigentliche Kommunikation (Eingabe/Verarbeitung/Ausgabe) in einer Endlosschleife, bis zum Beenden-Kommando. |
-| *Tabelle: Methoden der Klasse XBoard* | |
+| `setEingabe` | Sets the protocol input through dependency injection ([→ Concept 8.1](../08-Konzepte/08-01-Abhaengigkeiten.md)). This is typically standard input (`stdin`); automated tests, for example, use a different source. |
+| `setAusgabe` | Sets the protocol output. This is typically standard output (`stdout`); automated tests use a different destination. |
+| `setSpielregeln` | Sets an implementation of the game rules ([→ 5.3 Game Rules (Black Box)](05-03-Spielregeln.md)). |
+| `setEngine` | Sets an implementation of the engine ([→ 5.4 Engine (Black Box)](05-04-Engine.md)). |
+| `spielen` | Starts the communication loop (input, processing, output), which continues until the quit command. |
+| *Table: Methods of the XBoard class* | |
 
-### Ablageort / Datei
+### Location / files
 
-Die Implementierung liegt unterhalb der Pakete *de.dokchess.xboard…*
+The implementation is in the *de.dokchess.xboard…* packages.
 
-### Offene Punkte
+### Open issues
 
-Die Implementierung des Protokolls ist unvollständig.
-Sie reicht aber für die an DokChess gestellten Anforderungen aus.
-Insbesondere werden folgende Features nicht unterstützt:
+The protocol implementation is incomplete, but it meets DokChess's requirements. In particular, it does not support:
 
-- Zeitkontrolle
-- Permanent Brain (Denken, auch während die andere Seite denkt)
-- Remis-Angebote und Aufgabe der anderen Seite
-- Schach-Varianten (alternative Regeln, z.B. Schach960)
+- Time control
+- Permanent brain (thinking while the other side is thinking)
+- Draw offers and resignation by the other side
+- Chess variants (alternative rules, e.g. Chess960)

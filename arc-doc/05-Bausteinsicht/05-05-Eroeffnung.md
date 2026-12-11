@@ -1,45 +1,38 @@
-# Eröffnung
+# Opening
 
-## 5.5 Eröffnung (Blackbox)
+## 5.5 Opening (Black Box)
 
-### Zweck/Verantwortlichkeit
+### Purpose and responsibilities
 
-Dieses Subsystem stellt Eröffnungsbibliotheken bereit und implementiert das Polyglot Opening Book-Format.
-Bei diesem Format handelt es sich gegenwärtig um das einzig geläufige, das nicht proprietär ist.
-Entsprechende Buchdateien und zugehörige Werkzeuge sind im Internet frei verfügbar.
+This subsystem provides opening books and implements the Polyglot Opening Book format. Currently, this is the only widely used non-proprietary format. The corresponding book files and tools are freely available online.
 
-### Schnittstellen
+### Interfaces
 
-Das Subsystem stellt seine Funktionalität über das Java-Interface *de.dokchess.eroeffnung.Eroeffnungsbibliothek* bereit. Als Implementierung liegt die Klasse *de.dokchess.eroeffnung.polyglot.PolyglotOpeningBook* vor.
+The subsystem exposes its functionality through the Java interface *de.dokchess.eroeffnung.Eroeffnungsbibliothek*. Its implementation is the class *de.dokchess.eroeffnung.polyglot.PolyglotOpeningBook*.
 
-![Schnittstelle Eroeffnungsbibliothek, Implementierung PolyglotOpeningBook](../images/Abb09_12_SchnittstellenEroeffnung.png)
+![Opening book interface and PolyglotOpeningBook implementation](../images/Abb09_12_SchnittstellenEroeffnung.png)
 
----
-
-| Methode | Kurzbeschreibung |
+| Method | Brief description |
 | --- | --- |
-| liefereZug | Liefert zur angegebenen Stellung einen aus der Bibliothek bekannten Zug, oder null |
-| *Tabelle: Methoden der Schnittstelle Eroeffnungsbibliothek* | |
+| `liefereZug` | Returns a move from the book for the given position, or `null` if there is none. |
+| *Table: Methods of the Opening Book interface* | |
 
 ### PolyglotOpeningBook
 
-Die Klasse PolyglotOpeningBook ist ein Adapter zum Polyglot Opening Book-Dateiformat.
-Implementierung der Eroeffnungsbibliothek, die eine Binärdatei im entsprechenden Format einliest und einen Zug zur angegebenen Stellung zurückliefert, falls es einen gibt.
+The *PolyglotOpeningBook* class is an adapter for the Polyglot Opening Book file format. It implements the *Eroeffnungsbibliothek* interface, reads a binary file in that format, and returns a move for the given position if one is available.
 
-| Methode | Kurzbeschreibung |
+| Method | Brief description |
 | --- | --- |
-| PolyglotOpeningBook | Konstruktor, erwartet die einzulesende Datei. |
-| setAuswahlModus | Setzt den Modus zur Auswahl eines Zuges, falls es in der Bibliothek für die Stellung mehr als einen Kandidaten gibt. |
+| `PolyglotOpeningBook` | Constructor that takes the file to read. |
+| `setAuswahlModus` | Sets how to select a move when the book contains multiple candidates for a position. |
 
----
+[Concept 8.2, “Chess Domain Model”](../08-Konzepte/08-02-Domaenenmodell.md) describes the input and return parameters used by the interface (*Move*, *Position*).
 
-[Konzept 8.2 („Schach-Domänenmodell“)](../08-Konzepte/08-02-Domaenenmodell.md) beschreibt die in der Schnittstelle verwendeten Aufruf- und Rückgabeparameter (*Zug*, *Stellung*).
+### Location / files
 
-### Ablageort / Datei
+The Polyglot Opening Book implementation, unit tests, and test data are in the *de.dokchess.eroeffnung…* packages.
 
-Die Implementierung, Unit-Tests und Testdaten für das Polyglot Opening Book-Fomat liegen unterhalb der Pakete *de.dokchess.eroeffnung…*
+### Open issues
 
-### Offene Punkte
-
-- Die Möglichkeiten zur Auswahl eines Zuges aus der Eröffnungsbibliothek im Fall von mehreren Kandidaten sind beschränkt (der erste, der am häufigsten gespielte, per Zufall).
-- Die Implementierung kann nicht mit mehreren Bibliotheksdateien zur gleichen Zeit umgehen – sie also nicht mischen – um das Wissen zu vereinen.
+- The available methods for selecting a move when the opening book contains multiple candidates are limited: first move, most frequently played move, or random move.
+- The implementation cannot use multiple book files at the same time and combine their knowledge.

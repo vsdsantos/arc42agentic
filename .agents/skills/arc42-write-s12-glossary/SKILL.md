@@ -1,110 +1,43 @@
 ---
 name: arc42-write-s12-glossary
-description: "Schreibt arc42 Sektion 12 (Glossar): Begriffsdefinitionen, Terminologie, Domänenbegriffe, technische Begriffe, Übersetzungstabellen. Use when: Sektion 12 schreiben, Glossar, Glossary, Begriffe, Definitionen, Terminologie dokumentieren."
+description: "Writes arc42 Section 12 (Glossary): domain and technical terms, definitions, and optional translations."
 ---
 
-# arc42 Sektion 12: Glossar schreiben
+# Write arc42 Section 12: Glossary
 
-## Zweck
+## Purpose
 
-Die wichtigsten Domänen- und Fachbegriffe, die Stakeholder kennen sollten, wenn sie über die Architektur des Systems diskutieren. Optional auch Übersetzungstabellen bei mehrsprachigen Umgebungen.
+Define the key domain and technical terms stakeholders need when discussing the architecture. Add translations where a multilingual environment requires them.
 
-## Dateistruktur
+## Files
 
-```
-12-Glossar/
-└── 12-01-Begriffe.md
-```
+Use `12-Glossar/12-01-Begriffe.md`; split into domain terms, technical terms, or abbreviations only when the glossary is extensive.
 
-Optional bei umfangreichem Glossar:
+## Questions for the user
 
-```
-12-Glossar/
-├── 12-01-Domaenenbegriffe.md
-├── 12-02-Technische-Begriffe.md
-└── 12-03-Abkuerzungen.md
-```
+Ask which domain terms are essential, which terms are interpreted differently, which abbreviations need expansion, whether translations are needed, which synonyms should be standardized, and which technical terms need explanation for non-technical stakeholders.
 
-## Interaktive Fragen an den User
+## Codebase analysis
 
-1. **Welche Fachbegriffe aus der Domäne sind für das Verständnis des Systems wichtig?**
-2. **Gibt es Begriffe, die im Team unterschiedlich verstanden werden?**
-3. **Gibt es Abkürzungen, die erklärt werden müssen?**
-4. **Wird in einer mehrsprachigen Umgebung gearbeitet?** (Dann Übersetzungstabelle nötig)
-5. **Gibt es Synonyme, die vereinheitlicht werden sollten?** (z.B. "Auftrag" vs. "Bestellung" vs. "Order")
-6. **Gibt es technische Begriffe, die für nicht-technische Stakeholder erklärt werden müssen?**
-
-## Codebase-Analyse-Hinweise
-
-- **Domänenbegriffe**: Aus Entity-Klassennamen, Enum-Werten, Package-Namen im Domain-Layer
-- **Technische Begriffe**: Aus Framework-spezifischen Konzepten, die im Code referenziert werden
-- **Abkürzungen**: Aus Klassennamen, Variablennamen, Kommentaren
-- **Ubiquitous Language (DDD)**: Aus Value-Objects, Aggregate-Roots, Domain-Events
+Use entity/class names, enum values, domain packages, framework concepts, abbreviations, and domain-driven design value objects/events as sources for candidate terms. Confirm meaning with the user.
 
 ## Templates
 
-### 12-01-Begriffe.md
-
 ```markdown
-# Glossar
-
-| Begriff | Definition |
-|---------|-----------|
-| <Begriff 1> | <Prägnante Definition im Kontext dieses Systems> |
-| <Begriff 2> | <Definition> |
-| <Abkürzung> | <Ausgeschriebene Form + kurze Erklärung> |
+# Glossary
+| Term | Definition |
+|---|---|
+| <Term> | <Concise definition in this system's context> |
 ```
 
-### Mit Übersetzung
+For multilingual terms, add a translation column. For a large glossary, group domain terms, technical terms, and abbreviations, with synonyms and related terms where useful.
 
-```markdown
-# Glossar
+## Best practices
 
-| Begriff (DE) | Begriff (EN) | Definition |
-|-------------|-------------|-----------|
-| Bestellung | Order | <Definition> |
-| Kunde | Customer | <Definition> |
-| Rechnung | Invoice | <Definition> |
-```
+Use the glossary to establish shared understanding. Keep it concise, focus on domain terminology, resolve synonyms, add translations when needed, and include terms from the Section 8 domain model. Assign a maintainer (e.g. product owner or domain expert).
 
-### Ausführlichere Variante
+## Cross-references
 
-```markdown
-# Glossar
-
-## Domänenbegriffe
-
-| Begriff | Definition | Synonym(e) | Verwandte Begriffe |
-|---------|-----------|------------|-------------------|
-| <Begriff> | <Definition> | <ggf. Alternativbezeichnungen> | <Verwandte Begriffe> |
-
-## Technische Begriffe
-
-| Begriff | Definition | Kontext |
-|---------|-----------|---------|
-| <Tech-Begriff> | <Definition> | <Wo wird das im System verwendet?> |
-
-## Abkürzungen
-
-| Abkürzung | Bedeutung |
-|-----------|-----------|
-| ADR | Architecture Decision Record |
-| API | Application Programming Interface |
-```
-
-## Best Practices (aus arc42-Tipps)
-
-- **Glossar ernst nehmen**: Es sichert ein gemeinsames Verständnis im Team
-- **Tabellenformat**: Einfache Tabelle mit Begriff + Definition ist am effektivsten
-- **Kompakt halten**: Keine trivialen oder allgemein bekannten Begriffe aufnehmen
-- **Domäne fokussieren**: Primär Domänenbegriffe, nicht allgemeine IT-Begriffe
-- **Synonyme klären**: Wenn verschiedene Stakeholder verschiedene Begriffe verwenden
-- **Übersetzungen hinzufügen**: Bei internationalen Teams oder Offshore-Entwicklung
-- **Mit Domänenmodell kombinieren**: Begriffe aus dem Domänenmodell (S8) gehören ins Glossar
-- **Verantwortung zuweisen**: Product Owner oder fachlicher Ansprechpartner sollte das Glossar pflegen
-
-## Querverweise
-
-- ← **Sektion 8** (Konzepte): Domänenmodell-Begriffe ins Glossar aufnehmen
-- ← **Sektion 1** (Einführung): Fachbegriffe aus der Aufgabenstellung
-- ← **Alle Sektionen**: Jeder in der Dokumentation verwendete spezifische Begriff sollte im Glossar stehen
+- **Section 8:** Add domain-model terms.
+- **Section 1:** Capture domain terminology from the requirements overview.
+- **All sections:** Include specialized terms used throughout the documentation.

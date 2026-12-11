@@ -1,32 +1,31 @@
-# Lizenz
+# License
 
 ## CC BY-NC-SA 4.0
 
-**Creative Commons Namensnennung – Nicht kommerziell – Weitergabe unter gleichen Bedingungen 4.0 International**
+**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International**
 
-Lizenzgeber: Stefan Zörner, [dokchess.de](https://www.dokchess.de/)
-
----
-
-### Sie dürfen:
-
-- **Teilen** — das Material in jedwedem Format oder Medium vervielfältigen und weiterverbreiten.
-- **Bearbeiten** — das Material remixen, verändern und darauf aufbauen.
-
-Der Lizenzgeber kann diese Freiheiten nicht widerrufen, solange Sie sich an die Lizenzbedingungen halten.
-
-### Unter folgenden Bedingungen:
-
-- **Namensnennung** — Sie müssen angemessene Urheber- und Rechteangaben machen, einen Link zur Lizenz beifügen und angeben, ob Änderungen vorgenommen wurden. Diese Angaben dürfen in jeder angemessenen Art und Weise gemacht werden, allerdings nicht so, dass der Eindruck entsteht, der Lizenzgeber unterstütze gerade Sie oder Ihre Nutzung besonders.
-- **Nicht kommerziell** — Sie dürfen das Material nicht für kommerzielle Zwecke nutzen.
-- **Weitergabe unter gleichen Bedingungen** — Wenn Sie das Material remixen, verändern oder anderweitig direkt darauf aufbauen, dürfen Sie Ihre Beiträge nur unter derselben Lizenz wie das Original verbreiten.
-- **Keine weiteren Einschränkungen** — Sie dürfen keine zusätzlichen Klauseln oder technische Verfahren einsetzen, die anderen rechtlich irgendetwas untersagen, was die Lizenz erlaubt.
+Licensor: Stefan Zörner, [dokchess.de](https://www.dokchess.de/)
 
 ---
 
-### Im Detail
+### You are free to:
 
-Die vollständigen Lizenzbedingungen finden Sie hier:
+- **Share** — copy and redistribute the material in any medium or format.
+- **Adapt** — remix, transform, and build upon the material.
 
-- [CC BY-NC-SA 4.0 (Deutsch)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de) — Creative Commons Namensnennung – Nicht kommerziell – Weitergabe unter gleichen Bedingungen 4.0
-- [CC BY-NC-SA 4.0 (English)](https://creativecommons.org/licenses/by-nc-sa/4.0/) — Creative Commons Attribution – NonCommercial – ShareAlike 4.0 International
+The licensor cannot revoke these freedoms as long as you follow the license terms.
+
+### Under the following terms:
+
+- **Attribution** — Give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in a way that suggests the licensor endorses you or your use.
+- **NonCommercial** — You may not use the material for commercial purposes.
+- **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.
+- **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
+
+---
+
+### Full license terms
+
+The complete license terms are available here:
+
+- [CC BY-NC-SA 4.0 (English)](https://creativecommons.org/licenses/by-nc-sa/4.0/) — Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International

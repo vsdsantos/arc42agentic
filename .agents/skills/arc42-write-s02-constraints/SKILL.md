@@ -1,112 +1,72 @@
 ---
 name: arc42-write-s02-constraints
-description: "Schreibt arc42 Sektion 2 (Randbedingungen): Technische, organisatorische und politische Constraints sowie Konventionen. Use when: Sektion 2 schreiben, Randbedingungen, Constraints, Konventionen dokumentieren, Einschränkungen erfassen."
+description: "Writes arc42 Section 2 (Constraints): technical, organizational, and political constraints and conventions."
 ---
 
-# arc42 Sektion 2: Randbedingungen schreiben
+# Write arc42 Section 2: Constraints
 
-## Zweck
+## Purpose
 
-Alle Anforderungen, die Softwarearchitekten in ihren Entwurfs- und Implementierungsentscheidungen einschränken. Diese Constraints gehen manchmal über einzelne Systeme hinaus und gelten für ganze Organisationen.
+Document all conditions that limit architecture and implementation decisions. Constraints may apply beyond a single system and affect an entire organization.
 
-## Dateistruktur
+## Files
 
-```
+```text
 02-Randbedingungen/
 ├── 02-01-Technisch.md
 ├── 02-02-Organisatorisch.md
 └── 02-03-Konventionen.md
 ```
 
-## Interaktive Fragen an den User
+## Questions for the user
 
-### Für 2.1 Technische Randbedingungen
+### 2.1 Technical constraints
 
-1. **Welche Programmiersprachen/Frameworks sind vorgegeben?**
-2. **Gibt es vorgegebene Betriebssysteme oder Plattformen?**
-3. **Welche Datenbanken/Middleware ist vorgegeben?**
-4. **Gibt es Vorgaben zu Laufzeitumgebungen?** (z.B. JVM-Version, Node-Version, Container-Runtime)
-5. **Gibt es Einschränkungen bei der Hardware/Infrastruktur?**
-6. **Welche externen Systeme/Schnittstellen sind vorgegeben?**
-7. **Gibt es Vorgaben zu Bibliotheken oder Lizenzen?** (z.B. keine GPL, nur OSS)
+Ask about required languages/frameworks, operating systems/platforms, databases/middleware, runtime versions, hardware/infrastructure limits, mandated external systems/interfaces, and library or license requirements.
 
-### Für 2.2 Organisatorische Randbedingungen
+### 2.2 Organizational constraints
 
-1. **Wie ist das Team organisiert?** (Größe, Verteilung, Erfahrung)
-2. **Welche Entwicklungsprozesse gelten?** (Scrum, Kanban, SAFe etc.)
-3. **Gibt es Zeitvorgaben oder Budget-Constraints?**
-4. **Gibt es regulatorische Anforderungen?** (DSGVO, ISO 27001, PCI-DSS etc.)
-5. **Gibt es unternehmensweite Architektur-Vorgaben?** (Enterprise Architecture, Referenzarchitekturen)
+Ask about team size/distribution/experience, development processes, schedule/budget, regulatory requirements (e.g. GDPR, ISO 27001, PCI-DSS), and organization-wide architecture standards.
 
-### Für 2.3 Konventionen
+### 2.3 Conventions
 
-1. **Gibt es Coding-Standards?** (Style Guides, Linting-Regeln)
-2. **Welche Dokumentationskonventionen gelten?** (Sprache, Format)
-3. **Gibt es Versionierungsvorgaben?** (Branching-Modell, Semantic Versioning)
-4. **Gibt es Naming-Conventions?** (Packages, Klassen, APIs)
-5. **Gibt es Test-Vorgaben?** (Mindest-Coverage, Test-Arten)
+Ask about coding standards/linting, documentation language/format, versioning/branching, naming, and testing requirements/coverage.
 
-## Codebase-Analyse-Hinweise
+## Codebase analysis
 
-- **Technische Constraints**: Aus Build-Files (pom.xml → Java-Version, package.json → Node/TS-Version), Compiler-Einstellungen, Docker base images
-- **Konventionen**: Aus `.editorconfig`, `.eslintrc`, `checkstyle.xml`, `.prettierrc`, Commit-Message-Templates, `.gitignore`
-- **Lizenzen**: Aus `LICENSE`, Dependency-Lizenzen in Lock-Files
-- **CI/CD**: Aus `.github/workflows/`, `Jenkinsfile`, `.gitlab-ci.yml`
-- **Organisatorische Constraints**: Meist NICHT aus Code ableitbar → Rückfrage nötig
+Infer technical constraints from build files, compiler settings, and container images; conventions from editor/linter configuration and repository templates; licenses from `LICENSE` and dependency files; and CI/CD from workflow files. Organizational constraints usually require user input.
 
 ## Templates
 
-### 02-01-Technisch.md
+Use tables that explain each constraint and its rationale:
 
 ```markdown
-# Technische Randbedingungen
-
-| Randbedingung | Beschreibung | Hintergrund/Motivation |
-|--------------|-------------|----------------------|
-| Programmiersprache: <Sprache> | <Version, Details> | <Warum diese Vorgabe?> |
-| Framework: <Name> | <Version, Details> | <Warum?> |
-| Datenbank: <Name> | <Version, Details> | <Warum?> |
-| Laufzeitumgebung: <Name> | <Details> | <Warum?> |
-| Betriebssystem: <Name> | <Details> | <Warum?> |
+# Technical Constraints
+| Constraint | Description | Rationale |
+|---|---|---|
+| Language: <name> | <Version/details> | <Why is it required?> |
 ```
-
-### 02-02-Organisatorisch.md
 
 ```markdown
-# Organisatorische Randbedingungen
-
-| Randbedingung | Beschreibung | Hintergrund/Motivation |
-|--------------|-------------|----------------------|
-| Teamstruktur | <Beschreibung> | <Auswirkung auf Architektur> |
-| Entwicklungsprozess | <z.B. Scrum, 2-Wochen-Sprints> | <Auswirkung> |
-| Zeitrahmen | <z.B. MVP bis Q3/2026> | <Auswirkung> |
-| Regulierung | <z.B. DSGVO-Konformität erforderlich> | <Auswirkung auf Architektur> |
+# Organizational Constraints
+| Constraint | Description | Rationale |
+|---|---|---|
+| Team structure | <Description> | <Architectural impact> |
 ```
-
-### 02-03-Konventionen.md
 
 ```markdown
-# Konventionen
-
-| Konvention | Beschreibung | Verbindlichkeit |
-|-----------|-------------|-----------------|
-| Coding-Standard | <z.B. Google Java Style Guide> | verbindlich |
-| Versionierung | <z.B. Semantic Versioning 2.0> | verbindlich |
-| Dokumentation | <z.B. arc42, deutsch, Markdown> | verbindlich |
-| Branching | <z.B. Git Flow> | empfohlen |
-| Test-Coverage | <z.B. >= 80% Zeilencoverage> | verbindlich |
+# Conventions
+| Convention | Description | Binding status |
+|---|---|---|
+| Coding standard | <Standard> | Required / Recommended |
 ```
 
-## Best Practices (aus arc42-Tipps)
+## Best practices
 
-- **Konsequenzen klären**: Zu jeder Randbedingung die Auswirkung auf die Architektur dokumentieren
-- **Kategorien trennen**: Technische, organisatorische und politische Constraints getrennt halten
-- **Organisationsweite Constraints berücksichtigen**: Nicht nur projekt-spezifische, auch übergreifende der Organisation
-- **Verhandlungsbarkeit angeben**: Welche Constraints sind fix, welche verhandelbar?
-- **Einfache Tabellen**: Tabellenformat ist das effektivste Format für Constraints
+Explain the architectural impact of each constraint, separate technical/organizational/political categories, include organization-wide constraints, state whether constraints are fixed or negotiable, and prefer simple tables.
 
-## Querverweise
+## Cross-references
 
-- → **Sektion 4** (Lösungsstrategie): Strategie muss sich im Rahmen der Constraints bewegen
-- → **Sektion 8** (Konzepte): Konzepte müssen Constraints respektieren
-- → **Sektion 9** (Entscheidungen): Entscheidungen dürfen Constraints nicht verletzen
+- **Section 4:** The strategy must stay within the constraints.
+- **Section 8:** Concepts must respect constraints.
+- **Section 9:** Decisions must not violate constraints.

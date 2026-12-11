@@ -1,40 +1,34 @@
-# Zugsuche
+# Move Search
 
-## 5.7 Zugsuche (Blackbox)
+## 5.7 Move Search (Black Box)
 
-### Zweck/Verantwortlichkeit
+### Purpose and responsibilities
 
-Das Modul ermittelt zu einer Stellung den unter bestimmten Bedingungen optimalen Zug.
-Theoretisch gäbe es im Schach einen generell optimalen Zug.
-Die hohe Anzahl der möglichen Züge und die damit verbundene schier unglaubliche Anzahl zu bewertender Spielsituationen macht es in der Praxis aber unmöglich, ihn zu bestimmen.
-Gängige Algorithmen wie der Minimax begnügen sich daher damit, den “Spielbaum” nur bis zu einer bestimmten Tiefe zu explorieren.
+This module finds the best move for a position under specified conditions. In theory, chess has a universally optimal move. In practice, the large number of possible moves—and the staggering number of resulting positions to evaluate—makes finding it impossible. Common algorithms such as Minimax therefore explore the game tree only to a certain depth.
 
-### Schnittstellen
+### Interfaces
 
-Das Modul stellt seine Funktionalität über die Schnittstelle *de.dokchess.engine.suche.Suche* zur Verfügung.
+The module exposes its functionality through the *de.dokchess.engine.suche.Suche* interface.
 
-Der Minimax-Algorithmus liegt in der Klasse *de.dokchess.engine.suche.MinimaxAlgorithmus* vor.
-Die Klasse *MinimaxParalleleSuche* nutzt den Algorithmus und implementiert gleichzeitig die Schnittstelle *Suche*.
-Sie untersucht mehrere Teilbäume parallel; wenn sie einen besseren Zug findet erhält der Aufrufer eine Nachricht onNext über das Observer-Pattern.
-Den Abschluss der Suche signalisiert die Suche über die Nachricht *onComplete*.
+The Minimax algorithm is implemented in the *de.dokchess.engine.suche.MinimaxAlgorithmus* class. *MinimaxParalleleSuche* uses this algorithm and also implements the *Suche* interface. It searches several subtrees in parallel. When it finds a better move, it sends the caller an `onNext` notification through the Observer pattern. It signals the end of the search with `onComplete`.
 
-![Schnittstelle Suche, Klassen MinimaxAlgorithmus und MinimaxParalleleSuche](../images/Abb09_14_Schnittstellen_Zugsuche.png)
+![Suche interface, MinimaxAlgorithmus and MinimaxParalleleSuche classes](../images/Abb09_14_Schnittstellen_Zugsuche.png)
 
-| Methode | Kurzbeschreibung |
+| Method | Brief description |
 | --- | --- |
-| zugSuchen | Startet eine Suche nach einem Zug für die angegebene Stellung. Liefert nach und nach bessere Züge als Ereignisse an den übergebenen Observer. Das Ende der Suche (keinen besseren Zug mehr gefunden) wird ebenfalls an den Observer signalisiert. |
-| sucheAbbrechen | Bricht die aktuelle Suche ab. |
-| schliessen | Schließt die Suche vollständig. Anschließend dürfen keine Züge mehr damit ermittelt werden. |
-| *Tabelle: Methoden der Schnittstelle Suche* | |
+| `zugSuchen` | Starts searching for a move for the given position. Sends increasingly better moves as events to the supplied observer. The observer is also notified when the search ends and no better move can be found. |
+| `sucheAbbrechen` | Cancels the current search. |
+| `schliessen` | Closes the search module. No further moves can be calculated afterward. |
+| *Table: Methods of the Suche interface* | |
 
-| Methode | Kurzbeschreibung |
+| Method | Brief description |
 | --- | --- |
-| setSpielregeln | Setzt eine Implementierung der Spielregeln über Dependency Injection, [→ 5.3 Spielregeln (Blackbox)](05-03-Spielregeln.md) |
-| setBewertung | Setzt die Bewertungsfunktion, anhand derer die Stellungen bei Erreichen der maximalen Suchtiefe bewertet werden. [→ 5.8 Stellungsbewertung (Blackbox)](05-08-Stellungsbewertung.md) |
-| setTiefe | Setzt die maximale Suchtiefe in Halbzügen, d.h. bei 4 zieht jeder Spieler zweimal. |
-| ermittleBestenZug | Ermittelt zur übergebenen Stellung den optimalen Zug gemäß Minimax und vorgegebener Stellungsbewertung bei fester Suchtiefe. Die Methode blockiert und ist deterministisch. |
-| *Tabelle: Methoden der Klasse MinimaxAlgorithmus* | |
+| `setSpielregeln` | Sets an implementation of the game rules through dependency injection ([→ 5.3 Game Rules (Black Box)](05-03-Spielregeln.md)). |
+| `setBewertung` | Sets the evaluation function used to evaluate positions when the maximum search depth is reached ([→ 5.8 Position Evaluation (Black Box)](05-08-Stellungsbewertung.md)). |
+| `setTiefe` | Sets the maximum search depth in plies; at a depth of 4, each player moves twice. |
+| `ermittleBestenZug` | Calculates the best move for the given position using Minimax, the specified position evaluation, and a fixed search depth. The method is blocking and deterministic. |
+| *Table: MinimaxAlgorithmus methods* | |
 
-### Ablageort / Datei
+### Location / files
 
-Die Implementierung liegt unterhalb der Pakete *de.dokchess.engine.suche…*
+The implementation is in the *de.dokchess.engine.suche…* packages.

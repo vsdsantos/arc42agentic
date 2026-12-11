@@ -1,17 +1,15 @@
-# Validierung
+# Plausibility Checks and Validation
 
-## 8.4 Plausibilisierung und Validierung
+## 8.4 Plausibility Checks and Validation
 
-DokChess ist, vereinfacht ausgedrückt, ein Algorithmus, es antwortet auf Züge des Gegners mit eigenen Zügen. Für die Überprüfung von Eingaben sind zwei Kanäle relevant: das XBoard-Protokoll für interaktive Benutzereingaben des Gegners sowie Eröffnungsbibliotheken in Form von Dateien.
+DokChess is, in simplified terms, an algorithm that responds to an opponent's moves with its own. There are two relevant input channels to validate: interactive opponent input through the XBoard protocol, and opening books provided as files.
 
-Eingaben, die über das XBoard-Protokoll eingehen, werden vom entsprechenden Subsystem geparst. Unbekannte oder nicht implementierte Kommandos meldet DokChess mit dem XBoard-Kommando “Error” an den Client zurück.
+Input received through the XBoard protocol is parsed by the corresponding subsystem. For unknown or unimplemented commands, DokChess sends the client an XBoard `Error` command.
 
-Im Falle eines Zugkommandos wird mit Hilfe des Spielregeln-Subsystem überprüft, ob der Zug regelkonform ist. Unzulässige Züge meldet DokChess mit dem XBoard-Kommando “Illegal move” an den Client zurück.
-Bei Verwendung eines grafischen Frontends sollte dieser Fall nicht auftreten, da diese typischerweise nur gültige Züge absetzen. Der Fall ist eher für die Interaktion per Kommandozeile relevant ([→ 8.3 „Benutzungsoberfläche“](08-03-Benutzungsoberflaeche.md)).
+For a move command, the Game Rules subsystem checks whether the move complies with the rules. DokChess responds to illegal moves with the XBoard `Illegal move` command. This should not happen when using a graphical frontend, since these typically send only legal moves. It is mainly relevant when interacting through the command line ([→ 8.3, “User Interface”](08-03-Benutzungsoberflaeche.md)).
 
-Beim Aufbau einer Stellung überprüft DokChess die Einhaltung des Protokolls, nicht aber, ob die Position zulässig ist. Im Extremfall kann das dazu führen, dass das Engine-Subsystem im Spielverlauf Fehler wirft (z.B. wenn man keine Könige auf das Brett stellt).
+When setting up a position, DokChess checks compliance with the protocol, but not whether the position itself is legal. In extreme cases, this can cause the Engine subsystem to throw errors during a game—for example, if no kings are placed on the board.
 
-Bei den Eröffnungsbibliotheken prüft DokChess lediglich, ob es die Datei öffnen und einlesen kann. Im Fehlerfall (konkret z.B.: Datei nicht gefunden) wird eine Exception geworfen ([→ 8.5](08-05-Fehlerbehandlung.md)).
-Beim Einlesen quittiert das Eröffnung-Subsystem von ihm erkannte Probleme (z.B. ungültiges Format) ebenfalls mit einem Laufzeitfehler.
-Inhaltlich prüft es die Bibliothek jedoch nicht. Falls beispielsweise unzulässige Züge für eine Stellung hinterlegt sind, wird das nicht erkannt. Für die Qualität der Bibliothek ist der Anwender selbst verantwortlich (siehe [→ 3. Kontextabgrenzung](../03-Kontextabgrenzung/03-01-Fachlicher-Kontext.md)).
-Im Extremfall antwortet die Engine mit einem ungültigen Zug.
+For opening books, DokChess only checks whether it can open and read the file. If it cannot (e.g. because the file was not found), it throws an exception ([→ 8.5](08-05-Fehlerbehandlung.md)). The Opening subsystem also reports problems it detects while reading the file (e.g. an invalid format) as runtime errors.
+
+However, DokChess does not validate the contents of the opening book. For example, it does not detect illegal moves recorded for a position. Users are responsible for the quality of the book ([→ Section 3, Business Context](../03-Kontextabgrenzung/03-01-Fachlicher-Kontext.md)). In extreme cases, the engine may respond with an illegal move.

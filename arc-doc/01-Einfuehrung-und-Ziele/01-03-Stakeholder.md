@@ -1,12 +1,12 @@
-# Stakeholder
+# Stakeholders
 
-## 1.3 Stakeholder
+## 1.3 Stakeholders
 
-Die folgende Tabelle stellt die Stakeholder von DokChess und ihre jeweilige Intention dar.
+The following table lists DokChess's stakeholders and their respective interests.
 
-| Wer? | Interesse, Bezug |
+| Who? | Interest and relationship |
 | --- | --- |
-| Softwarearchitektinnen und -architekten | -wollen ein Gefühl bekommen, wie Architekturdokumentation für ein konkretes System aussehen kann <br>- möchten sich Dinge (z.B. Form, Notation) für Ihre tägliche Arbeit abgucken <br>- gewinnen Sicherheit für Ihre eigenen Dokumentationsvorhaben <br>- haben in der Regel keine tiefen Schachkenntnisse |
-| Entwicklerinnen und Entwickler | - nehmen auch Architekturaufgaben im Team wahr <br>- bekommen beim Studium von DokChess Lust, selbst eine Schach-Engine zu implementieren <br>- sind neugierig auf konkrete Anregungen, wie man das macht |
-| Stefan Zörner | - benötigt attraktive Beispiele für sein Buch <br>- will DokChess in Workshops und Vorträgen zu Softwareentwurf und -architektur als Anschauungsmaterial verwenden |
-| oose Innovative Informatik | - Schulungsunternehmen, Arbeitgeber von Stefan Zörner zum Zeitpunkt der Konzeption von DokChess <br>- bietet Seminare, Workshops und Coaching zu Themen rund um Softwareentwicklung an |
+| Software architects | - Want to see what architecture documentation for a concrete system can look like<br>- Want to borrow ideas (e.g. form and notation) for their daily work<br>- Gain confidence in their own documentation efforts<br>- Usually have no in-depth chess knowledge |
+| Developers | - Also take on architecture tasks within their teams<br>- Are inspired by studying DokChess to implement a chess engine themselves<br>- Are curious about concrete suggestions for how to do so |
+| Stefan Zörner | - Needs engaging examples for his book<br>- Wants to use DokChess as an example in workshops and presentations on software design and architecture |
+| oose Innovative Informatik | - Training company and Stefan Zörner's employer when DokChess was conceived<br>- Offers seminars, workshops, and coaching on software development topics |

@@ -1,21 +1,21 @@
-# Technischer Kontext
+# Technical Context
 
-## 3.2 Technischer- oder Verteilungskontext
+## 3.2 Technical Context
 
-![Technische Interaktion zwischen DokChess und den Beteiligten](../images/Abb09_05_TechnischerKontext.png)
-
----
-
-### XBoard Client (Fremdsystem)
-
-Die “Anbindung” menschlicher Spieler erfolgt über ein grafisches Frontend, dessen Entwicklung nicht Teil von DokChess ist. Stattdessen kann jedes grafische Frontend verwendet werden, welches das sogenannte XBoard-Protokoll unterstützt. Hierzu zählen Xboard (bzw. Winboard unter Windows), Arena und Aquarium.
-
-### Polyglot Opening Book (Fremdsystem)
-
-Polyglot Opening Book ist ein binäres Dateiformat für Eröffnungsbibliotheken. DokChess erlaubt die optionale Anbindung solcher Bücher. Der Zugriff erfolgt ausschließlich lesend.
+![Technical interactions between DokChess and its collaborators](../images/Abb09_05_TechnischerKontext.png)
 
 ---
 
-### Zu Endspielen
+### XBoard client (external system)
 
-Von der Implementierung einer Anbindung von Endspieldatenbanken (z.B. Nalimov Endgame Tablebases) wurde aus Aufwandsgründen Abstand genommen, siehe Risiken in Abschnitt 11. Der Entwurf ist aber offen für entsprechende Erweiterungen.
+Human players interact with DokChess through a graphical frontend, which is not developed as part of DokChess. Any graphical frontend that supports the XBoard protocol can be used, including XBoard (or WinBoard on Windows), Arena, and Aquarium.
+
+### Polyglot opening book (external system)
+
+Polyglot Opening Book is a binary file format for opening books. DokChess optionally supports connecting to these books. Access is read-only.
+
+---
+
+### Endgames
+
+Implementing a connection to endgame databases (e.g. Nalimov Endgame Tablebases) was ruled out due to the effort involved; see the risks in Section 11. The design remains open to such extensions.

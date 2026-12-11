@@ -1,20 +1,15 @@
-# Anbindung Frontend
+# Frontend Integration
 
-## 11.1 Risiko: Anbindung an das Frontend schlägt fehl
+## 11.1 Risk: Frontend Integration Fails
 
-Es liegt keinerlei Wissen über die Anbindung einer Engine an ein vorhandenes Schach-Frontend vor.
-Vorhandene Open Source Engines sind in C programmiert und werden als ausführbare Programme (unter Windows z.B. *.exe) geliefert.
-Da wir DokChess in Java entwickeln, taugen sie nur bedingt zur Inspiration.
-Über Kommunikationsprotokolle ist überhaupt nichts bekannt.
+There is no prior experience connecting an engine to an existing chess frontend. Existing open-source engines are written in C and distributed as executable programs (e.g. `.exe` files on Windows). Since DokChess is developed in Java, these engines provide limited inspiration. Nothing is known about communication protocols.
 
-Falls es uns nicht gelingt, eine funktionierende Anbindung zu realisieren, können wir die Lösung nicht mit bestehenden Frontends verwenden.
-Damit fehlt nicht nur ein wichtiges Feature ([vgl. Aufgabenstellung](../01-Einfuehrung-und-Ziele/01-01-Aufgabenstellung.md)), sondern die Lösung ist als Ganzes, insbesondere auch als Fallbeispiel, unglaubwürdig.
+If a working integration cannot be implemented, DokChess cannot be used with existing frontends. This would mean not only losing an important feature ([see Requirements Overview](../01-Einfuehrung-und-Ziele/01-01-Aufgabenstellung.md)), but also undermining the credibility of the solution as a whole, especially as a reference example.
 
-### Eventualfallplanung
+### Contingency plan
 
-Wir könnten ein einfaches textuelles User-Interface realisieren, um mit der Engine zu interagieren.
-Aufwändiger wäre die Implementierung eines eigenen grafischen Frontends (siehe auch [Risiko 11.2](11-02-Aufwand.md)).
+A simple text-based user interface could be implemented to interact with the engine. Creating a custom graphical frontend would require more effort (see also [Risk 11.2](11-02-Aufwand.md)).
 
-### Risikominderung
+### Risk mitigation
 
-Durch einen Proof of concept erreichen wir hier frühestmöglich Sicherheit.
+A proof of concept will provide confidence as early as possible.

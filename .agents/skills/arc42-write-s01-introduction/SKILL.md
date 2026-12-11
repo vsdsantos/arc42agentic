@@ -1,126 +1,98 @@
 ---
 name: arc42-write-s01-introduction
-description: "Schreibt arc42 Sektion 1 (Einführung und Ziele): Aufgabenstellung, Qualitätsziele, Stakeholder. Use when: Sektion 1 schreiben, Einführung, Ziele, Requirements Overview, Quality Goals, Stakeholder erstellen, Anforderungsüberblick dokumentieren."
+description: "Writes arc42 Section 1 (Introduction and Goals): requirements overview, quality goals, and stakeholders."
 ---
 
-# arc42 Sektion 1: Einführung und Ziele schreiben
+# Write arc42 Section 1: Introduction and Goals
 
-## Zweck
+## Purpose
 
-Diese Sektion beschreibt die relevanten Anforderungen und treibenden Kräfte, die Softwarearchitekten und das Entwicklungsteam berücksichtigen müssen:
-- Grundlegende Business-Ziele, wesentliche Features und funktionale Anforderungen
-- Qualitätsziele für die Architektur
-- Relevante Stakeholder und deren Erwartungen
+Describe the key requirements and drivers for the architects and development team:
+- Business goals, major features, and functional requirements
+- Architectural quality goals
+- Relevant stakeholders and their expectations
 
-## Dateistruktur
+## Files
 
-```
+```text
 01-Einfuehrung-und-Ziele/
 ├── 01-01-Aufgabenstellung.md
 ├── 01-02-Qualitaetsziele.md
 └── 01-03-Stakeholder.md
 ```
 
-## Interaktive Fragen an den User
+## Questions for the user
 
-### Für 1.1 Aufgabenstellung
+### 1.1 Requirements overview
+1. What is the system for? What is being built, and why?
+2. What business goals and processes does it support?
+3. What are the 5–10 most important features/use cases?
+4. Are there existing requirements documents to reference?
+5. Who uses the system, and what roles do they have?
 
-1. **Was ist der Zweck des Systems?** Was wird gebaut und warum?
-2. **Welche Business-Ziele verfolgt das System?** Welche Geschäftsprozesse werden unterstützt?
-3. **Was sind die wichtigsten Features/Use-Cases?** Top 5-10 wesentliche Funktionen
-4. **Gibt es bestehende Anforderungsdokumente?** (Verweis oder Link)
-5. **Wer sind die Nutzer des Systems?** Welche Rollen gibt es?
+### 1.2 Quality goals
+1. What are the top 3–5 architectural quality attributes (e.g. performance, security, scalability, maintainability, availability)?
+2. How is success measured? What concrete scenarios or metrics apply?
+3. Which attributes matter most to stakeholders?
+4. Are there trade-offs (e.g. performance vs. security)?
 
-### Für 1.2 Qualitätsziele
+### 1.3 Stakeholders
+Ask who needs to understand, approve, use, develop, operate, or make decisions about the architecture, and who needs the documentation (e.g. developers, architects, product owners, management, customers, new team members, auditors).
 
-1. **Was sind die Top 3-5 Qualitätseigenschaften für die Architektur?** (z.B. Performance, Sicherheit, Skalierbarkeit, Wartbarkeit, Verfügbarkeit)
-2. **Wie misst man den Erfolg dieser Qualitätsziele?** Konkrete Szenarien oder Metriken
-3. **Welche Qualitätseigenschaften sind am wichtigsten für die Stakeholder?**
-4. **Gibt es Qualitätskonflikte?** (z.B. Performance vs. Sicherheit)
+## Codebase analysis
 
-### Für 1.3 Stakeholder
-
-1. **Wer muss die Architektur kennen?** (z.B. Entwickler, Architekten, PO)
-2. **Wer muss von der Architektur überzeugt werden?** (z.B. Management, Kunden)
-3. **Wer arbeitet mit der Architektur oder dem Code?** (z.B. Entwickler, DevOps)
-4. **Wer braucht die Dokumentation?** (z.B. Neue Teammitglieder, Auditoren)
-5. **Wer trifft Entscheidungen über das System?** (z.B. CTO, PO, Architekt)
-
-## Codebase-Analyse-Hinweise
-
-Bei Codebase-Analyse kannst du folgendes ableiten:
-- **Aufgabenstellung**: Aus README.md, package.json `description`, Maven `<name>`/`<description>`, API-Endpunkten
-- **Qualitätsziele**: Aus Test-Coverage-Konfiguration (Performance-Tests → Performance wichtig), Security-Libraries (→ Sicherheit wichtig), Monitoring-Setup (→ Verfügbarkeit wichtig)
-- **Stakeholder**: Meist NICHT aus Code ableitbar → Rückfrage nötig
+Requirements may be inferred from README files, package metadata, and API endpoints. Tests, security libraries, and monitoring may suggest quality goals. Stakeholders usually cannot be inferred from code and require user input.
 
 ## Templates
 
-### 01-01-Aufgabenstellung.md
+### Requirements overview
 
 ```markdown
-# Aufgabenstellung
+# Requirements Overview
 
-## Kurzbeschreibung
+## Summary
+<1–3 sentences describing the system and its purpose>
 
-<1-3 Sätze: Was ist das System und wozu dient es?>
+## Business Goals
+- <Goal>
 
-## Business-Ziele
+## Key Functional Requirements
+| ID | Requirement | Description |
+|---|---|---|
+| F1 | <Name> | <Brief description> |
 
-- <Ziel 1>
-- <Ziel 2>
-- <Ziel 3>
-
-## Wesentliche funktionale Anforderungen
-
-| ID | Anforderung | Beschreibung |
-|----|------------|--------------|
-| F1 | <Name> | <Kurzbeschreibung> |
-| F2 | <Name> | <Kurzbeschreibung> |
-
-## Verweise
-
-- <Link zu Anforderungsdokumenten, Jira, Confluence etc.>
+## References
+- <Link to requirements, issue tracker, or other source>
 ```
 
-### 01-02-Qualitaetsziele.md
+### Quality goals
 
 ```markdown
-# Qualitätsziele
+# Quality Goals
 
-Die folgenden Qualitätsziele haben höchste architektonische Relevanz:
+| Priority | Quality goal | Scenario |
+|---|---|---|
+| 1 | <e.g. performance> | <Measurable scenario and acceptance criterion> |
 
-| Priorität | Qualitätsziel | Szenario |
-|-----------|--------------|----------|
-| 1 | <z.B. Performance> | <Konkretes Szenario: "Das System antwortet auf 95% der Anfragen innerhalb von 200ms"> |
-| 2 | <z.B. Sicherheit> | <Konkretes Szenario> |
-| 3 | <z.B. Wartbarkeit> | <Konkretes Szenario> |
-
-> Detaillierte Qualitätsanforderungen und -szenarien finden sich in [Sektion 10](../10-Qualitaetsanforderungen/).
+See [Section 10](../10-Qualitaetsanforderungen/) for detailed requirements and scenarios.
 ```
 
-### 01-03-Stakeholder.md
+### Stakeholders
 
 ```markdown
-# Stakeholder
+# Stakeholders
 
-| Rolle | Beschreibung | Erwartung an Architektur |
-|-------|-------------|------------------------|
-| <Rolle 1> | <Kurzbeschreibung> | <Was erwartet diese Rolle?> |
-| <Rolle 2> | <Kurzbeschreibung> | <Was erwartet diese Rolle?> |
+| Role | Description | Architectural expectations |
+|---|---|---|
+| <Role> | <Brief description> | <What does this role expect?> |
 ```
 
-## Best Practices (aus arc42-Tipps)
+## Best practices
 
-- **Kompakt halten**: Anforderungsüberblick soll ein kurzer Extrakt sein, kein vollständiges Requirements-Dokument
-- **Business-Ziele hervorheben**: Nicht nur Features listen, sondern den Geschäftswert betonen
-- **Qualitätsziele konkret machen**: Keine Buzzwords wie "performant" — stattdessen messbare Szenarien
-- **Maximal 3-5 Qualitätsziele**: Nur die architektonisch relevantesten, Details in Sektion 10
-- **Stakeholder breit suchen**: Nicht nur offensichtliche Rollen, auch indirekte Betroffene berücksichtigen
-- **Erwartungen dokumentieren**: Zu jedem Stakeholder die konkreten Erwartungen an Architektur und Dokumentation angeben
-- **Qualitätsziele mit Lösungsstrategie verbinden**: Verweis auf Sektion 4, wie die Ziele erreicht werden
+Keep the requirements overview concise; emphasize business value; make goals measurable rather than using buzzwords; limit the priority list to 3–5 goals; consider indirect stakeholders; document concrete expectations; and link quality goals to the strategy in Section 4.
 
-## Querverweise
+## Cross-references
 
-- → **Sektion 4** (Lösungsstrategie): Qualitätsziele aus 1.2 müssen durch strategische Ansätze in S4 adressiert werden
-- → **Sektion 10** (Qualitätsanforderungen): Detaillierte Szenarien zu den Qualitätszielen aus 1.2
-- → **Sektion 12** (Glossar): Domänenbegriffe aus der Aufgabenstellung sollten im Glossar definiert sein
+- **Section 4:** Strategic approaches should address the quality goals.
+- **Section 10:** Detailed scenarios for the goals.
+- **Section 12:** Define domain terms used in the requirements overview.

@@ -1,16 +1,13 @@
-# Architekturüberblick
+# Architecture Overview
 
-> “Eines Tages werden Computer uns alle überflüssig machen.”
+> “One day, computers will make all of us redundant.”
 >
-> Robert (“Bobby”) Fisher (US-amerikanischer Schachspieler, Schachweltmeister 1972–1975), 1975
+> Robert (“Bobby”) Fischer (American chess player, World Chess Champion 1972–1975), 1975
 
 ## DokChess
 
-DokChess ist eine voll funktionsfähige Schach-Engine.
+DokChess is a fully functional chess engine.
 
-Dieser Architekturüberblick lässt Euch die maßgeblichen Entwurfsentscheidungen nachvollziehen.
-Er zeigt die Struktur der Lösung und das Zusammenspiel zentraler Elemente.
-Die Gliederung der Inhalte erfolgt nach der arc42-Vorlage.
+This architecture overview helps you understand the key design decisions. It presents the structure of the solution and how its central elements work together. The content is organized according to the arc42 template.
 
-Zielgruppe dieses Überblicks sind in erster Linie Softwarearchitektinnen und -architekten, die Anregungen und Beispiele suchen, wie sie Architekturentwürfe angemessen dokumentieren können.
-Darüber hinaus erhalten alle, die selbst ein Schachprogramm schreiben wollen, wertvolle Tipps und lernen en passant einiges über methodische Softwarearchitektur.
+The primary audience is software architects looking for ideas and examples of how to document architecture designs appropriately. It also offers useful guidance to anyone who wants to write a chess program, while introducing them to some of the methods of software architecture along the way.

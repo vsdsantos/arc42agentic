@@ -1,23 +1,16 @@
-# Zugermittlung
+# Move Calculation
 
-## 6.1 Zugermittlung Walkthrough
+## 6.1 Move Calculation Walkthrough
 
-Nach Aufbau des XBoard-Protokolls startet der Client (weiß) über die Angabe eines Zuges eine Partie.
-Das Sequenzdiagramm im Bild unten zeigt eine exemplarische Interaktion auf Subsystem-Ebene von der Eingabe “e2e4” (weißer Bauer e2-e4) bis zur Antwort von DokChess, also der Ausgabe “move b8c6” (schwarzer Springer b8-c6, [„Nimzowitsch-Verteidigung“](https://de.wikipedia.org/wiki/Nimzowitsch-Verteidigung)).
+After the XBoard protocol is initialized, the client (playing White) starts a game by sending a move. The sequence diagram below shows an example of the subsystem-level interaction, from the input `e2e4` (White's pawn moves from e2 to e4) to DokChess's response, `move b8c6` (Black's knight moves from b8 to c6, the [Nimzo-Indian Defense](https://en.wikipedia.org/wiki/Nimzo-Indian_Defence)).
 
-![Beispielhaftes Zusammenspiel für eine Zugermittlung](../images/Abb09_16_ZugErmittlungWalkthrough.png)
-*Bild: Beispielhaftes Zusammenspiel für eine Zugermittlung*
+![Example interaction for calculating a move](../images/Abb09_16_ZugErmittlungWalkthrough.png)
+*Figure: Example interaction for calculating a move*
 
-Zunächst validiert das XBoard-Protokoll-Subsystem die Eingabe unter Zuhilfenahme der Spielregeln ([→ 8.4 „Plausibilisierung und Validierung“](../08-Konzepte/08-04-Validierung.md)).
-Der Zug wird im Beispiel als zulässig erkannt und auf der (zustandsbehafteten) Engine ausgeführt (Nachricht “ziehen”).
-Anschließend fordert das XBoard-Protokoll-Subsystem die Engine auf, ihren Zug zu ermitteln.
-Da eine Zugberechnung sehr lange dauern kann, DokChess aber weiter auf Eingaben reagieren können soll, erfolgt der Aufruf asynchron.
-Die Engine meldet sich mit möglichen Zügen zurück.
+First, the XBoard Protocol subsystem validates the input using the game rules ([→ 8.4, “Plausibility Checks and Validation”](../08-Konzepte/08-04-Validierung.md)). In this example, the move is accepted and executed by the stateful engine (the `ziehen` message). The XBoard Protocol subsystem then asks the engine to calculate its move.
 
-Zunächst prüft die Engine, ob die Eröffnungsbibliothek etwas hergibt.
-Im Beispiel ist das nicht der Fall.
-Die Engine muss ihren Zug selbst berechnen. Sie greift dazu auf die Spielregeln zurück, und ermittelt alle gültigen Züge als Kandidaten.
-Anschließend untersucht und bewertet es diese, und meldet nach und nach immer bessere Züge (aus Sicht der Engine bessere) an den Aufrufer (das XBoard-Protokoll-Subsystem) zurück. Hierbei kommt das Observer-Pattern (Implementierung mit Reactive Extensions) zum Einsatz.
+Since move calculation can take a long time, but DokChess must remain responsive to input, the call is asynchronous. The engine returns possible moves.
 
-Das Beispieldiagramm zeigt zwei gefundene Züge (Bauer e7-e5, Springer b8-c6) und am Ende die Nachricht, dass die Suche abgeschlossen ist, die Engine also keine besseren Züge mehr liefert.
-Das XBoard-Protokoll-Subsystem führt den letzten Zug auf der Engine aus und setzt ihn anschließend in eine Zeichenkette auf der Standardausgabe gemäß XBoard-Protokoll um: “move b8c6”.
+First, the engine checks whether the opening book has a move. In this example, it does not. The engine must calculate its own move: it asks the game rules for all legal moves as candidates, then analyzes and evaluates them, and reports increasingly better moves (from the engine's perspective) to the caller, the XBoard Protocol subsystem. This uses the Observer pattern, implemented with Reactive Extensions.
+
+The example diagram shows two moves being found (pawn e7-e5, knight b8-c6), followed by a message that the search is complete and the engine has no better moves to offer. The XBoard Protocol subsystem executes the last move in the engine, then formats it as a string on standard output according to the XBoard protocol: `move b8c6`.

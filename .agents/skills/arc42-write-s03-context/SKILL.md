@@ -1,121 +1,73 @@
 ---
 name: arc42-write-s03-context
-description: "Schreibt arc42 Sektion 3 (Kontextabgrenzung): Fachlicher Kontext, technischer Kontext, externe Schnittstellen und Systemgrenzen. Use when: Sektion 3 schreiben, Kontext, Kontextabgrenzung, Scope, Business Context, Technical Context, externe Schnittstellen dokumentieren."
+description: "Writes arc42 Section 3 (Context and Scope): system boundaries, business and technical context, and external interfaces."
 ---
 
-# arc42 Sektion 3: Kontextabgrenzung schreiben
+# Write arc42 Section 3: Context and Scope
 
-## Zweck
+## Purpose
 
-Die Kontextabgrenzung grenzt das System von allen Kommunikationspartnern (Nachbarsystemen und Benutzern) ab. Sie spezifiziert die externen Schnittstellen aus fachlicher Sicht (immer) und aus technischer Sicht (optional).
+Define the system boundary and its communication partners (neighboring systems and users). Always describe external interfaces from a business perspective; include the technical perspective when useful. This is a core arc42 section.
 
-**Dies ist eine der Kernsektionen der arc42-Dokumentation.**
+## Files
 
-## Dateistruktur
-
-```
+```text
 03-Kontextabgrenzung/
 ├── 03-01-Fachlicher-Kontext.md
 └── 03-02-Technischer-Kontext.md
 ```
 
-## Interaktive Fragen an den User
+## Questions for the user
 
-### Für 3.1 Fachlicher Kontext
+### 3.1 Business context
 
-1. **Wer benutzt das System?** Welche Benutzerrollen/Akteure gibt es?
-2. **Mit welchen externen Systemen kommuniziert das System?** (Datenbanken, APIs, Services, Message-Broker)
-3. **Welche Daten fließen rein und raus?** Pro Kommunikationspartner: Was wird gesendet/empfangen?
-4. **Gibt es Batch-Prozesse oder zeitgesteuerte Interaktionen?**
-5. **Welche fachlichen Domänen sind beteiligt?**
+Ask who uses the system and which roles exist; which external systems it communicates with; what data each partner sends and receives; whether batch or scheduled interactions exist; and which business domains are involved.
 
-### Für 3.2 Technischer Kontext
+### 3.2 Technical context
 
-1. **Über welche Protokolle kommuniziert das System?** (HTTP/REST, gRPC, AMQP, MQTT, JDBC etc.)
-2. **Welche Netzwerk-Topologie liegt vor?** (LAN, WAN, VPN, Cloud)
-3. **Gibt es spezielle Kommunikationskanäle?** (Message-Queues, Event-Streams, File-Transfer)
-4. **Welche Authentifizierung/Autorisierung wird an den Schnittstellen verwendet?**
-5. **Gibt es Quality-of-Service-Anforderungen an Schnittstellen?** (Latenz, Durchsatz, Verfügbarkeit)
+Ask about protocols (HTTP/REST, gRPC, AMQP, MQTT, JDBC), network topology, communication channels, authentication/authorization, and interface quality-of-service requirements (latency, throughput, availability).
 
-## Codebase-Analyse-Hinweise
+## Codebase analysis
 
-- **Externe Systeme**: Aus Connection-Strings, API-Clients, Feign/Retrofit-Interfaces, Database-Konfigurationen
-- **Protokolle**: Aus Dependencies (spring-web → REST, spring-kafka → Kafka, grpc-stub → gRPC)
-- **Schnittstellen**: Aus REST-Controllern, OpenAPI-Specs, Proto-Files, Message-Listener
-- **Authentifizierung**: Aus Security-Konfigurationen (OAuth2, JWT, API-Keys)
-- **Benutzerrollen**: Aus Security-Rollen, RBAC-Konfigurationen
+Identify external systems from connection strings, clients, and database configuration; protocols from dependencies; interfaces from controllers/specifications/listeners; authentication from security configuration; and roles from authorization configuration.
 
 ## Templates
 
-### 03-01-Fachlicher-Kontext.md
+```markdown
+# Business Context
+
+## Context Diagram
+<!-- Show the system as a black box and all external communication partners. -->
+
+## Communication Partners
+| Partner | Input to the system | Output from the system | Description |
+|---|---|---|---|
+| <User/system> | <Data sent> | <Data received> | <Brief description> |
+```
 
 ```markdown
-# Fachlicher Kontext
+# Technical Context
 
-## Kontextdiagramm
+## Technical Context Diagram
+<!-- Show channels and protocols to communication partners. -->
 
-<!-- Beschreibe das System als Blackbox mit allen externen Kommunikationspartnern -->
-<!-- Optional: Mermaid-Diagramm, PlantUML oder ASCII-Art -->
+## Channel Mapping
+| Partner | Channel/protocol | Data format | Authentication | Notes |
+|---|---|---|---|---|
+| <Partner> | <e.g. REST/HTTPS> | <e.g. JSON> | <e.g. OAuth2> | <Optional> |
 
-```mermaid
-graph LR
-    A[Benutzer] -->|<Interaktion>| S[System]
-    S -->|<Daten>| B[Externes System 1]
-    C[Externes System 2] -->|<Daten>| S
+## Business-to-Technical Mapping
+| Business interface | Technical implementation |
+|---|---|
+| <e.g. order intake> | <e.g. POST /api/orders over HTTPS, JSON> |
 ```
 
-## Kommunikationspartner
+## Best practices
 
-| Partner | Eingabe (an System) | Ausgabe (vom System) | Beschreibung |
-|---------|---------------------|---------------------|-------------|
-| <Benutzer/Rolle> | <Was sendet der Partner?> | <Was erhält der Partner?> | <Kurzbeschreibung> |
-| <Externes System 1> | <Eingabedaten> | <Ausgabedaten> | <Kurzbeschreibung> |
-```
+Include a context diagram and partner table; show every external interface; give an overview rather than implementation detail; show data flows (not only dependencies); distinguish what flows from how it is transported; call out risky interfaces; and group partners when there are many.
 
-### 03-02-Technischer-Kontext.md
+## Cross-references
 
-```markdown
-# Technischer Kontext
-
-## Technisches Kontextdiagramm
-
-<!-- Zeigt die Kanäle und Protokolle zu den Kommunikationspartnern -->
-
-```mermaid
-graph LR
-    A[Benutzer] -->|HTTPS| S[System]
-    S -->|JDBC/TLS| DB[(Datenbank)]
-    S -->|REST/HTTPS| E[Externes System]
-    MQ[Message Broker] -->|AMQP| S
-```
-
-## Kanal-Zuordnung
-
-| Partner | Kanal/Protokoll | Datenformat | Authentifizierung | Bemerkung |
-|---------|----------------|-------------|-------------------|-----------|
-| <Partner 1> | <z.B. REST/HTTPS> | <z.B. JSON> | <z.B. OAuth2> | <optional> |
-| <Partner 2> | <z.B. AMQP> | <z.B. Protobuf> | <z.B. mTLS> | <optional> |
-
-## Mapping fachlich → technisch
-
-| Fachliche Schnittstelle | Technische Realisierung |
-|------------------------|------------------------|
-| <z.B. Bestelleingang> | <z.B. POST /api/orders, JSON über HTTPS> |
-```
-
-## Best Practices (aus arc42-Tipps)
-
-- **Kontextdiagramm ist Pflicht**: Zeige das System als Blackbox mit allen externen Partnern
-- **Tabelle kombinieren**: Diagramm plus Tabelle ist die effektivste Darstellung
-- **Alle Schnittstellen zeigen**: Keine externe Schnittstelle weglassen
-- **Überblick statt Details**: Kontext soll Überblick geben, nicht zu viele Details
-- **Datenflüsse zeigen**: Im fachlichen Kontext Datenflüsse statt nur Abhängigkeiten
-- **Fachlich und technisch trennen**: Fachlicher Kontext zeigt WAS fließt, technischer Kontext zeigt WIE
-- **Risiken an Schnittstellen markieren**: Besonders risikobehaftete externe Schnittstellen kennzeichnen
-- **Kategorisieren bei vielen Partnern**: Bei >10 externen Systemen gruppieren/clustern
-
-## Querverweise
-
-- → **Sektion 5** (Bausteinsicht): Externe Schnittstellen aus dem Kontext müssen in der Bausteinsicht Level 1 wieder auftauchen
-- → **Sektion 7** (Verteilungssicht): Technischer Kontext und Verteilungssicht haben Überschneidungen
-- → **Sektion 10** (Qualitätsanforderungen): Quality-of-Service an externen Schnittstellen
+- **Section 5:** External interfaces in the context must appear in the Level 1 building-block view.
+- **Section 7:** Technical context overlaps with deployment.
+- **Section 10:** Capture interface quality-of-service requirements.

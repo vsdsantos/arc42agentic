@@ -1,28 +1,28 @@
-# Begriffe
+# Terms
 
-| Begriff | Erklärung |
+| Term | Definition |
 | --- | --- |
-| 50-Züge-Regel | Regel im Schach, die besagt, dass ein Spieler ein *Remis* reklamieren kann, wenn 50 Züge lang kein Bauer bewegt und keine Figur geschlagen wurde. |
-| Alpha-Beta-Suche | Deutliche Verbesserung des *Minimax-Algorithmus*, in dem Teile des Suchbaumes “weggeschnitten” werden können, ohne dabei zu einem anderen Ergebnis zu kommen. |
-| Einstellen | Anfängerfehler im Schach. Eine eigene Figur wird eingestellt, wenn sie auf ein vom Gegner angegriffenes Feld gezogen wird und von diesem gefahrlos geschlagen werden kann. |
-| Endspiel | Als Endspiel bezeichnet man im Schach die Endphase einer Partie. Sie ist dadurch gekennzeichnet, dass nur noch wenige Figurenarten auf dem Brett sind. |
-| Engine | Auch Schach-Engine. Bezeichnung für den Teil des Schachprogramms, der die Züge berechnet. Typischerweise hat eine Engine keine grafische Benutzeroberfläche. |
-| en passant | Spezieller Bauernzug im Schach. Wenn ein Bauer zwei Felder vorgeht und ein gegnerischer Bauer ihn hätte schlagen können, wäre er nur eins vorgegangen, darf dieser en passant schlagen. |
-| Eröffnung | Erste Phase einer Schachpartie. Das Erfahrungswissen hierzu füllt viele Bücher und umfangreiche Datenbanken. |
-| FEN | Forsyth-Edwards-Notation. Kompakte Darstellung einer Schachstellung als Zeichenkette. Wird von vielen Schach-Werkzeugen unterstützt. Einsatz in DokChess in Unit- und Integrationstests. Erläuterung siehe z.B. Wikipedia |
-| FIDE | Fédération Internationale des Échecs, Internationaler Schachverband. |
-| Gabel | Taktikmotiv im Schach, bei dem eine Figur zwei (oder mehr) gegnerische Figuren gleichzeitig bedroht. |
-| Halbzug | Aktion (Spielzug) eines einzelnen Spielers. Im Gegensatz zur Folge von weißem und schwarzem Zug, die z.B. beim Nummerieren als Zug gezählt wird. |
-| Matt | Auch Schachmatt. Ende einer Schachpartie, bei dem der König des am Zug befindlichen Spielers angegriffen ist und dieser keinen gültigen Zug hat (dem Angriff also nicht ausweichen kann). Der Spieler hat verloren. |
-| Minimax-Algorithmus | Algorithmus zur Ermittlung des besten Zuges unter der Berücksichtigung aller Optionen beider Spieler. |
-| Patt | Ende einer Schachpartie, bei dem der am Zug befindliche Spieler keinen gültigen Zug hat, sein König aber nicht angegriffen ist. Das Spiel wird *Remis* gewertet. |
-| Polyglot Opening Book | Binäres Dateiformat für Eröffnungsbibliotheken. Anders als bei vielen anderen Formaten ist eine Dokumentation des Formates frei zugänglich. |
-| Remis | Ein Unentschieden im Schach. Es gibt verschiedene Möglichkeiten dazu, eine ist das *Patt*. |
-| Rochade | Spezieller Spielzug im Schach, bei dem der eigene König und ein eigener Turm zugleich bewegt werden. Dazu müssen verschiedene Voraussetzungen erfüllt sein. |
-| Schach960 | Eine von Bobby Fischer entwickelte Schachvariante, bei die Anfangsstellung aus 960 Möglichkeiten ausgelost wird. Auch als Fischer-Random-Chess bekannt. |
-| Spieß | Taktikmotiv im Schach, bei dem eine geradlinig ziehende Figur mit zwei gegnerischen Figuren auf einer Reihe, Linie oder Diagonalen steht und die vordere der beiden zum Wegziehen zwingt. |
-| Springergabel | Besonders häufige Form der *Gabel* mit einem Springer als angreifende Figur. |
-| Stellungswiederholung | Regel im Schach, die besagt, dass ein Spieler ein *Remis* reklamieren kann, wenn dieselbe Stellung mindestens zum dritten Mal auftritt. |
-| Umwandlung | Regel im Schach, nach der ein Bauer, der die gegnerische Grundlinie erreicht, sofort in Dame, Turm, Läufer oder Springer umgewandelt wird. |
-| WinBoard-Protokoll | siehe *XBoard-Protokoll* |
-| XBoard-Protokoll | Textbasiertes Protokoll zur Kommunikation zwischen Schach-Frontends und *Engines*. Auch als “Winboard” oder (seltener) als “Chess Engine Communication Protocol” bezeichnet. |
+| 50-move rule | A chess rule that allows a player to claim a draw if no pawn has moved and no piece has been captured for 50 moves. |
+| Alpha-beta search | An optimization of the *Minimax algorithm* that prunes parts of the search tree without changing the result. |
+| Hanging piece | A chess beginner's mistake: a piece is left hanging when it is moved to a square attacked by the opponent, where it can be captured safely. |
+| Endgame | The final phase of a chess game, characterized by only a few types of pieces remaining on the board. |
+| Engine | Also chess engine. The part of a chess program that calculates moves. An engine typically has no graphical user interface. |
+| En passant | A special pawn capture. If a pawn advances two squares and an opposing pawn could have captured it had it advanced only one square, the opposing pawn may capture it en passant. |
+| Opening | The first phase of a chess game. The accumulated knowledge about openings fills many books and extensive databases. |
+| FEN | Forsyth–Edwards Notation. A compact string representation of a chess position supported by many chess tools. Used in DokChess unit and integration tests. See, for example, Wikipedia for an explanation. |
+| FIDE | Fédération Internationale des Échecs, the International Chess Federation. |
+| Fork | A chess tactic in which one piece simultaneously attacks two or more opposing pieces. |
+| Ply | A single move by one player. This differs from a full move, which consists of one move by White and one by Black. |
+| Checkmate | The end of a chess game in which the current player's king is under attack and they have no legal move to escape it. That player loses. |
+| Minimax algorithm | An algorithm for finding the best move while considering all options available to both players. |
+| Stalemate | The end of a chess game in which the player to move has no legal move, but their king is not in check. The game is a *draw*. |
+| Polyglot Opening Book | A binary file format for opening books. Unlike many other formats, its specification is freely available. |
+| Draw | A tie in chess. There are several ways a game can end in a draw, one of which is *stalemate*. |
+| Castling | A special move that moves a player's king and one of their rooks at the same time. Several conditions must be met. |
+| Chess960 | A chess variant developed by Bobby Fischer in which the starting position is randomly selected from 960 possibilities. Also known as Fischer Random Chess. |
+| Skewer | A chess tactic in which a sliding piece attacks two opposing pieces on the same rank, file, or diagonal, forcing the piece in front to move. |
+| Knight fork | A common type of *fork* in which the attacking piece is a knight. |
+| Threefold repetition | A chess rule that allows a player to claim a draw if the same position occurs at least three times. |
+| Promotion | The rule that a pawn reaching the opponent's back rank is immediately promoted to a queen, rook, bishop, or knight. |
+| WinBoard protocol | See *XBoard protocol*. |
+| XBoard protocol | A text-based protocol for communication between chess frontends and *engines*. Also known as “WinBoard” or, less commonly, the “Chess Engine Communication Protocol.” |

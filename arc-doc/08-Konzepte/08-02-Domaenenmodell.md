@@ -1,34 +1,25 @@
-# Domänenmodell
+# Chess Domain Model
 
-## 8.2 Schach-Domänenmodell
+## 8.2 Chess Domain Model
 
-> “Das Schachspiel wird zwischen zwei Gegnern gespielt, die abwechselnd ihre Figuren auf einem quadratischen Spielbrett, Schachbrett genannt, ziehen.”
+> “A game of chess is played between two opponents who move their pieces alternately on a square board called a chessboard.”
 >
-> (Zitat aus den FIDE-Regeln)
+> (Quote from the FIDE Laws of Chess)
 
-Die verschiedenen Systemteile tauschen schachspezifische Daten aus.
-Hierzu zählen vor allem die Situation auf dem Brett (Stellung), sowie gegnerische und eigene Züge.
-Als Aufruf- und Rückgabeparameter finden in allen Modulen dieselben Klassen Verwendung.
+The different parts of the system exchange chess-specific data, especially the board position and the moves made by both sides. All modules use the same classes for input and return parameters.
 
-An dieser Stelle finden Sie einen groben Überblick über diese Datenstrukturen und deren Abhängigkeiten untereinander.
-Details sind in der Quelltextdokumentation (javadoc) enthalten.
-Die Klassen und Aufzählungstypen (enums) befinden sich im Paket *de.dokchess.allgemein*.
+This section provides a high-level overview of these data structures and their dependencies. Details are in the source-code documentation (Javadoc). The classes and enums are in the *de.dokchess.allgemein* package.
 
-Eine Schachfigur ist gekennzeichnet durch Farbe (schwarz oder weiß) und Art (König, Dame, …).
-Im Domänenmodell von DokChess weiß eine Figur nicht, wo sie steht.
-Die Klasse ist unveränderlich (immutable) wie alle anderen im Domänenmodell auch.
+A chess piece is defined by its color (black or white) and type (king, queen, etc.). In DokChess's domain model, a piece does not know where it is located. Like all other classes in the domain model, it is immutable.
 
-![Eine Figur hat eine Farbe (z.B. weiß) und eine Art (z.B. Bauer)](../images/Abb09_18_Figur.png)
+![A piece has a color (e.g. white) and a type (e.g. pawn)](../images/Abb09_18_Figur.png)
 
-Das Schachbrett besteht aus 8 x 8 Feldern die in 8 Reihen (1-8) und 8 Linien (a-h) angeordnet sind. Die Klasse *Feld* beschreibt ein ebensolches. Da ein Feld maximal von einer Figur besetzt sein kann, reicht für die Angabe eines Zuges, von wo nach wo gezogen wird. Einzige Ausnahme bildet die Umwandlung eines Bauern auf der gegnerischen Grundlinie, da der Spieler selbst entscheidet, in welche Figur er umwandelt (in der Regel, aber nicht zwingend, eine Dame). Rochadezüge werden als Königszüge über zwei Felder in die entsprechende Richtung repräsentiert.
+The chessboard consists of 8 × 8 squares arranged in 8 ranks (1–8) and 8 files (a–h). The *Feld* class represents a square. Since a square can contain at most one piece, a move needs only to specify its origin and destination. The only exception is pawn promotion on the opponent's back rank, where the player chooses which piece to promote to (usually, but not necessarily, a queen). Castling is represented as a king move of two squares in the relevant direction.
 
-![Ein Zug geht von einem Feld zu einem Feld](../images/Abb09_19_Zug.png)
+![A move goes from one square to another](../images/Abb09_19_Zug.png)
 
-Die Klasse *Stellung* stellt die aktuelle Situation auf dem Brett dar.
-Vor allem sind das die Figuren auf dem Brett, das intern als zweidimensionales Array (8 x 8) implementiert ist.
-Falls ein Feld unbesetzt ist, steht null im Array.
-Zur Komplettierung der Spielsituation gehört die Information, wer am Zug ist, ob noch Rochaden möglich sind und ob en passant geschlagen werden kann.
+The *Stellung* class represents the current board position. It primarily contains the pieces on the board, represented internally as a two-dimensional array (8 × 8). Empty squares are represented by `null`. The complete game state also includes whose turn it is, whether castling is still possible, and whether an en passant capture is available.
 
-![Die Klasse Stellung (Ausschnitt, Details wie Rochade fehlen)](../images/Abb09_20_Stellung.png)
+![The Stellung class (excerpt; castling details omitted)](../images/Abb09_20_Stellung.png)
 
-Die Klasse *Stellung* ist ebenfalls unveränderlich, die Methode *fuehreZugAus()* liefert eine neue Stellung mit der veränderten Spielsituation zurück ([→ Entscheidung 9.2 „Sind Stellungsobjekte veränderlich oder nicht?“](../09-Entscheidungen/09-02-Stellungsobjekte.md)).
+The *Stellung* class is also immutable. Its `fuehreZugAus()` method returns a new position with the updated game state ([→ Decision 9.2, “Should position objects be mutable?”](../09-Entscheidungen/09-02-Stellungsobjekte.md)).

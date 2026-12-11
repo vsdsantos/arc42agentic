@@ -1,23 +1,17 @@
-# Spielstärke
+# Playing Strength
 
-## 11.3 Risiko: Erreichen der Spielstärke scheitert
+## 11.3 Risk: Target Playing Strength Is Not Achieved
 
-Die [Qualitätsziele](../01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md) fordern sowohl eine akzeptable Spielstärke wie auch eine einfache, leicht zugängliche Lösung.
-Zudem gibt es Anforderungen bezüglich Effizienz.
-Es ist unsicher, ob die anvisierte Java-Lösung mit objektorientiertem Domänenmodell und einfacher Zugauswahl diese konkurrierenden Ziele erreichen kann.
+The [quality goals](../01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md) require both acceptable playing strength and a simple, accessible solution. There are also efficiency requirements. It is uncertain whether the planned Java solution, with its object-oriented domain model and simple move selection, can meet these competing goals.
 
-Das Risiko manifestiert sich durch zu schlechte Spielstärke, zu lange Wartezeiten oder beides.
-Insbesondere bei Live-Vorführungen in Vorträgen wäre das unschön, da die Zuhörer die Lösung dann gar nicht als solche wahrnehmen (sondern als Spielerei).
+The risk could manifest as weak play, long response times, or both. This would be especially problematic during live demonstrations, because the audience might not take the solution seriously and see it as merely a toy.
 
-Unklar ist, ab wann eine Spielstärke als unangemessen schwach angesehen würde.
+It is unclear at what point playing strength would be considered unacceptably weak.
 
-### Eventualfallplanung
+### Contingency plan
 
-In Vorträgen könnten wir auf Teile der Live-Demonstration verzichten.
-Gegebenenfalls zeigen wir im Vorfeld gespielte Partien.
+Parts of the live demonstration could be omitted from presentations. Games played in advance could be shown instead.
 
-### Risikominderung
+### Risk mitigation
 
-Mit Hilfe geeigneter [Szenarien](../10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md) konkretisieren wir die Qualitätsziele.
-Im Anschluss entwickeln wir mit Hilfe von Schachliteratur (konkret Schachaufgaben) Testfälle (Unit- und Integrationstests), die präzisieren, welche Spielstärke wir erwarten.
-So können wir zumindest früh ermitteln, wo die Engine steht.
+We make the quality goals concrete using suitable [scenarios](../10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md). We then use chess literature (specifically, chess problems) to develop test cases (unit and integration tests) that define the expected playing strength. This lets us determine early where the engine stands.

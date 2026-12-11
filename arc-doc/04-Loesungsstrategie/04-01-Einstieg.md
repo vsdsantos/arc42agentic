@@ -1,19 +1,18 @@
-# Einstieg
+# Introduction
 
-## 4.1 Einstieg in die Lösungsstrategie
+## 4.1 Introduction to the Solution Strategy
 
-Die folgende Tabelle stellt die Qualitätsziele von DokChess (siehe [Abschnitt 1.2](../01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md)) passenden Architekturansätzen gegenüber, und erleichtert so einen Einstieg in die Lösung.
+The following table maps DokChess's quality goals (see [Section 1.2](../01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md)) to architectural approaches that support them, providing an introduction to the solution.
 
-| Qualitätsziel | Dem zuträgliche Ansätze in der Architektur |
+| Quality goal | Supporting architectural approaches |
 | --- | --- |
-| Zugängliches Beispiel (Analysierbarkeit) | - Architekturüberblick gegliedert nach arc42 <br> - Explizites, objektorientiertes Domänenmodell <br> - Modul-, Klassen- und Methodennamen in Deutsch, um englische Schachbegriffe zu vermeiden <br> - Ausführliche Dokumentation der öffentlichen Schnittstellen in javadoc |
-| Einladende Experimentierplattform (Änderbarkeit) | - verbreitete Programmiersprache Java, → **(a)** <br> - Schnittstellen für Kernabstraktionen (z.B. Stellungsbewertung, Spielregeln) <br> - Unveränderliche Objekte (Stellung, Zug, …) erleichtern Implementierung vieler Algorithmen <br> - „Zusammenstecken“ der Bestandteile mit Dependency Injection führt zu Austauschbarkeit, → **(b)** <br> - Hohe Testabdeckung als Sicherheitsnetz |
-| Bestehende Frontends nutzen (Interoperabilität) | - Verwendung des verbreiteten Kommunikationsprotokolls xboard, → **(c)** <br> - Einsatz des portablen Java, → **(a)** |
-| Attraktive Spielstärke (Attraktivität) | - Integration von Eröffnungsbibliotheken → **(d)** <br> - Implementierung des Minimax-Algorithmus und einer geeigneter Stellungsbewertung, → **(e)** <br> - Integrationstests mit Schachaufgaben für taktische Motive und Mattsituationen |
-| Schnelles Antworten auf Züge (Effizienz) | - Reactive Extensions für nebenläufige Berechnung mit neu gefundenen besseren Zügen als Events → **(f)** <br> - Optimierung des Minimax durch Alpha-Beta-Suche, → **(e)** <br> - Effiziente Implementierung des Domänenmodells <br> - Integrationstests mit Zeitvorgaben |
+| Accessible example (analyzability) | - Architecture overview organized according to arc42<br>- Explicit object-oriented domain model<br>- German module, class, and method names to avoid English chess terminology<br>- Detailed documentation of public interfaces in Javadoc |
+| Inviting experimentation platform (modifiability) | - Widely used Java programming language → **(a)**<br>- Interfaces for core abstractions (e.g. position evaluation, game rules)<br>- Immutable objects (position, move, etc.) make it easier to implement different algorithms<br>- Dependency injection to assemble components makes them interchangeable → **(b)**<br>- High test coverage as a safety net |
+| Use existing frontends (interoperability) | - Widely used XBoard communication protocol → **(c)**<br>- Portable Java → **(a)** |
+| Attractive playing strength (attractiveness) | - Integration of opening books → **(d)**<br>- Minimax algorithm and suitable position evaluation → **(e)**<br>- Integration tests using chess puzzles for tactical motifs and checkmate positions |
+| Respond quickly to moves (efficiency) | - Reactive Extensions to calculate moves concurrently and publish newly found better moves as events → **(f)**<br>- Alpha-beta search to optimize Minimax → **(e)**<br>- Efficient implementation of the domain model<br>- Integration tests with time limits |
 
-Kleine Buchstaben in Klammern → **(x)** verorten einzelne Ansätze aus der Tabelle im folgenden schematischen Bild.
-Der restliche Abschnitt 4 führt in wesentliche Architekturaspekte ein und verweist auf weitere Informationen.
+The lowercase letters in parentheses (**(x)**) locate individual approaches from the table in the schematic diagram below. The rest of Section 4 introduces key architectural aspects and points to further information.
 
-![Informelles Überblicksbild für DokChess](../images/Abb09_06_Ueberblick.png)
-*Bild: Informelles Überblicksbild für DokChess*
+![Informal overview diagram for DokChess](../images/Abb09_06_Ueberblick.png)
+*Figure: Informal overview diagram for DokChess*

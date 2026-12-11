@@ -1,27 +1,21 @@
-# Infrastruktur Windows
+# Windows Infrastructure
 
-## 7.1 Infrastruktur Windows
+## 7.1 Windows Infrastructure
 
-Das Verteilungsdiagramm im Bild unten zeigt den Einsatz von DokChess unter Windows ohne Eröffnungsbibliothek.
-Als Frontend wird exemplarisch Arena verwendet ([→ Entscheidung 9.1 „Wie kommuniziert die Engine mit der Außenwelt?“](../09-Entscheidungen/09-01-Anbindung.md)).
+The deployment diagram below shows DokChess running on Windows without an opening book. Arena is used as an example frontend ([→ Decision 9.1, “How does the engine communicate with the outside world?”](../09-Entscheidungen/09-01-Anbindung.md)).
 
-![Deployment von DokChess auf einem Windows-PC](../images/Abb09_17_DeploymentDokChess.png)
+![DokChess deployed on a Windows PC](../images/Abb09_17_DeploymentDokChess.png)
 
-Software-Voraussetzungen auf dem PC:
+Software prerequisites on the PC:
 
-- Java Runtime Environment SE 11 (oder höher)
-- Die JVM (javaw.exe) muss im Pfad liegen, ansonsten ist dokchess.bat anzupassen
-- Arena (siehe [http://www.playwitharena.de](http://www.playwitharena.de))
+- Java Runtime Environment SE 11 or later
+- The JVM (`javaw.exe`) must be on the path; otherwise, `dokchess.bat` must be adjusted
+- Arena (see [http://www.playwitharena.de](http://www.playwitharena.de))
 
-*DokChess.jar* enthält den kompilierten Java-Quelltext sämtlicher Module und alle nötigen Abhängigkeiten („Über-jar“).
-Die Script-Datei dokchess.bat startet die Java Virtual Machine mit DokChess.
-Beides liegt auf dem Rechner in einem gemeinsamen Verzeichnis, da *dokchess.bat* die jar-Datei relativ anspricht.
+*DokChess.jar* contains the compiled Java code for all modules and all required dependencies (a “fat JAR”). The `dokchess.bat` script starts the Java Virtual Machine with DokChess. Both files are in the same directory on the PC, because `dokchess.bat` refers to the JAR using a relative path.
 
-Innerhalb von Arena wird die Skript-Datei im (deutschen) Menü unter “Motoren|Neuen Motor installieren…” bekannt gemacht.
-Es erscheint eine Dateiauswahl, deren Dateityp sich auf *.bat-Dateien einschränken lässt. Anschließend ist als Motoren-Typ “Winboard” auszuwählen.
-Bei anderen Schach-Frontends erfolgt das Bekanntmachen einer Engine ähnlich, vgl. deren Dokumentation.
+In Arena, register the script using the German menu item “Engines | Install New Engine…”. In the file chooser, filter the file type to `.bat` files, then select “Winboard” as the engine type. Other chess frontends register an engine in a similar way; see their documentation.
 
-### Offene Punkte
+### Open issues
 
-Einige Frontends unter Windows erlauben lediglich das Einbinden einer *.exe-Datei als Engine.
-In diesem Fall müsste DokChess geeignet gewrappt werden.
+Some Windows frontends allow only `.exe` files to be registered as engines. In that case, DokChess would need an appropriate wrapper.

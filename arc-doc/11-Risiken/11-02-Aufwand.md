@@ -1,30 +1,24 @@
-# Aufwand
+# Implementation Effort
 
-## 11.2 Risiko: Aufwand der Implementierung zu hoch
+## 11.2 Risk: Implementation Effort Is Too High
 
-Es liegt keinerlei Erfahrung mit der Schachprogrammierung vor.
-Gleichzeitig wirken die Spielregeln, die wir komplett realisieren sollen ([vgl. Aufgabenstellung](../01-Einfuehrung-und-Ziele/01-01-Aufgabenstellung.md)), umfangreich und kompliziert.
-Die Figurenarten ziehen unterschiedlich, hinzu kommen Spezialregeln wie Patt und Umwandlung.
-Bei Rochade und en passant ist die Partiehistorie, und nicht nur die aktuelle Situation auf dem Brett relevant.
+There is no prior experience with chess programming. At the same time, the rules we need to implement in full ([see Requirements Overview](../01-Einfuehrung-und-Ziele/01-01-Aufgabenstellung.md)) seem extensive and complicated. Different piece types move differently, and there are special rules such as stalemate and promotion. Castling and en passant depend on the history of the game, not just the current board position.
 
-Die Programmierung der Algorithmen ist ebenfalls nicht-trivial.
-Für die Anbindung von Eröffnungsbibliotheken und Endspieldatenbanken ist eine umfangreiche Recherche erforderlich.
+Implementing the algorithms is also non-trivial. Connecting to opening books and endgame databases requires extensive research.
 
-Die Implementierung von DokChess verläuft nebenher in der freien Zeit.
-Es ist unklar, ob die Zeit reicht, um innerhalb des Zeitplans ([→ 2.2 Organisatorische Randbedingungen](../02-Randbedingungen/02-02-Organisatorisch.md)) vorzeigbare Ergebnisse zu präsentieren.
+DokChess is being developed in the team's free time. It is unclear whether there will be enough time to produce demonstrable results on schedule ([→ 2.2 Organizational Constraints](../02-Randbedingungen/02-02-Organisatorisch.md)).
 
-### Eventualfallplanung
+### Contingency plan
 
-Falls zu den Vorträgen in März und Mai 2011 keine lauffähige Fassung vorliegt, könnte eine Live-Demonstration entfallen.
-Den kostenlosen Abendvortrag beim Schulungsunternehmen im März könnten wir sogar komplett absagen (Schaden: Imageverlust).
+If no working version is available for the talks in March and May 2011, the live demonstration could be omitted. The free evening talk at the training company in March could even be cancelled entirely (with reputational damage).
 
-### Risikominderung
+### Risk mitigation
 
-Wir reduzieren den Aufwand dadurch, dass wir folgende Spielregeln zunächst nicht implementieren:
+We reduce the effort by initially not implementing the following chess rules:
 
-- 50-Züge-Regel
-- Stellungswiederholung
+- 50-move rule
+- Threefold repetition
 
-Das Fehlen hat geringe Konsequenzen bezüglich der Spielstärke, und keine bezüglich der Korrektheit des Spiels der Engine.
+Their absence has little impact on playing strength and does not affect the correctness of the engine's play.
 
-Die Anbindung von Eröffnungsbibliotheken und Endspieldatenbanken priorisieren wir niedrig und stellen es hinten an.
+We assign low priority to connecting opening books and endgame databases.

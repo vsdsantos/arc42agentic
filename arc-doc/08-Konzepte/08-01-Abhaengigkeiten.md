@@ -1,15 +1,13 @@
-# Abhängigkeiten
+# Dependencies Between Modules
 
-## 8.1 Abhängigkeiten zwischen Modulen
+## 8.1 Dependencies Between Modules
 
-DokChess soll zum Experimentieren und zum Erweitern der Engine einladen ([→ 1. Aufgabenstellung](../01-Einfuehrung-und-Ziele/01-01-Aufgabenstellung.md)). Die Module sind daher über Schnittstellen lose gekoppelt.
-Module sind Implementierungen von Java-Schnittstellen. Java-Klassen, welche Teile benötigen, signalisieren dies über entsprechende Methoden *set«Module»(«Interface» …)*.
-Sie kümmern sich nicht selbst um das Auflösen einer Abhängigkeit, indem sie beispielsweise Exemplare mit new bauen, oder eine Factory bemühen.
-Stattdessen löst der Verwender die Abhängigkeiten auf, indem er passende Implementierungen erzeugt und über die Setter-Methoden zusammensteckt ([Dependency Injection](https://martinfowler.com/articles/injection.html), kurz DI).
+DokChess is intended to invite experimentation and extension of the engine ([→ Section 1, Requirements Overview](../01-Einfuehrung-und-Ziele/01-01-Aufgabenstellung.md)). Its modules are therefore loosely coupled through interfaces.
 
-Dies ermöglicht die Verwendung alternativer Implementierungen innerhalb des Rahmens DokChess und das Hinzufügen von Funktionalität über das Decorator-Pattern [Gamma+94]. Auch Lösungsansätze aspektorientierter Programmierung (AOP), die auf Dynamic Proxies basieren, sind auf Java Interfaces leicht anwendbar. Nicht zuletzt wirkt sich dieser Umgang mit Abhängigkeiten positiv auf die Testbarkeit ([→ Konzept 8.7](08-07-Testbarkeit.md)) aus.
+Modules are implementations of Java interfaces. Java classes that need other modules indicate this through methods such as `set<Module>(<Interface> …)`. They do not resolve dependencies themselves—for example, by constructing instances with `new` or using a factory. Instead, the caller resolves dependencies by creating suitable implementations and wiring them together through setter methods ([Dependency Injection](https://martinfowler.com/articles/injection.html), or DI).
 
-DokChess verzichtet auf die Verwendung eines speziellen DI Frameworks.
-Die Module werden im Quelltext hart verdrahtet, allerdings nur in Unit-Tests und Glue-Code (z.B. der Main-Klasse). Um experimentierfreudigen Anwendern bezüglich einer konkreten DI-Implementierung freie Wahl zu lassen, findet insbesondere keine annotationsgetriebene Konfiguration statt.
+This allows alternative implementations within DokChess and lets users add functionality using the Decorator pattern [Gamma+94]. Aspect-oriented programming (AOP) approaches based on dynamic proxies also work well with Java interfaces. This approach to dependencies also improves testability ([→ Concept 8.7](08-07-Testbarkeit.md)).
 
-Da die Java-Module reine POJOs (Plain old Java objects) sind, steht einer Konfiguration beispielsweise mit dem [Spring Framework](https://projects.spring.io/spring-framework/) oder CDI (Contexts and Dependency Injection for the Java EE Platform) nichts im Wege.
+DokChess does not use a dedicated DI framework. Modules are wired directly in source code, but only in unit tests and glue code (e.g. the `Main` class). To let experimenters choose a DI implementation, configuration is not driven by annotations.
+
+Since the Java modules are plain old Java objects (POJOs), they can be configured with frameworks such as [Spring](https://projects.spring.io/spring-framework/) or CDI (Contexts and Dependency Injection for the Java EE Platform).

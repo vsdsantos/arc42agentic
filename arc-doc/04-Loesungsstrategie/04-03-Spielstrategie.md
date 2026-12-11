@@ -1,10 +1,9 @@
-# Spielstrategie
+# Playing Strategy
 
-## 4.3 Spielstrategie
+## 4.3 Playing Strategy
 
-Für die Integration von Eröffnungsbibliotheken wurde das Dateiformat „Polyglot Opening Book“ implementiert ([→ Bausteinsicht 5.5 “Eröffnung“](../05-Bausteinsicht/05-05-Eroeffnung.md)), DokChess antwortet dadurch zu Beginn mit „Buchwissen“.
+DokChess implements the “Polyglot Opening Book” file format for integrating opening books ([→ Building Block View 5.5, “Opening”](../05-Bausteinsicht/05-05-Eroeffnung.md)). This lets DokChess respond with “book knowledge” at the beginning of a game.
 
-Für die Spielstrategie im weiteren Partieverlauf ist ein klassischer [Minimax­-Algorithmus](https://de.wikipedia.org/wiki/Minimax-Algorithmus) mit fester Suchtiefe im Spielbaum verantwortlich.
-Dessen Basis-Implementierung ist nicht nebenläufig, die Bewertung einer Stellung an einem Terminalknoten im Spielbaum basiert ausschließlich auf dem Material ([→ Bausteinsicht Ebene 2, 5.6 “Engine“](../05-Bausteinsicht/05-06-Ebene-2-Engine.md)). Diese einfachen Implementierungen erfüllen unter den gegebenen Randbedingungen bereits die Qualitätsszenarien.
+A classic [Minimax algorithm](https://en.wikipedia.org/wiki/Minimax) with a fixed search depth in the game tree is responsible for playing the rest of the game. Its basic implementation is not concurrent, and position evaluation at a terminal node is based solely on material ([→ Building Block View, Level 2, 5.6, “Engine”](../05-Bausteinsicht/05-06-Ebene-2-Engine.md)). These simple implementations already meet the quality scenarios under the given constraints.
 
-Eine [Alpha­-Beta­-Suche](https://de.wikipedia.org/wiki/Alpha-Beta-Suche) illustriert den einfachen Austausch von Algorithmen. Spielstärke und/oder Effizienz verbessern sich durch die bei gleicher Rechenzeit tiefere Suche im Baum erheblich. Die unveränderlichen Datenstrukturen in DokChess erleichtern auch das Implementieren nebenläufiger Algorithmen; ein paralleler Minimax ist ebenfalls als Beispiel enthalten.
+An [alpha-beta search](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning) demonstrates how easily algorithms can be replaced. It significantly improves playing strength and/or efficiency by searching deeper in the same amount of time. DokChess's immutable data structures also make it easier to implement concurrent algorithms; a parallel Minimax is included as an example.

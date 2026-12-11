@@ -1,4 +1,4 @@
-# 09-02 Stellungsobjekte: veraenderlich oder unveraenderlich
+# 09-02 Mutable or Immutable Position Objects
 
 ## Status
 
@@ -6,64 +6,64 @@ Accepted (2026-03-10)
 
 ## Context
 
-Spielsituationen auf dem Schachbrett (Stellungen) muessen zwischen mehreren DokChess-Modulen ausgetauscht werden. Die zentrale Frage lautet: Soll die Datenstruktur `Stellung` veraenderlich oder unveraenderlich (immutable) sein?
+Chess positions must be exchanged between multiple DokChess modules. The central question is whether the `Stellung` data structure should be mutable or immutable.
 
-Die Entscheidung wirkt breit, da von der Schnittstelle der Stellung saemtliche Module abhaengen. Eine spaetere Aenderung wuerde das Gesamtsystem betreffen.
+This decision has broad impact because all modules depend on the position interface. Changing it later would affect the entire system.
 
-Relevante Einflussfaktoren:
+Relevant factors:
 
-- Randbedingungen ([-> 2.1 Technische Randbedingungen](../02-Randbedingungen/02-01-Technisch.md))
-- Implementierungssprache Java
-- Moderate Hardwareausstattung
-- Massgeblich betroffene Qualitaetsmerkmale ([-> 1.2 Qualitaetsziele](../01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md))
-- Qualitaetsziel: Einladende Experimentierplattform (Aenderbarkeit)
-- Qualitaetsziel: Akzeptable Spielstaerke (Funktionale Eignung)
-- Qualitaetsziel: Schnelles Antworten auf Zuege (Effizienz)
-- Risiken: Aufwand zu hoch ([-> 11.2](../11-Risiken/11-02-Aufwand.md)), Spielstaerke nicht erreichbar ([-> 11.3](../11-Risiken/11-03-Spielstaerke.md))
+- Constraints ([→ 2.1 Technical Constraints](../02-Randbedingungen/02-01-Technisch.md))
+- Java as the implementation language
+- Moderate hardware requirements
+- Relevant quality attributes ([→ 1.2 Quality Goals](../01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md))
+- Quality goal: inviting experimentation platform (modifiability)
+- Quality goal: acceptable playing strength (functional suitability)
+- Quality goal: respond quickly to moves (efficiency)
+- Risks: excessive implementation effort ([→ 11.2](../11-Risiken/11-02-Aufwand.md)), insufficient playing strength ([→ 11.3](../11-Risiken/11-03-Spielstaerke.md))
 
-Annahmen:
+Assumptions:
 
-- Ein fachliches Objektmodell (Feld, Figur, Zug, Stellung) ist effizient genug implementierbar.
-- Nebenlaeufige Algorithmen sollen kuenftig moeglich sein.
+- A domain object model (square, piece, move, position) can be implemented with acceptable performance.
+- Concurrent algorithms should be possible in the future.
 
-Betrachtete Alternativen:
+Alternatives considered:
 
-- **Option 1 (veraenderlich):** Methoden veraendern den Zustand und erlauben z.B. `fuehreZugAus(...)` und `nimmLetztenZugZurueck()`.
-- **Option 2 (unveraenderlich):** `fuehreZugAus(...)` liefert ein neues `Stellung`-Objekt, das Original bleibt unveraendert.
+- **Option 1 (mutable):** Methods modify the state, allowing operations such as `fuehreZugAus(...)` and `nimmLetztenZugZurueck()`.
+- **Option 2 (immutable):** `fuehreZugAus(...)` returns a new `Stellung` object, leaving the original unchanged.
 
-| | (1) veraenderlich | (2) unveraenderlich |
+| | (1) Mutable | (2) Immutable |
 | --- | --- | --- |
-| Implementierungsaufwand | (-) hoeher | (+) geringer |
-| Effizienz (Speicherverbrauch) | (+) sparsamer | (-) Bedarf hoeher |
-| Effizienz (Zeitverhalten) | (o) neutral | (-) schlechter |
-| Eignung fuer nebenlaeufige Algorithmen | (-) schlecht | (+) gut |
-| *Tabelle: Vergleich der Optionen* | | |
+| Implementation effort | (−) Higher | (+) Lower |
+| Efficiency (memory usage) | (+) More efficient | (−) Higher usage |
+| Efficiency (execution time) | (o) Neutral | (−) Slower |
+| Suitability for concurrent algorithms | (−) Poor | (+) Good |
+| *Table: Comparison of the options* | | |
 
 ## Decision
 
-DokChess verwendet fuer `Stellung` die **unveraenderliche Variante (Option 2)**.
+DokChess uses **immutable position objects (Option 2)** for `Stellung`.
 
-Begruendung:
+Rationale:
 
-- Einfachere Implementierung ohne Undo-Mechanik fuer den Suchbaum.
-- Bessere Eignung fuer nebenlaeufige Ausfuehrung.
-- Effizienznachteile wurden vorab geprueft: In einem Prototypvergleich (Mattsuche, Minimax, Matt in 3) lag die unveraenderliche Variante bei ca. 30 Prozent laengerer Laufzeit, aber weiterhin innerhalb der geforderten Grenzen.
+- Simpler implementation without undo logic for the search tree
+- Better suitability for concurrent execution
+- The efficiency impact was tested in advance: in a prototype comparison (checkmate search, Minimax, mate in 3), the immutable option took about 30% longer but still met the required limits
 
 ## Consequences
 
-Positive Konsequenzen:
+Positive:
 
-- Geringerer Implementierungsaufwand in der Suchlogik, da kein explizites Rueckgaengigmachen von Zuegen erforderlich ist.
-- Robustere Grundlage fuer spaetere Nebenlaeufigkeit.
-- Klarere Nutzungssemantik: alte Stellungen bleiben als Werte erhalten.
+- Less implementation effort in the search logic because moves do not need to be explicitly undone
+- A more robust foundation for future concurrency
+- Clearer usage semantics: previous positions remain available as values
 
-Negative Konsequenzen:
+Negative:
 
-- Hoeherer Speicherbedarf durch haeufiges Erzeugen neuer Stellungen.
-- Mehr Last auf Garbage Collector und potentiell schlechteres Zeitverhalten.
-- Gemessener Effizienznachteil gegenueber Option 1 (im Prototyp ca. 30 Prozent laenger).
+- Higher memory use from frequently creating new positions
+- More garbage-collector activity and potentially slower execution
+- Measured efficiency loss compared with Option 1 (about 30% slower in the prototype)
 
-Folgen fuer die Weiterentwicklung:
+Implications for further development:
 
-- Performance-Optimierungen bleiben relevant (effizientes Kopieren, spaeter Parallelisierung).
-- Der gewaehlte Ansatz wurde mit DokChess 2.0 durch einen parallelen Minimax bereits teilweise adressiert.
+- Performance optimizations remain relevant (efficient copying, and later parallelization).
+- DokChess 2.0 has already partly addressed the chosen approach through a parallel Minimax.

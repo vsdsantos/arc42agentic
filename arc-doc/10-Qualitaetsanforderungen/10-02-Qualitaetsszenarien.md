@@ -1,26 +1,23 @@
-# Qualitätsszenarien
+# Quality Scenarios
 
-## 10.2 Qualitätsszenarien
+## 10.2 Quality Scenarios
 
-Die Anfangsbuchstaben der Bezeichner (IDs) der Szenarien in der folgenden Tabelle  stehen jeweils für das übergeordnete Qualitätsmerkmal, W beispielsweise für Wartbarkeit.
-Diese Bezeichner finden auch im [Qualitätsbaum](10-01-Qualitaetsbaum.md) Verwendung.
-Nicht immer lassen sich die Szenarien eindeutig einem Merkmal zuordnen.
-Sie treten daher mitunter mehrmals im Qualitätsbaum auf.
+The first letter of each scenario ID in the following table indicates its overarching quality attribute; for example, W stands for maintainability. These IDs are also used in the [quality tree](10-01-Qualitaetsbaum.md). A scenario does not always map uniquely to one attribute, so it may appear more than once in the tree.
 
-| ID | Szenario |
+| ID | Scenario |
 | --- | --- |
-| W01 | Jemand mit Grundkenntnissen in UML und Schach möchte einen Einstieg in die Architektur von DokChess finden. Lösungsstrategie und Entwurf erschließen sich ihr oder ihm innerhalb von 15 Minuten. |
-| W02 | Ein Architekt, der arc42 anwenden möchte, sucht zu einem beliebigen Kapitel des Template einen konkreten Beispielinhalt und findet ihn unverzüglich in der Dokumentation. |
-| W03 | Eine erfahrene Java-Entwicklerin sucht die Implementierung eines im Entwurf beschriebenen Moduls. Sie findet sie ohne Umwege oder fremde Hilfe im Quelltext. |
-| W04 | Ein Entwickler implementiert eine neue Stellungsbewertung. Er kann sie ohne Änderung und ohne Übersetzung vorhandenen Codes in bestehende Strategien integrieren. |
-| W05 | Eine Entwicklerin implementiert eine figurenzentrierte Bitboard-Repräsentation der Spielsituation. Der Aufwand dazu beträgt inklusive des Austauschs der bestehenden, feldzentrierten Darstellung durch die neue maximal eine Woche. |
-| K01 | Ein Benutzer will DokChess mit einem Schach-Frontend verwenden, das ein von der Lösung implementiertes Kommunikationsprotokoll unterstützt. Das Einbinden erfordert keinerlei Programmieraufwand, die Konfiguration innerhalb des Frontend ist innerhalb von zehn Minuten durchgeführt und getestet. |
-| F01 | In einer Spielsituation hat die Engine einen oder mehrere regelkonforme Züge zur Auswahl. Sie antwortet mit einem dieser Züge. |
-| F02 | Ein schwacher Spieler zieht in einer Partie gegen die Engine eine Figur ungedeckt und frei von Sinn auf ein von der Engine angegriffenes Feld. Die Engine im Anschluss am Zug nimmt die „eingestellte“ Figur. |
-| F03 | Der Engine eröffnet sich eine Springergabel, um Dame oder Turm zu gewinnen. Die Engine gewinnt Dame (bzw. Turm) gegen Springer. |
-| F04 | In einer Partie ergibt sich für die Engine ein Matt in zwei Zügen. Die Engine zieht sicher zum Sieg. |
-| E01 | Während einer Partie antwortet die Engine auf gegnerische Züge innerhalb von fünf Sekunden mit einem Zug. |
-| E02 | Eine in ein grafisches Frontend integrierte Engine spielt schwarz, der menschliche Spieler zieht an. Die Engine antwortet innerhalb von maximal zehn Sekunden mit ihrem ersten Zug, der Benutzer erhält spätestens nach fünf Sekunden eine Rückmeldung, dass die Engine „denkt“. |
-| Z01 | Der Engine wird im Spielverlauf ein unzulässiger Gegenzug präsentiert. Die Engine lehnt den Zug ab, erlaubt im Anschluss die Eingabe eines anderen Zugs und spielt fehlerfrei weiter. |
-| Z02 | Der Engine wird zum Spielbeginn eine unzulässige Stellung präsentiert. Die Engine erkennt die Situation und beendet das Spiel. |
-| P01 | Eine Java-Programmiererin will DokChess mit einem Schach-Frontend verwenden, welches das Einbinden von Engines erlaubt, aber keines der implementierten Protokolle unterstützt. Sie kann das neue Protokoll ohne Änderung am bestehenden Code implementieren und die Engine anschließend wie gewohnt einbinden. |
+| W01 | Someone with basic UML and chess knowledge wants an introduction to DokChess's architecture. They understand the solution strategy and design within 15 minutes. |
+| W02 | An architect who wants to use arc42 looks for concrete example content for any chapter of the template and finds it immediately in the documentation. |
+| W03 | An experienced Java developer looks for the implementation of a module described in the design. They find it in the source code without detours or outside help. |
+| W04 | A developer implements a new position evaluation. They can integrate it into existing strategies without changing or recompiling existing code. |
+| W05 | A developer implements a piece-centric bitboard representation of the game position. The work, including replacing the existing square-centric representation, takes no more than one week. |
+| K01 | A user wants to use DokChess with a chess frontend that supports a communication protocol implemented by the solution. Integration requires no programming, and configuration and testing in the frontend take no more than ten minutes. |
+| F01 | The engine has one or more legal moves available in a game position. It responds with one of them. |
+| F02 | In a game against the engine, a weak player carelessly moves a piece to a square attacked by the engine. When it is the engine's turn, it captures the “hanging” piece. |
+| F03 | The engine can use a knight fork to win a queen or rook. It wins the queen (or rook) in exchange for the knight. |
+| F04 | The engine has a forced mate in two. It reliably plays the winning sequence. |
+| E01 | During a game, the engine responds to an opponent's move within five seconds. |
+| E02 | An engine integrated into a graphical frontend plays Black, and the human player moves first. The engine responds to the first move within ten seconds, and the user receives feedback that the engine is “thinking” within five seconds. |
+| Z01 | The engine is presented with an illegal opponent move during a game. It rejects the move, allows another move to be entered, and continues playing correctly. |
+| Z02 | The engine is presented with an illegal position at the start of a game. It detects the problem and ends the game. |
+| P01 | A Java developer wants to use DokChess with a chess frontend that supports engine integration but not any protocol implemented by the solution. They can implement the new protocol without changing existing code and then integrate the engine as usual. |

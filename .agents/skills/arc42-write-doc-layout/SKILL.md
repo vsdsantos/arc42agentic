@@ -1,18 +1,17 @@
 ---
 name: arc42-write-doc-layout
-description: "Verzeichnisstruktur und Dateikonventionen für arc42-Dokumentationen beim Schreiben. Definiert Standard-Ordnerstruktur, Dateinamen-Konventionen und Erkennung bestehender Strukturen. Use when: arc42 Ordnerstruktur anlegen, Dateien benennen, bestehende Struktur erkennen, Verzeichnisse erstellen."
+description: "Defines the directory structure, file naming conventions, and layout detection rules used when creating arc42 documentation."
 ---
 
-# arc42-Write-Doc-Layout Skill
+# arc42 Writing Layout
 
-Dieser Skill definiert die Standard-Verzeichnisstruktur und Dateinamen-Konventionen für das Schreiben von arc42-Dokumentationen.
+This skill defines the default directory structure and file naming conventions for creating arc42 documentation.
 
-## Standard-Verzeichnisstruktur (Multi-Folder)
+## Default multi-folder layout
 
-```
+```text
 <doc-root>/
-├── 00-Ueberblick/
-│   └── 00-00-Overview.md
+├── 00-Ueberblick/00-00-Overview.md
 ├── 01-Einfuehrung-und-Ziele/
 │   ├── 01-01-Aufgabenstellung.md
 │   ├── 01-02-Qualitaetsziele.md
@@ -24,51 +23,43 @@ Dieser Skill definiert die Standard-Verzeichnisstruktur und Dateinamen-Konventio
 ├── 03-Kontextabgrenzung/
 │   ├── 03-01-Fachlicher-Kontext.md
 │   └── 03-02-Technischer-Kontext.md
-├── 04-Loesungsstrategie/
-│   └── 04-01-Strategie.md
+├── 04-Loesungsstrategie/04-01-Strategie.md
 ├── 05-Bausteinsicht/
 │   ├── 05-01-Ebene-1.md
-│   └── 05-02-Ebene-2-<Name>.md
-├── 06-Laufzeitsicht/
-│   └── 06-01-<Szenario>.md
-├── 07-Verteilungssicht/
-│   └── 07-01-Infrastruktur.md
-├── 08-Konzepte/
-│   └── 08-XX-<Konzeptname>.md
-├── 09-Entscheidungen/
-│   └── 09-XX-<Entscheidung>.md
+│   └── 05-02-Ebene-2-<name>.md
+├── 06-Laufzeitsicht/06-01-<scenario>.md
+├── 07-Verteilungssicht/07-01-Infrastruktur.md
+├── 08-Konzepte/08-XX-<concept-name>.md
+├── 09-Entscheidungen/09-XX-<decision>.md
 ├── 10-Qualitaetsanforderungen/
 │   ├── 10-01-Qualitaetsbaum.md
 │   └── 10-02-Qualitaetsszenarien.md
-├── 11-Risiken/
-│   └── 11-XX-<Risiko>.md
-├── 12-Glossar/
-│   └── 12-01-Begriffe.md
+├── 11-Risiken/11-XX-<risk>.md
+├── 12-Glossar/12-01-Begriffe.md
 └── images/
 ```
 
-## Dateinamen-Konventionen
+## File naming conventions
 
 - Format: `<SS>-<NN>-<Name>.md`
-  - `SS` = Zweistellige Sektionsnummer (01-12)
-  - `NN` = Zweistellige laufende Nummer innerhalb der Sektion
-  - `<Name>` = Sprechender Kurzname, Kebab-Case, keine Umlaute
-- Beispiele: `08-03-Fehlerbehandlung.md`, `09-01-Anbindung.md`
-- Sonderzeichen vermeiden: Umlaute durch ae/oe/ue/ss ersetzen
-- Sprache: Deutsch (analog zu den Ordnernamen)
+  - `SS` = two-digit section number (01–12)
+  - `NN` = two-digit sequence within the section
+  - `<Name>` = descriptive short name in kebab-case without diacritics
+- Examples: `08-03-error-handling.md`, `09-01-integration.md`
+- Replace accented characters with ASCII equivalents and avoid special characters.
+- Write the **documentation content in English** unless the user requests another language. Existing folder names and file paths may remain unchanged for compatibility.
 
-## Bestehende Struktur erkennen
+## Detect an existing structure
 
-Bevor du Dateien anlegst, prüfe ob im Zielpfad bereits eine Struktur existiert:
+Before creating files:
+1. List existing folders and files in the target directory.
+2. If a structure exists, add missing sections; do not overwrite existing files without asking.
+3. If the directory is empty, create the complete structure.
 
-1. **Verzeichnis auflisten**: Prüfe den Zielpfad auf existierende Ordner/Dateien
-2. **Wenn existierend**: Ergänze fehlende Sektionen, überschreibe NICHT existierende Dateien ohne Rückfrage
-3. **Wenn leer**: Lege die vollständige Struktur an
+## Section folder mapping
 
-## Ordner-Mapping
-
-| Sektion | Ordnername | Skill |
-|---------|-----------|-------|
+| Section | Standard folder | Skill |
+|---|---|---|
 | S0 | `00-Ueberblick/` | — |
 | S1 | `01-Einfuehrung-und-Ziele/` | `arc42-write-s01-introduction` |
 | S2 | `02-Randbedingungen/` | `arc42-write-s02-constraints` |
@@ -83,25 +74,24 @@ Bevor du Dateien anlegst, prüfe ob im Zielpfad bereits eine Struktur existiert:
 | S11 | `11-Risiken/` | `arc42-write-s11-risks` |
 | S12 | `12-Glossar/` | `arc42-write-s12-glossary` |
 
-## Alternative Layouts
+## Alternative layouts
 
-Falls der User ein anderes Layout wünscht:
+If requested, use a different layout.
 
-### Flat-Files
+### Flat files
 
-```
+```text
 <doc-root>/
-├── 01-Einfuehrung-und-Ziele.md
-├── 02-Randbedingungen.md
-├── ...
-└── 12-Glossar.md
+├── 01-introduction-and-goals.md
+├── 02-constraints.md
+└── 12-glossary.md
 ```
 
-### Single-File
+### Single file
 
-```
+```text
 <doc-root>/
-└── architektur.md
+└── architecture.md
 ```
 
-Verwende `## 1. Einführung und Ziele` als Überschriften-Ebene für Sektionen.
+Use `## 1. Introduction and Goals` as the heading level for sections.

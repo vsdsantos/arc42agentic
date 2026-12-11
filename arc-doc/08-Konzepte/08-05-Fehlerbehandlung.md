@@ -1,15 +1,15 @@
-# Fehlerbehandlung
+# Error Handling
 
-## 8.5 Ausnahme- und Fehlerbehandlung
+## 8.5 Exception and Error Handling
 
-DokChess verfügt über keine eigene Oberfläche. Es muss Probleme daher nach außen signalisieren.
+DokChess has no user interface of its own, so it must communicate problems to the outside world.
 
-Die Methoden der DokChess-Subsysteme werfen dazu Runtime Exceptions, im Falle des Engine-Subsystems bei asynchroner Zugermittlung zusätzlich Fehlernachrichten (*onError*). Eigene Erweiterungen (beispielsweise eine eigene Zugauswahl) müssen entsprechend implementiert sein, Checked Exceptions (zum Beispiel *java.io.IOException*) etwa sind geeignet zu verpacken.
+DokChess subsystem methods throw runtime exceptions. During asynchronous move calculation, the Engine subsystem also reports errors through `onError` notifications. Custom extensions (e.g. a custom move-selection strategy) must handle errors accordingly; checked exceptions such as `java.io.IOException` should be wrapped as appropriate.
 
-Die wenigen erwarteten Exceptions bei DokChess zeigt das javadoc der entsprechenden Methoden und Konstruktoren an. Probleme beim Einlesen einer Eröffnungsbibliothek etwa, oder beim Versuch der Zugermittlung innerhalb der Engine bei ungültiger Stellung (falls erkannt). Alle übrigen Exceptions wären Programmierfehler (bitte melden Sie solche Fälle unter [https://github.com/DokChess/](https://github.com/DokChess/).
+The Javadoc for the relevant methods and constructors documents the few expected exceptions in DokChess, such as problems reading an opening book or attempting to calculate a move for an invalid position (if detected). All other exceptions are programming errors; please report them at [https://github.com/DokChess/](https://github.com/DokChess/).
 
-Das XBoard-Subsystem fängt sämtliche Exceptions und kommuniziert sie über das XBoard-Protokoll nach außen (Kommando “tellusererror”). Ein grafisches Frontend visualisiert sie in der Regel in einem Fehler-Dialog oder einer Alert-Box, das folgende Bild zeigt das für das Schachfrontend Arena.
+The XBoard subsystem catches all exceptions and reports them through the XBoard protocol using the `tellusererror` command. A graphical frontend typically displays them in an error dialog or alert box. The image below shows an example in the Arena chess frontend.
 
-![DokChess-Fehlermeldung visualisiert durch Arena: Datei nicht gefunden](../images/Abb09_22_FehlermeldungArena.png)
+![Arena displays a DokChess error: file not found](../images/Abb09_22_FehlermeldungArena.png)
 
-DokChess arbeitet dann “normal” weiter, wobei der Anwender selbst entscheidet, ob ein Fortfahren in der konkreten Situation sinnvoll ist. Beispielsweise könnte er ohne Eröffnungsbibliothek weiterspielen.
+DokChess then continues to operate normally. The user decides whether continuing makes sense in the situation—for example, they can continue playing without an opening book.

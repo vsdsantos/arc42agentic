@@ -1,34 +1,27 @@
-# Fachlicher Kontext
+# Business Context
 
-## 3.1 Fachlicher Kontext
+## 3.1 Business Context
 
-![Fachlicher Kontext von DokChess](../images/Abb09_04_FachlicherKontext.png)
+![Business context of DokChess](../images/Abb09_04_FachlicherKontext.png)
 
 ---
 
-### Menschlicher Gegner (Benutzer)
+### Human opponent (user)
 
-Schach wird zwischen zwei Gegnern gespielt, die abwechselnd ihre Figuren ziehen.
-DokChess übernimmt die Rolle eines der Gegner, und tritt gegen einen menschlichen Gegner an.
-Dazu müssen sich die beiden austauschen, beispielsweise über ihre Züge, oder über Remisangebote.
+Chess is played by two opponents who take turns moving their pieces. DokChess takes the role of one opponent and plays against a human. The two sides need to exchange information, such as their moves and draw offers.
 
-### Computergegner (Fremdsystem)
+### Computer opponent (external system)
 
-Alternativ zu einem menschlichen Gegner kann DokChess auch gegen eine andere Engine antreten.
-Die Anforderungen bezüglich des Informationsaustausches sind die selben.
+Instead of a human opponent, DokChess can also play against another engine. The information exchange requirements are the same.
 
-### Eröffnungen (Fremdsystem)
+### Opening books (external system)
 
-Zur Eröffnung, d.h. zur frühen Phase des Spiels, existiert umfangreiches Wissen in der Schachliteratur.
-Dieses Wissen ist in Form von Bibliotheken und Datenbanken teils frei und teils auch kommerziell verfügbar.
+There is a wealth of chess literature on openings, the early phase of a game. This knowledge is available in libraries and databases, some free and some commercial.
 
-Im Rahmen von DokChess wird keine solche Bibliothek erstellt.
-Stattdessen wird (optional) eine angebunden, um in der Frühphase ein auf Wissen basiertes Spiel zur ermöglichen, wie es menschliche Spieler erwarten.
+DokChess does not create an opening library. Instead, it can optionally connect to one to play knowledge-based moves in the opening, as human players expect.
 
-### Endspiele (Fremdsystem)
+### Endgame tablebases (external system)
 
-Wenn nur noch sehr wenige Figuren auf dem Brett stehen (z.B. nur die beiden Könige und eine Dame), kann analog zu Eröffnungsbibliotheken auf Endspielbibliotheken zurückgegriffen werden.
-Diese beinhalten für jede mögliche Stellung mit dieser Figurenkonstellation die Aussage, ob das Spiel gewonnen, unentschieden oder verloren ist, sowie ggf. den nötigen nächsten Schritt zum Sieg.
+When only a few pieces remain on the board (e.g. just the two kings and a queen), endgame tablebases can be used, similarly to opening books. They record whether every possible position with that combination of pieces is won, drawn, or lost, and may also provide the next move needed to win.
 
-Im Rahmen von DokChess wird keine solche Bibliothek erstellt.
-Stattdessen kann (optional) eine angebunden werden, um klar gewonnene Spiele auch sicher nach Hause zu bringen, oder das Wissen aus den Bibliotheken für Analysen und Stellungsbewertungen zu nutzen.
+DokChess does not create an endgame tablebase. Instead, one can optionally be connected to ensure that clearly won games are converted to wins, or to use the tablebase knowledge for analysis and position evaluation.

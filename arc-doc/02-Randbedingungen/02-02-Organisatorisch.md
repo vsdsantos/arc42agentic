@@ -1,13 +1,13 @@
-# Organisatorisch
+# Organizational Constraints
 
-## 2.2 Organisatorische Randbedingungen
+## 2.2 Organizational Constraints
 
-| Randbedingung | Erläuterungen, Hintergrund |
+| Constraint | Explanation and background |
 | --- | --- |
-| Team | Stefan Zörner, unterstützt durch Kollegen, Bekannte und Interessierte aus Workshops und Seminaren |
-| Zeitplan | Beginn der Entwicklung Dezember 2010, erster lauffähiger Prototyp März 2011 (Abendvortrag beim Schulungsunternehmenin Hamburg), vorzeigbare Version Mai 2011 (Vortrag JAX-Konferenz in Mainz). Fertigstellung Version 1.0: Februar 2012 (Abgabe des Buchmanuskripts für die 1. Auflage) |
-| Vorgehensmodell | Entwicklung risikogetrieben, iterativ und inkrementell. Zur Dokumentation der Architektur kommt arc42 zum Einsatz. Eine Architekturdokumentation gegliedert nach dieser Vorlage ist zentrales Projektergebnis. |
-| Entwicklungswerkzeuge | Entwurf mit Stift und Papier, ergänzend Enterprise Architect. Arbeitsergebnisse zur Architekturdokumentation gesammelt im Confluence Wiki. Erstellung der Java-Quelltexte in Eclipse oder IntelliJ. Die Software muss jedoch auch, allein mit Gradle, also ohne IDE baubar sein. |
-| Konfigurations- und Versionsverwaltung | Zu Beginn (Version 1.0) Subversion bei SourceForge, später Git bei GitHub |
-| Testwerkzeuge und -prozesse | JUnit im Annotationsstil sowohl für inhaltliche Richtigkeit als auch für Integrationstests und die Einhaltung von Effizienzvorgaben |
-| Veröffentlichung als Open Source | Die Quelltexte der Lösung oder zumindest Teile werden als Open Source verfügbar gemacht. Lizenz: GNU General Public License version 3.0 (GPLv3). Gehostet bei GitHub: [https://github.com/DokChess/](https://github.com/DokChess/) |
+| Team | Stefan Zörner, supported by colleagues, acquaintances, and people interested in his workshops and seminars |
+| Schedule | Development began in December 2010. The first working prototype was completed in March 2011 (an evening presentation at the training company in Hamburg), followed by a presentable version in May 2011 (a presentation at the JAX conference in Mainz). Version 1.0 was completed in February 2012 (submission of the manuscript for the first edition of the book). |
+| Process model | Risk-driven, iterative, and incremental development. arc42 is used to document the architecture. Architecture documentation organized according to this template is a key project deliverable. |
+| Development tools | Design with pen and paper, supplemented by Enterprise Architect. Architecture documentation work products are collected in a Confluence wiki. Java source code is created in Eclipse or IntelliJ. The software must also be buildable with Gradle alone, without an IDE. |
+| Configuration and version control | Initially Subversion on SourceForge (version 1.0), later Git on GitHub |
+| Testing tools and processes | JUnit using annotations for functional correctness, integration tests, and compliance with efficiency requirements |
+| Open-source release | The source code, or at least parts of it, is made available as open source under the GNU General Public License version 3.0 (GPLv3), hosted on GitHub: [https://github.com/DokChess/](https://github.com/DokChess/) |

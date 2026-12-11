@@ -1,10 +1,10 @@
-# Technisch
+# Technical Constraints
 
-## 2.1 Technische Randbedingungen
+## 2.1 Technical Constraints
 
-| Randbedingung | Erläuterungen, Hintergrund |
+| Constraint | Explanation and background |
 | --- | --- |
-| Moderate Hardwareausstattung | Betrieb der Lösung auf einem marktüblichen Standard-Notebook, um sie im Rahmen von Seminaren und Konferenzen auf einem solchen zeigen zu können. |
-| Betrieb auf Windows Desktop Betriebssystemen | Standardausstattung von Notebooks bei Mitarbeitern des Schulungsunternehmens zum Zeitpunkt der Konzeption. Hohe Verbreitung dieser Betriebssysteme bei potenziell Interessierten (Zuhörer bei Vorträgen, Teilnehmer bei Seminaren). Unterstützung anderer Betriebssysteme (allen voran Linux und Mac OS X) wünschenswert, aber nicht zwingend erforderlich. |
-| Implementierung in Java | Einsatz als Beispiel in Java-lastigen Seminaren und auf Java-Konferenzen.  Entwicklung unter Version Java SE 6 (DokChess 1.0), später Java SE 7 und Java SE 11. Die Engine soll auch auf neueren Java-Versionen, sobald verfügbar, laufen. |
-| Fremdsoftware frei verfügbar | Falls zur Lösung Fremdsoftware hinzugezogen wird (z.B. grafisches Frontend), sollte diese idealerweise frei verfügbar und kostenlos sein. Die Schwelle der Verwendung wird auf diese Weise niedrig gehalten. |
+| Moderate hardware requirements | The solution must run on a standard, commercially available laptop so it can be demonstrated at seminars and conferences. |
+| Runs on Windows desktop operating systems | This was the standard laptop configuration at the training company when the project was conceived. Windows was also widely used by potential users (conference attendees and seminar participants). Support for other operating systems, especially Linux and macOS, is desirable but not required. |
+| Implemented in Java | Intended for Java-focused seminars and conferences. Development began with Java SE 6 (DokChess 1.0), followed later by Java SE 7 and Java SE 11. The engine should also run on newer Java versions as they become available. |
+| Third-party software is freely available | Any third-party software used (e.g. a graphical frontend) should ideally be freely available at no cost, keeping the barrier to adoption low. |

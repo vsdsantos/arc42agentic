@@ -1,18 +1,14 @@
-# Ebene 2: Engine
+# Level 2: Engine
 
-## 5.6 Ebene 2: Engine (Whitebox)
+## 5.6 Level 2: Engine (White Box)
 
-Die Engine zerfällt wie in der folgenden Abbildung dargestellt in Zugsuche und Stellungsbewertung.
-Falls vorhanden wird die Ermittlung des Zuges zunächst an die Eröffnungsbibliothek delegiert.
-Nur wenn diese keinen Rat weiß, kommt die Zugsuche zum Einsatz.
+As shown in the figure below, the Engine consists of move search and position evaluation. If an opening book is available, the engine first delegates move selection to it. Move search is used only if the book has no recommendation.
 
-![Subsystem Engine, Bausteinsicht, Ebene 2](../images/Abb09_13_Subsystem_Engine.png)
-*Bild: Subsystem Engine, Bausteinsicht, Ebene 2*
+![Engine subsystem, building block view, Level 2](../images/Abb09_13_Subsystem_Engine.png)
+*Figure: Engine subsystem, building block view, Level 2*
 
----
-
-| Modul | Kurzbeschreibung |
+| Module | Brief description |
 | --- | --- |
-| [Zugsuche](05-07-Zugsuche.md) | Ermittelt zu einer Stellung den unter bestimmten Bedingungen optimalen Zug. |
-| [Stellungsbewertung](05-08-Stellungsbewertung.md) | Bewertet eine Stellung aus Sicht eines Spielers. |
-| *Tabelle: Module des Subsystems Engine* | |
+| [Move Search](05-07-Zugsuche.md) | Finds the best move for a position under specified conditions. |
+| [Position Evaluation](05-08-Stellungsbewertung.md) | Evaluates a position from a player's perspective. |
+| *Table: Modules of the Engine subsystem* | |

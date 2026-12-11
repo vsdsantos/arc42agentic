@@ -1,15 +1,15 @@
-# Qualitätsziele
+# Quality Goals
 
-## 1.2 Qualitätsziele
+## 1.2 Quality Goals
 
-Die folgende Tabelle beschreibt die zentralen Qualitätsziele von DokChess, wobei die Reihenfolge eine grobe Orientierung bezüglich der Wichtigkeit vorgibt.
+The following table describes DokChess's primary quality goals. Their order gives a rough indication of their relative importance.
 
-| Qualitätsziel | Motivation und Erläuterung |
+| Quality goal | Motivation and explanation |
 | --- | --- |
-| Zugängliches Beispiel (Analysierbarkeit) | Da DokChess in erster Linie als Anschauungsmaterial für Softwarearchitektur und -entwicklung dient, erschließen sich Entwurf und Implementierung rasch. |
-| Einladende Experimentierplattform (Änderbarkeit) | Alternative Algorithmen und Strategien, etwa zur Bewertung einer Schachstellung, können leicht implementiert und in die Lösung integriert werden. |
-| Bestehende Frontends nutzen (Interoperabilität) | DokChess lässt sich mit angemessenem Aufwand in bestehende grafische Schach-Frontends einbinden. |
-| Akzeptable Spielstärke (Funktionale Eignung) | DokChess spielt stark genug, um schwache Gegner sicher zu schlagen und Gelegenheitsspieler zumindest zu fordern. |
-| Schnelles Antworten auf Züge (Effizienz) | Da DokChess in Seminaren und Vorträgen live demonstriert wird, erfolgt die Berechnung der Spielzüge rasch. |
+| Accessible example (analyzability) | Since DokChess primarily serves as an example of software architecture and development, its design and implementation should be quick to understand. |
+| Inviting experimentation platform (modifiability) | Alternative algorithms and strategies, such as evaluating a chess position, can be implemented and integrated into the solution easily. |
+| Use existing frontends (interoperability) | DokChess can be integrated into existing graphical chess frontends with reasonable effort. |
+| Acceptable playing strength (functional suitability) | DokChess is strong enough to reliably beat weak opponents and at least challenge casual players. |
+| Respond quickly to moves (efficiency) | Since DokChess is demonstrated live in seminars and presentations, it calculates moves quickly. |
 
-Die [Qualitätsszenarien in Abschnitt 10](../10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md) konkretisieren diese Qualitätsziele und dienen insbesondere auch dazu ihre Erreichung zu bewerten.
+The [quality scenarios in Section 10](../10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md) make these goals concrete and, in particular, provide a basis for evaluating whether they have been achieved.

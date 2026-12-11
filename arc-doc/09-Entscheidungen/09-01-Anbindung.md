@@ -1,4 +1,4 @@
-# 09-01 Frontend-Anbindung
+# 09-01 Frontend Integration
 
 ## Status
 
@@ -6,65 +6,65 @@ Accepted (2026-03-10)
 
 ## Context
 
-Als zentrale Anforderung muss DokChess mit vorhandenen Schach-Frontends zusammenarbeiten. Die Architekturentscheidung betrifft die Frage, wie die Engine an diese Frontends angebunden wird.
+A key requirement is that DokChess works with existing chess frontends. This decision addresses how to connect the engine to those frontends.
 
-Es existieren verschiedene grafische Oberflaechen fuer Schachprogramme. Je nachdem, welches Kommunikationsprotokoll genutzt wird, kann DokChess mit unterschiedlichen Frontends zusammenarbeiten. Das hat direkten Einfluss auf Interoperabilitaet und auf die Anpassbarkeit an zukuenftige Schach-Software.
+Several graphical interfaces for chess programs exist. DokChess can work with different frontends depending on the communication protocol used. This directly affects interoperability and the ability to adapt to future chess software.
 
-Relevante Einflussfaktoren:
+Relevant factors:
 
-- Betrieb der Frontends zumindest auf Windows-Desktop-Betriebssystemen
-- Unterstuetzung frei verfuegbarer Frontends
-- Bevorzugung etablierter (Schach-)Standards ([-> 2.3 Konventionen](../02-Randbedingungen/02-03-Konventionen.md))
-- Massgeblich betroffene Qualitaetsmerkmale ([-> 1.2 Qualitaetsziele](../01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md))
-- Qualitaetsziel: Bestehende Frontends nutzen (Interoperabilitaet)
-- Qualitaetsziel: Einladende Experimentierplattform (Aenderbarkeit)
-- Risiko: Anbindung an das Frontend schlaegt fehl ([-> 11.1](../11-Risiken/11-01-Frontend.md))
+- Frontends must run at least on Windows desktop operating systems
+- Support for freely available frontends
+- Preference for established (chess) standards ([→ 2.3 Conventions](../02-Randbedingungen/02-03-Konventionen.md))
+- Relevant quality attributes ([→ 1.2 Quality Goals](../01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md))
+- Quality goal: use existing frontends (interoperability)
+- Quality goal: inviting experimentation platform (modifiability)
+- Risk: frontend integration fails ([→ 11.1](../11-Risiken/11-01-Frontend.md))
 
-Annahme:
+Assumption:
 
-- Die Untersuchung weniger verfuegbarer Frontends fuehrt zu allen relevanten Integrationsoptionen.
+- Reviewing a small selection of available frontends will reveal all relevant integration options.
 
-Betrachtete Alternativen:
+Alternatives considered:
 
-- Option 1: UCI Protocol (Universal Chess Interface, [Details](https://www.chessprogramming.org/UCI))
-- Option 2: XBoard Protocol (auch WinBoard/Chess Engine Communication Protocol, [Details](https://www.chessprogramming.org/Chess_Engine_Communication_Protocol))
+- Option 1: UCI Protocol (Universal Chess Interface, [details](https://www.chessprogramming.org/UCI))
+- Option 2: XBoard Protocol (also known as WinBoard or Chess Engine Communication Protocol, [details](https://www.chessprogramming.org/Chess_Engine_Communication_Protocol))
 
-Untersuchte Frontends (Stand 2011):
+Frontends investigated (as of 2011):
 
-- Arena Chess GUI (frei verfuegbar, Windows)
-- Fritz for Fun (kommerziell, Windows)
-- WinBoard/XBoard (Open Source, Windows, Mac OS X, Linux/*nix)
+- Arena Chess GUI (freely available, Windows)
+- Fritz for Fun (commercial, Windows)
+- WinBoard/XBoard (open source, Windows, macOS, Linux/Unix)
 
-Beide Protokolle sind textbasiert; die Kommunikation erfolgt ueber stdin/stdout. Das Frontend startet die Engine jeweils in einem separaten Prozess.
+Both protocols are text-based. Communication uses stdin/stdout, and the frontend starts the engine in a separate process.
 
-| | Arena 3 | Fritz for Fun | Winboard/XBoard |
+| | Arena 3 | Fritz for Fun | WinBoard/XBoard |
 | --- | --- | --- | --- |
-| UCI-Protokoll | Ja | Ja | - |
-| XBoard-Protokoll | Ja | - | Ja |
-| *Tabelle: Protokolle und Frontends* | | | |
+| UCI protocol | Yes | Yes | — |
+| XBoard protocol | Yes | — | Yes |
+| *Table: Protocols and frontends* | | | |
 
 ## Decision
 
-DokChess implementiert das **XBoard-Protokoll** als primaeres Kommunikationsprotokoll.
+DokChess implements the **XBoard protocol** as its primary communication protocol.
 
-Die Entscheidung fiel zugunsten von XBoard, weil damit neben Windows auch weitere Betriebssysteme (insbesondere Mac OS X und Linux) mit frei verfuegbaren Frontends unterstuetzt werden koennen. Das bevorzugte Frontend unter Windows ist Arena; Arena unterstuetzt beide Protokolle.
+XBoard was selected because it supports freely available frontends on Windows as well as other operating systems, especially macOS and Linux. Arena is the preferred frontend on Windows and supports both protocols.
 
-Die Struktur von DokChess bleibt so ausgelegt, dass alternative Protokolle (z.B. UCI) spaeter ergaenzt werden koennen, ohne die Engine selbst zu veraendern ([-> 5.1](../05-Bausteinsicht/05-01-Ebene-1.md)).
+DokChess's structure remains open to adding alternative protocols (e.g. UCI) later without changing the engine itself ([→ 5.1](../05-Bausteinsicht/05-01-Ebene-1.md)).
 
 ## Consequences
 
-Positive Konsequenzen:
+Positive:
 
-- Breitere Interoperabilitaet mit frei verfuegbaren Frontends ueber mehrere Betriebssysteme.
-- Niedrige Einstiegshuerde fuer Nutzer durch freie Werkzeuge.
-- Gute Debugging-Unterstuetzung durch das bevorzugte Frontend Arena.
-- Erweiterbarkeit bleibt erhalten: zusaetzliche Protokolle koennen spaeter hinzugefuegt werden.
+- Broader interoperability with freely available frontends across multiple operating systems
+- Low barrier to adoption through free tools
+- Good debugging support through the preferred frontend, Arena
+- Extensibility is preserved: additional protocols can be added later
 
-Negative Konsequenzen:
+Negative:
 
-- UCI wird initial nicht nativ umgesetzt; UCI-spezifische Integrationen sind zunaechst nicht direkt verfuegbar.
-- Die Bewertung der Integrationsoptionen basiert auf einer begrenzten Menge betrachteter Frontends.
+- UCI is not implemented natively at first, so UCI-specific integrations are initially unavailable
+- The evaluation of integration options is based on a limited selection of frontends
 
-Neutrale/Folgen fuer die Weiterentwicklung:
+Neutral / implications for further development:
 
-- Die Kommunikationsschnittstelle muss stabil gehalten werden, damit spaetere Protokollerweiterungen ohne Eingriffe in die Engine moeglich bleiben.
+- The communication interface must remain stable so that protocols can be added later without changing the engine.

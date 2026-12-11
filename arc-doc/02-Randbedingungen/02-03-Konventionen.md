@@ -1,10 +1,10 @@
-# Konventionen
+# Conventions
 
-## 2.3 Konventionen
+## 2.3 Conventions
 
-| Konvention | Erläuterungen, Hintergrund |
+| Convention | Explanation and background |
 | --- | --- |
-| Architekturdokumentation | Terminologie und Gliederung nach dem deutschen arc42-Template in der Version 6.0 |
-| Kodierrichtlinien für Java | Java Coding Conventions von Sun/Oracle, geprüft mit Hilfe von CheckStyle |
-| Sprache (Deutsch vs. Englisch) | Benennung von Dingen (Komponenten, Schnittstellen) in Diagrammen und Texten innerhalb dieser (deutschen) arc42-Architekturdokumentation in Deutsch. Verwendung deutscher Bezeichner für Klassen, Methoden etc. im Java-Quelltext (es sei denn, die Java-Kodierrichtlinien stehen dem im Wege). Hintergrund: Die Zielgruppe sind keine Schach-Experten, es soll keine zusätzliche Barriere durch englische (Schach-)begriffe erzeugt werden. |
-| Schach-Spezifische Datenformate | Verwendung etablierter Standards für Schach-spezifische Notationen und Austauschformate innerhalb der Lösung. Themen: Züge, Stellungen, Partien, Eröffnungen, … Keinesfalls sind eigene Formate zu entwickeln.  Prinzip: Offene Standards sind proprietären Formaten (wie sie ggf. kommerzielle Programme verwenden) vorzuziehen. |
+| Architecture documentation | Terminology and structure follow the German arc42 template, version 6.0. |
+| Java coding standards | Sun/Oracle Java Coding Conventions, checked with Checkstyle |
+| Language (German vs. English) | Names of elements (components, interfaces) in diagrams and text within the original German arc42 architecture documentation are in German. Java source code also uses German identifiers for classes, methods, etc., unless that conflicts with Java coding standards. The intended audience is not made up of chess experts, so the goal is to avoid creating an additional barrier with English chess terminology. |
+| Chess-specific data formats | Established standards are used for chess-specific notation and exchange formats within the solution, including moves, positions, games, and openings. Custom formats must not be introduced. Open standards are preferred over proprietary formats, such as those used by commercial programs. |

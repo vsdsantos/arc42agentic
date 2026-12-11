@@ -1,21 +1,21 @@
-# Einstieg
+# Introduction
 
-> “Das Schachspiel wird zwischen zwei Gegnern gespielt, die ihre Figuren auf einem quadratischen Spielbrett, ‘Schachbrett’ genannt, ziehen.”
+> “Chess is played between two opponents who move their pieces on a square board called a chessboard.”
 >
-> aus den Schachregeln der FIDE
+> From the FIDE Laws of Chess
 
-Das folgende Glossar erklärt Begriffe aus der Schachwelt, die über den Wortschatz von Wenig- oder Gelegenheitsspielern hinausgehen, sowie Begriffe aus dem Computerschach.
+The following glossary explains chess terms that go beyond the vocabulary of beginner and casual players, as well as terms from computer chess.
 
-Details finden Sie in den [Schachregeln der FIDE](http://www.bsv-spielausschuss.de/FIDE_Schachregeln).
+For details, see the [FIDE Laws of Chess](https://handbook.fide.com/chapter/E012023).
 
-## Namen der Schachfiguren
+## Chess pieces
 
 ![Chess pieces (or chessmen)](../images/12_01_ChessPieces.png)
 
-## Schachbrett-Geometrie
+## Chessboard geometry
 
-> “Das Schachbrett besteht aus einem 8 x 8 Gitter von 64 gleich großen Quadraten, die abwechselnd hell und dunkel sind (die ‘weißen’ und die ‘schwarzen’ Felder).”
+> “The chessboard consists of an 8 × 8 grid of 64 equal squares, alternately light and dark (the ‘white’ and ‘black’ squares).”
 >
-> aus den Schachregeln der FIDE
+> From the FIDE Laws of Chess
 
 ![Chessboard](../images/12_02_ChessBoard.png)

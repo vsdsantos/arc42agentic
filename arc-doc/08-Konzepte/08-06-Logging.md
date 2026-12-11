@@ -1,17 +1,15 @@
-# Protokollierung
+# Logging and Tracing
 
-## 8.6 Logging, Protokollierung, Tracing
+## 8.6 Logging, Recording, and Tracing
 
-Für Verbesserungen und Erweiterungen von DokChess durch Dritte sind die vorhandenen Analysemöglichkeiten von Interesse, insbesondere bei Fehlverhalten.
+Analysis capabilities are useful to anyone extending or improving DokChess, especially when investigating unexpected behavior.
 
-Die Funktionalität selbst lässt sich gut mit Unit-Tests überprüfen.
-Das gilt insbesondere für die korrekte Implementierung der Spielregeln, für die Spielweise der Engine ([→ 8.7 „Testbarkeit“](08-07-Testbarkeit.md)) und auch für eigene Erweiterungen.
+The functionality can be checked effectively with unit tests. This is especially true for the correct implementation of the chess rules, the engine's playing behavior ([→ 8.7, “Testability”](08-07-Testbarkeit.md)), and custom extensions.
 
-Innerhalb von DokChess gibt es daher keine feinkörnigen Logging-Ausgaben; Lösungen wie log4j kommen nicht zum Einsatz.
-Auf diese Weise wird eine Abhängigkeit zu einer Fremdbibliothek, die sich durch den ganzen Quelltext ziehen würde, vermieden und der Code nicht durch diesen Aspekt verschmutzt.
+DokChess therefore does not produce fine-grained log output and does not use logging solutions such as log4j. This avoids a dependency on an external library that would otherwise spread throughout the source code, and keeps logging concerns from cluttering the code.
 
-Für die Kommunikation zwischen Client und DokChess über das XBoard-Protokoll besteht neben der interaktiven Bedienung über eine Shell ([→ 8.3 Benutzungsoberfläche](08-03-Benutzungsoberflaeche.md)) oft die Möglichkeit, den Client die Konversation protokollieren zu lassen. Gängige Schachfrontends erlauben dies über das Schreiben von Log-Dateien und/oder die simultane Anzeige eines Protokollfensters während des Spiels. Das folgende Bild zeigt diese Funktionalität exemplarisch für Arena.
+In addition to interacting with DokChess through a shell ([→ 8.3, “User Interface”](08-03-Benutzungsoberflaeche.md)), clients often provide a way to record communication over the XBoard protocol. Common chess frontends can write log files and/or display a protocol window during the game. The following image shows this feature in Arena.
 
-![Protokollfenster zum XBoard-Protokoll in Arena](../images/Abb09_23_ProtokollfensterArena.png)
+![Arena's XBoard protocol window](../images/Abb09_23_ProtokollfensterArena.png)
 
-Solche Werkzeuge sind von unschätzbarem Wert, wenn die Engine hängt und unklar ist, was auf dem XBoard-Protokoll gelaufen ist. Aufgrund ihrer Verfügbarkeit wurde auf die Implementierung eines Kommunikationsprotokoll-Tracings innerhalb von DokChess verzichtet.
+These tools are invaluable when the engine hangs and it is unclear what happened over the XBoard protocol. Since they are readily available, DokChess does not implement its own communication-protocol tracing.

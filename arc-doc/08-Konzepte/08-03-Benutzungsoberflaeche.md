@@ -1,26 +1,24 @@
-# Benutzungsoberfläche
+# User Interface
 
-## 8.3 Benutzungsoberfläche
+## 8.3 User Interface
 
-DokChess verfügt selbst über keine grafische Oberfläche, sondern agiert über das XBoard-Protokoll mit der Außenwelt ([→ Entscheidung 9.1](../09-Entscheidungen/09-01-Anbindung.md)). Im Folgenden wird dies kurz skizziert.
+DokChess has no graphical user interface of its own; it communicates with the outside world through the XBoard protocol ([→ Decision 9.1](../09-Entscheidungen/09-01-Anbindung.md)). This section provides a brief overview.
 
-Das Protokoll ist textbasiert, ein Starten von DokChess in einer Kommandozeile (Unix-Shell, Windows-Eingabeaufforderung, …) erlaubt eine Interaktion mit der Engine, wenn man die wichtigsten XBoard-Kommandos beherrscht (siehe Bild in [Abschnitt 4](../04-Loesungsstrategie/04-01-Einstieg.md)).
-Die folgende Tabelle zeigt einen Beispieldialog, alle Kommandos werden mit einer neuen Zeile abgeschlossen). Standardmäßig spielt eine Engine schwarz, man kann das über die Protokollbefehl “white” ändern.
+The protocol is text-based. Starting DokChess in a command-line environment (Unix shell, Windows command prompt, etc.) allows users to interact with the engine if they know the essential XBoard commands (see the image in [Section 4](../04-Loesungsstrategie/04-01-Einstieg.md)). The table below shows an example exchange. Each command ends with a newline. By default, the engine plays Black; this can be changed with the `white` protocol command.
 
-| Client -> DokChess | DokChess -> Client | Bemerkung |
+| Client → DokChess | DokChess → Client | Description |
 | --- | --- | --- |
-| *xboard* | | Client will XBoard-Protokoll verwenden (erforderlich, da Engines teilweise andere, teileweise sogar mehrere Protokolle verstehen) |
-| | (neue Zeile) | |
-| *protover 2* | | Protokollversion 2 |
-| | *feature done=1* | zeilenweise Mitteilung über zusätzliche Features der Engine (hier: keine) |
-| *e2e4* | | Weiß zieht Bauer e2-e4 |
-| | *move b8c6* | Schwarz (DokChess) zieht Springer b8-c6 |
-| *quit* | | Der Client beendet das Spiel (DokChess terminiert) |
-| *Tabelle: Beispielkommunikation zwischen einem Client und DokChess (XBoard)* | | |
+| *xboard* | | Client requests the XBoard protocol (required because engines may support different or even multiple protocols). |
+| | (newline) | |
+| *protover 2* | | Protocol version 2 |
+| | *feature done=1* | Line-by-line announcement of additional engine features (none in this case) |
+| *e2e4* | | White moves the pawn from e2 to e4 |
+| | *move b8c6* | Black (DokChess) moves the knight from b8 to c6 |
+| *quit* | | The client ends the game (DokChess terminates) |
+| *Table: Example XBoard communication between a client and DokChess* | | |
 
-Das Protokoll selbst ist in [Mann+2009] detailliert beschrieben, für die Implementierung in DokChess ist das Subsystem XBoard-Protokoll zuständig ([→ Bausteinsicht 5.2](../05-Bausteinsicht/05-02-XBoard-Protokoll.md)).
+The protocol is described in detail in [Mann+2009]. The XBoard Protocol subsystem is responsible for its implementation in DokChess ([→ Building Block View 5.2](../05-Bausteinsicht/05-02-XBoard-Protokoll.md)).
 
-Die typische Verwendung von DokChess ist das Vorschalten eines grafischen Schachfrontends wie Arena (siehe Bild unten), das die Züge der anderen Seite – inder Regel eines Menschen – über eine komfortable Oberfläche entgegennimmt und diese in Form von XBoard-Kommandos wie in der Tabelle oben an DokChess weitergibt (Spalte “Client -> DokChess”) und die Antworten (Spalte “DokChess -> Client”) grafisch umsetzt.
-Die andere Seite kann auch eine andere Schach-Engine sein.
+DokChess is typically used with a graphical chess frontend such as Arena (see the image below). The frontend receives the opponent's moves—usually from a human—through a convenient interface, sends them to DokChess as XBoard commands (the “Client → DokChess” column above), and displays the responses graphically (the “DokChess → Client” column). The opponent can also be another chess engine.
 
-![DokChess im Schach-Frontend Arena unter Windows](../images/Abb09_21_FrontendArena.png)
+![DokChess in the Arena chess frontend on Windows](../images/Abb09_21_FrontendArena.png)

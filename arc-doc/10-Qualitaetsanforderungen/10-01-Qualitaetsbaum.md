@@ -1,8 +1,7 @@
-# Qualitätsbaum
+# Quality Tree
 
-## 10.1 Qualitätsbaum
+## 10.1 Quality Tree
 
-Das folgende Bild gibt in Form eines sogenannten Qualitätsbaumes (englisch: Utility Tree) einen Überblick über die relevanten Qualitätsmerkmale und ordnet ihnen [Szenarien](10-02-Qualitaetsszenarien.md) als Beispiele zu.
-Die [Qualitätsziele](../01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md) sind in der Abbildung ebenfalls enthalten und verweisen jeweils auf die Szenarien, welche sie illustrieren.
+The following figure provides an overview of the relevant quality attributes in a quality tree (also known as a utility tree) and associates them with example [scenarios](10-02-Qualitaetsszenarien.md). The [quality goals](../01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md) are also included, each linked to the scenarios that illustrate it.
 
-![Zuordnung von Szenarien zu Qualitätsmerkmalen](../images/Abb09_25_Qualitaetsbaum.png)
+![Mapping of scenarios to quality attributes](../images/Abb09_25_Qualitaetsbaum.png)

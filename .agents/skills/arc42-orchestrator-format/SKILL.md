@@ -1,222 +1,178 @@
 ---
 name: arc42-orchestrator-format
-description: "Gemeinsames Ausgabeformat für arc42-Orchestrator-Agenten (Vollständiges Review, Branch-Review, Konfliktanalyse). Definiert Ampellogik, Übersichtstabellen, Zusammenfassungsblock und Templates für konsolidierte Berichte. Use when: arc42 Orchestrator-Ausgabe, Review-Bericht, Konsolidierung, Ampelfarben, Zusammenfassung, Gesamtübersicht."
+description: "Defines the shared output formats for arc42 orchestrators: full review, branch review, and conflict analysis, including status logic, summary tables, conflict maps, and report templates."
 ---
 
-# arc42 Orchestrator-Ausgabeformat
+# arc42 Orchestrator Output Format
 
-Dieses Skill definiert die gemeinsamen Ausgabeformate für die drei arc42-Orchestrator-Agenten: Vollständiges Review, Branch-Review und Konfliktanalyse.
+This skill defines shared output formats for the three arc42 orchestrators: full review, branch review, and conflict analysis.
 
-## Ampellogik
+## Traffic-light status
 
-Die Statusbestimmung erfolgt einheitlich auf Basis der Befunde der Spezial-Agenten:
+Determine status consistently from the findings produced by specialist agents:
 
-| Status | Bedingung |
-|--------|-----------|
-| 🔴 | Mindestens ein **kritischer** Befund (🔴 Kritisch) wurde gefunden |
-| 🟡 | Kein kritischer Befund, aber mindestens eine **Warnung/Empfehlung** (🟡) |
-| 🟢 | Nur **Hinweise** (🟢) oder keine Befunde |
+| Status | Condition |
+|---|---|
+| 🔴 | At least one critical finding |
+| 🟡 | No critical findings, but at least one warning/recommendation |
+| 🟢 | Notes only, or no findings |
 
-Diese Logik gilt für:
-- Sektions-Status in Übersichtstabellen
-- Konfliktdimensions-Status in Konflikttabellen
-- Gesamtstatus-Bestimmung
+Apply this logic to section summaries, conflict dimensions, and the overall status.
 
-## Gemeinsame Bausteine
+## Shared report components
 
-### Sektions-Übersichtstabelle
+### Section summary table
 
-Wird vom **Vollständigen Review** und **Branch-Review** verwendet:
+Used by full and branch reviews:
 
 ```markdown
-| Sektion | Status | Befunde |
-|---------|--------|---------|
-| 1. Einführung und Ziele | 🟢/🟡/🔴 | Kurzbeschreibung |
-| 2. Randbedingungen | 🟢/🟡/🔴 | Kurzbeschreibung |
-| ... | ... | ... |
-```
-
-Regeln:
-- Nur Sektionen auflisten, die tatsächlich geprüft wurden
-- Kurzbeschreibung fasst die wesentlichen Befunde in einem Satz zusammen
-- Status wird gemäß Ampellogik aus den Befunden des Sektions-Agenten abgeleitet
-
-### Konflikt-Übersichtstabelle
-
-Wird von allen drei Orchestratoren verwendet (sofern Konflikte geprüft werden):
-
-```markdown
-| Konfliktdimension | Status | Befunde |
+| Section | Status | Findings |
 |---|---|---|
-| Qualitätsstrang (S1 ↔ S4 ↔ S10) | 🟢/🟡/🔴 | Kurzbeschreibung |
-| Strategie ↔ Entscheidungen (S4 ↔ S9) | 🟢/🟡/🔴 | Kurzbeschreibung |
-| Constraint-Compliance (S2 ↔ S4/S8/S9) | 🟢/🟡/🔴 | Kurzbeschreibung |
-| Kontext ↔ Bausteine (S3 ↔ S5) | 🟢/🟡/🔴 | Kurzbeschreibung |
-| Sichten-Konsistenz (S5 ↔ S6 ↔ S7) | 🟢/🟡/🔴 | Kurzbeschreibung |
-| Konzepte ↔ Entscheidungen (S8 ↔ S9) | 🟢/🟡/🔴 | Kurzbeschreibung |
-| Risiken ↔ Qualität (S11 ↔ S1/S10) | 🟢/🟡/🔴 | Kurzbeschreibung |
+| 1. Introduction and Goals | 🟢/🟡/🔴 | Brief summary |
+| 2. Constraints | 🟢/🟡/🔴 | Brief summary |
 ```
 
-Regeln:
-- Nur Dimensionen auflisten, die tatsächlich geprüft wurden
-- Übersprungene Dimensionen (z.B. weil eine Sektion fehlt) nicht aufführen
+List only sections actually reviewed. Summarize the main findings in one sentence and derive status from the specialist's findings.
 
-### Zusammenfassungsblock
+### Conflict summary table
 
-Zählt alle Befunde über alle Agenten hinweg:
+Used by any orchestrator that runs conflict analysis:
 
 ```markdown
-| Kategorie | Anzahl |
-|---|---|
-| 🔴 Kritische Befunde | n |
-| 🟡 Warnungen / Empfehlungen | n |
-| 🟢 Hinweise | n |
+| Conflict dimension | Status | Findings |
+|---|---|---|
+| Quality thread (S1 ↔ S4 ↔ S10) | 🟢/🟡/🔴 | Brief summary |
+| Strategy ↔ decisions (S4 ↔ S9) | 🟢/🟡/🔴 | Brief summary |
+| Constraint compliance (S2 ↔ S4/S8/S9) | 🟢/🟡/🔴 | Brief summary |
+| Context ↔ building blocks (S3 ↔ S5) | 🟢/🟡/🔴 | Brief summary |
+| View consistency (S5 ↔ S6 ↔ S7) | 🟢/🟡/🔴 | Brief summary |
+| Concepts ↔ decisions (S8 ↔ S9) | 🟢/🟡/🔴 | Brief summary |
+| Risks ↔ quality (S11 ↔ S1/S10) | 🟢/🟡/🔴 | Brief summary |
 ```
 
-Regeln:
-- Die Zahlen zählen Befund-IDs. Beschreiben mehrere Befunde dieselbe Ursache, führe darunter einen Absatz auf, der diese Gruppen benennt (z. B. „FIDE-Umfang: S01-01, S05-02, S11-02“), damit die Summe nicht als Zahl unabhängiger Mängel gelesen wird.
-- Die Schweregrad-Summen müssen exakt mit den Befunden im Bericht übereinstimmen.
+List only dimensions actually reviewed. Omit skipped dimensions (e.g. when a required section is absent).
 
-### Konfliktkarte
+### Summary block
 
-Übersicht, welche Sektionen in den meisten Konflikten involviert sind. Wird vom **Vollständigen Review** und der **Konfliktanalyse** ausgegeben:
+Count all finding IDs across agents:
 
 ```markdown
-## Konfliktkarte
-
-| Sektion | Involviert in Konflikten |
-|---|---|
-| S1 — Einführung/Ziele | n |
-| S2 — Randbedingungen | n |
-| ... | ... |
+| Category | Count |
+|---|---:|
+| 🔴 Critical findings | n |
+| 🟡 Warnings / recommendations | n |
+| 🟢 Notes | n |
 ```
 
-Regeln:
-- Nur Sektionen auflisten, die in mindestens einem Konflikt involviert sind
-- Sortierung absteigend nach Anzahl der Konflikte
+Counts must match the report exactly. If multiple findings have the same root cause, list them in a note below (e.g. “FIDE scope: S01-01, S05-02, S11-02”) so the count is not mistaken for independent problems.
 
-### Handlungsempfehlungen
+### Conflict map
 
-Priorisierte Liste der wichtigsten Maßnahmen, abgeleitet aus den kritischen Befunden:
+Used in full reviews and conflict analyses; list only sections involved in at least one conflict, sorted by descending count:
 
 ```markdown
-### Handlungsempfehlungen
-1. [Höchste Priorität — aus 🔴 Befunden]
+## Conflict Map
+
+| Section | Number of conflicts |
+|---|---:|
+| S1 — Introduction and Goals | n |
+| S2 — Constraints | n |
+```
+
+### Recommended actions
+
+Provide a prioritized list of measures based on critical findings:
+
+```markdown
+### Recommended Actions
+1. [Highest priority — based on critical findings]
 2. ...
 ```
 
-## Orchestrator-Templates
+## Orchestrator templates
 
-### Vollständiges Review (`arc42-review`)
+### Full review (`arc42-review`)
 
 ```markdown
-# arc42 Dokumentations-Review
+# arc42 Documentation Review
 
-## Gesamtübersicht
+## Overview
+<Section summary table>
 
-<Sektions-Übersichtstabelle>
+## Section Reviews
+### Section 1: Introduction and Goals
+<Section agent results>
+...
 
-## Sektions-Reviews
+## Cross-section Conflicts
+<Conflict summary table>
+### 1. Quality Thread (S1 ↔ S4 ↔ S10)
+<Conflict agent result>
+...
 
-### Sektion 1: Einführung und Ziele
-<Ergebnisse des Sektions-Agenten>
+## Conflict Map
+<Conflict map>
 
-### Sektion 2: Randbedingungen
-<Ergebnisse des Sektions-Agenten>
+## Summary
+<Summary block>
 
-[... weitere Sektionen ...]
-
-## Sektionsübergreifende Konflikte
-
-<Konflikt-Übersichtstabelle>
-
-### 1. Qualitätsstrang (S1 ↔ S4 ↔ S10)
-<Ergebnis des Konflikt-Agenten>
-
-[... weitere Dimensionen ...]
-
-## Konfliktkarte
-
-<Konfliktkarte>
-
-## Zusammenfassung
-
-<Zusammenfassungsblock>
-
-### Handlungsempfehlungen
+### Recommended Actions
 1. ...
 ```
 
-### Branch-Review (`arc42-review-branch`)
+### Branch review (`arc42-review-branch`)
 
 ```markdown
-# arc42 Branch-Review
+# arc42 Branch Review
 
-## Überblick
-
+## Overview
 **Branch:** `<branch-name>`
-**Basis:** `<base-branch>`
-**Geänderte Dateien:** <Anzahl>
-**Betroffene Sektionen:** <Liste>
+**Base:** `<base-branch>`
+**Changed files:** <count>
+**Affected sections:** <list>
 
-## Geänderte Dateien
-
-| Datei | Änderungstyp | Sektion |
+## Changed Files
+| File | Change type | Section |
 |---|---|---|
-| `pfad/zur/datei.md` | Added/Modified/Deleted | Sektion X |
+| `path/to/file.md` | Added/Modified/Deleted | Section X |
 
-## Sektions-Reviews
+## Section Reviews
+### Section X: <name>
+<Agent results focused on changes>
+...
 
-### Sektion X: <Name>
-<Ergebnisse des Sektions-Agenten, fokussiert auf die Änderungen>
+## Conflict Analysis
+<Conflict summary table — triggered dimensions only>
+### <Conflict dimension>
+<Conflict agent result>
+...
 
-[... weitere betroffene Sektionen ...]
+## Summary
+<Summary block>
 
-## Konfliktanalyse
-
-<Konflikt-Übersichtstabelle — nur ausgelöste Dimensionen>
-
-### <Konfliktdimension>
-<Ergebnis des Konflikt-Agenten>
-
-[... weitere ausgelöste Dimensionen ...]
-
-## Zusammenfassung
-
-<Zusammenfassungsblock>
-
-### Handlungsempfehlungen
+### Recommended Actions
 1. ...
 ```
 
-### Konfliktanalyse (`arc42-review-conflict`)
+### Conflict analysis (`arc42-review-conflict`)
 
 ```markdown
-# arc42 Sektionsübergreifende Konfliktanalyse
+# arc42 Cross-section Conflict Analysis
 
-## Überblick
+## Overview
+<Conflict summary table with a conflict-count column>
 
-<Konflikt-Übersichtstabelle — erweitert um Spalte "Anzahl Konflikte">
+**Total:** n conflicts (n critical, n warnings, n notes)
 
-| Konfliktdimension | Status | Anzahl Konflikte |
-|---|---|---|
-| Qualitätsstrang (S1 ↔ S4 ↔ S10) | 🟢/🟡/🔴 | n |
-| ... | ... | ... |
+## Detailed Results
+### 1. Quality Thread (S1 ↔ S4 ↔ S10)
+<Conflict agent result>
+...
 
-**Gesamt:** n Konflikte (davon n kritisch, n Warnungen, n Hinweise)
+## Critical Conflicts (Immediate Action Required)
+<All critical findings from all agents>
+<Conflict map>
 
-## Detailergebnisse
-
-### 1. Qualitätsstrang (S1 ↔ S4 ↔ S10)
-<Ergebnis des Konflikt-Agenten>
-
-[... weitere Dimensionen ...]
-
-## Kritische Konflikte (Sofortmaßnahmen erforderlich)
-<Alle Befunde mit 🔴 aus allen Agenten>
-
-<Konfliktkarte>
-
-### Empfohlene Reihenfolge der Behebung
+### Recommended Resolution Order
 1. ...
 ```
