@@ -1,13 +1,13 @@
-# Projekt-Konfiguration für arc42-Review-Agenten
+# arc42 Review Agent Configuration
 
-## Dokumentationspfad
+## Documentation path
 
-Der Pfad zur arc42-Architekturdokumentation innerhalb dieses Repositories:
+The path to the arc42 architecture documentation in this repository is:
 
 ```
 arc-doc/
 ```
 
-Alle arc42-Review-Agenten verwenden diesen Pfad als Wurzelverzeichnis für die Dokumentation. Die Sektionsordner (`01-Einfuehrung-und-Ziele/`, `02-Randbedingungen/`, etc.) werden relativ zu diesem Pfad erwartet.
+All arc42 review agents use this path as the documentation root. Section folders (`01-Introduction-and-Goals/`, `02-Constraints/`, etc.) are expected relative to this path.
 
-**Anpassung:** Um eine andere Dokumentation zu reviewen, passe den Pfad oben an oder gib den Pfad direkt im Prompt an — eine explizite Angabe im Prompt hat Vorrang vor dieser Konfiguration.
+**Customization:** To review other documentation, update the path above or provide the path directly in the prompt. An explicit path in the prompt takes precedence over this configuration.

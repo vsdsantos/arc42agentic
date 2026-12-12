@@ -1,129 +1,63 @@
 ---
 name: arc42-write-s10-quality
-description: "Schreibt arc42 Sektion 10 (Qualitätsanforderungen): Qualitätsbaum, Qualitätsszenarien, Qualitätsübersicht, ISO 25010, Q42-Modell. Use when: Sektion 10 schreiben, Qualitätsanforderungen, Quality Requirements, Qualitätsbaum, Qualitätsszenarien dokumentieren."
+description: "Writes arc42 Section 10 (Quality Requirements): quality tree, overview, and measurable quality scenarios."
 ---
 
-# arc42 Sektion 10: Qualitätsanforderungen schreiben
+# Write arc42 Section 10: Quality Requirements
 
-## Zweck
+## Purpose
 
-Alle relevanten Qualitätsanforderungen. Die wichtigsten davon wurden bereits in Sektion 1.2 (Qualitätsziele) beschrieben und sollten hier nur referenziert werden. In Sektion 10 werden auch Qualitätsanforderungen mit geringerer Priorität aufgenommen.
+Capture all relevant quality requirements. The most important goals are summarized in Section 1.2 and should be referenced rather than repeated; Section 10 also captures lower-priority requirements.
 
-## Dateistruktur
+## Files
 
+```text
+10-Quality-Requirements/
+├── 10-01-Quality-Tree.md
+└── 10-02-Quality-Scenarios.md
 ```
-10-Qualitaetsanforderungen/
-├── 10-01-Qualitaetsbaum.md
-└── 10-02-Qualitaetsszenarien.md
-```
 
-## Interaktive Fragen an den User
+## Questions for the user
 
-### Für 10.1 Qualitätsbaum
+For the quality tree, ask which categories apply (e.g. ISO 25010 or Q42), what matters beyond the top goals, and how requirements are prioritized. For each scenario, ask for stimulus, environment, expected response, and measurable acceptance criterion.
 
-1. **Welche Qualitätskategorien sind relevant?** (Referenz: ISO 25010 / Q42-Modell)
-   - #reliable (Zuverlässigkeit)
-   - #efficient (Effizienz/Performance)
-   - #usable (Benutzbarkeit)
-   - #secure (Sicherheit)
-   - #flexible (Änderbarkeit/Wartbarkeit)
-   - #operable (Betreibbarkeit)
-   - #testable (Testbarkeit)
-   - #safe (Betriebssicherheit)
-2. **Gibt es weitere Qualitätsaspekte jenseits der Top-3-5 aus Sektion 1.2?**
-3. **Wie priorisieren sich die Qualitätsanforderungen untereinander?**
+## Codebase analysis
 
-### Für 10.2 Qualitätsszenarien
-
-Pro Qualitätsanforderung:
-1. **Was ist der Auslöser/Stimulus?** (z.B. "1000 gleichzeitige Nutzer senden Anfragen")
-2. **Unter welchen Bedingungen?** (z.B. "im Normalbetrieb", "bei Lastspitzen")
-3. **Was ist die erwartete Reaktion?** (z.B. "Antwort innerhalb 200ms")
-4. **Wie wird gemessen?** (Metrik, Akzeptanzkriterium)
-
-## Codebase-Analyse-Hinweise
-
-- **Performance**: Aus Load-Test-Konfigurationen (Gatling, k6, JMeter), SLA-Definitionen
-- **Sicherheit**: Aus Security-Scan-Konfigurationen, Penetration-Test-Setups
-- **Testbarkeit**: Aus Test-Coverage-Thresholds, Testcontainers-Konfigurationen
-- **Verfügbarkeit**: Aus Health-Check-Endpunkte, Liveness/Readiness-Probes
-- **Monitoring**: Aus Metrics-Endpoints, Prometheus-Konfigurationen, Alerting-Rules
+Look for load tests/SLAs, security scans, coverage thresholds, health checks, metrics, and alerting rules as evidence—not as a substitute for user confirmation.
 
 ## Templates
 
-### 10-01-Qualitaetsbaum.md
-
 ```markdown
-# Qualitätsbaum
+# Quality Tree
+| Category | Quality requirement | Priority | Scenario ID |
+|---|---|---|---|
+| #efficient | <Measurable requirement> | High | QS-01 |
 
-## Übersicht
-
-<!-- Übersicht der relevanten Qualitätskategorien mit zugeordneten Anforderungen -->
-
-| Kategorie | Qualitätsanforderung | Priorität | Szenario-ID |
-|-----------|---------------------|-----------|-------------|
-| #efficient | Antwortzeit < 200ms für 95% der Requests | Hoch | QS-01 |
-| #reliable | 99.9% Verfügbarkeit im Jahresmittel | Hoch | QS-02 |
-| #secure | Alle Daten verschlüsselt at-rest und in-transit | Hoch | QS-03 |
-| #flexible | Neue Features in < 2 Wochen deploybar | Mittel | QS-04 |
-| #testable | 80% Zeilencoverage, alle APIs E2E-getestet | Mittel | QS-05 |
-
-> Die Top-3 Qualitätsziele sind in [Sektion 1.2](../01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md) beschrieben.
+See [Section 1.2](../01-Introduction-and-Goals/01-02-Quality-Goals.md) for the top goals.
 ```
 
-### 10-02-Qualitaetsszenarien.md
-
 ```markdown
-# Qualitätsszenarien
+# Quality Scenarios
 
-## QS-01: <Performance — Antwortzeit>
-
-| Aspekt | Beschreibung |
-|--------|-------------|
-| **Qualitätskategorie** | #efficient |
-| **Quelle/Stimulus** | <z.B. 1000 gleichzeitige Benutzer senden Suchanfragen> |
-| **Umgebung** | <z.B. Produktivsystem unter Normallast> |
-| **Artefakt** | <z.B. Such-Service, API-Gateway> |
-| **Reaktion** | <z.B. Suchergebnisse werden korrekt zurückgeliefert> |
-| **Metrik** | <z.B. 95-Perzentil der Antwortzeit < 200ms> |
-
----
-
-## QS-02: <Verfügbarkeit>
-
-| Aspekt | Beschreibung |
-|--------|-------------|
-| **Qualitätskategorie** | #reliable |
-| **Quelle/Stimulus** | <z.B. Ein Application-Server fällt aus> |
-| **Umgebung** | <z.B. Produktivsystem> |
-| **Artefakt** | <z.B. Gesamtsystem> |
-| **Reaktion** | <z.B. Anfragen werden automatisch auf verbleibende Server umgeleitet> |
-| **Metrik** | <z.B. < 30 Sekunden Unterbrechung, kein Datenverlust> |
-
-<!-- Wiederhole das Template für jedes Qualitätsszenario -->
+## QS-01: <Quality attribute — scenario>
+| Aspect | Description |
+|---|---|
+| Quality category | #efficient |
+| Source/stimulus | <e.g. 1,000 concurrent search requests> |
+| Environment | <e.g. production under normal load> |
+| Artifact | <e.g. search service> |
+| Response | <Expected behavior> |
+| Metric | <e.g. 95th percentile below 200 ms> |
 ```
 
-### Kurzformat (Q42-Stil)
+A concise Q42-style scenario may use **Context**, **Stimulus**, and **Metric**.
 
-```markdown
-## QS-01: Performance — Antwortzeit
+## Best practices
 
-**Kontext:** Web-Anwendung mit Echtzeit-Suchergebnissen
-**Stimulus:** 1000 gleichzeitige Suchanfragen
-**Metrik:** 95-Perzentil Antwortzeit < 200ms
-```
+Keep the top 3–5 goals in Section 1.2 and detail them here. Replace vague claims with measurable scenarios. Cover usage, change, and fault scenarios, use Q42/ISO 25010 as a checklist, and make scenarios useful for architecture evaluation.
 
-## Best Practices (aus arc42-Tipps)
+## Cross-references
 
-- **Qualitätsziele kurz halten (S1.2)**: Top-3-5 in Sektion 1, Details hier in Sektion 10
-- **Szenarien statt Buzzwords**: "Das System ist performant" → konkretes Szenario mit Metrik
-- **Drei Arten von Szenarien**: Nutzungsszenarien, Änderungsszenarien, Fehlerszenarien
-- **Q42/ISO 25010 als Checkliste**: Systematisch alle Kategorien durchgehen
-- **Messbar formulieren**: Jedes Szenario braucht ein Akzeptanzkriterium
-- **Für Architektur-Evaluierung nutzbar**: Szenarien so formulieren, dass sie zur Bewertung der Architektur taugen
-
-## Querverweise
-
-- ← **Sektion 1.2** (Qualitätsziele): Top-3-5 hier detaillieren, nicht wiederholen
-- ← **Sektion 4** (Lösungsstrategie): Strategische Ansätze zur Erreichung der Qualitätsziele
-- → **Sektion 11** (Risiken): Qualitätsanforderungen, die nicht erfüllt werden, als Risiko dokumentieren
+- **Section 1.2:** Elaborate, do not repeat, the top goals.
+- **Section 4:** Link strategic approaches.
+- **Section 11:** Record quality requirements that cannot be met as risks.

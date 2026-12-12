@@ -1,260 +1,261 @@
 # arc42agentic
 
-Ein agentenbasiertes System für [arc42](https://docs.arc42.org/home/)-Architekturdokumentation, das in verschiedenen Tools/IDEs genutzt werden kann (z. B. via APM oder in VS Code/GitHub Copilot) — zum **Reviewen** und **Schreiben**. Das System prüft arc42-Dokumente formal und inhaltlich gegen die arc42-Anforderungen und unterstützt beim Erstellen neuer Dokumentation — automatisiert, strukturiert und sektionsübergreifend.
+An agent-based system for [arc42](https://docs.arc42.org/home/) architecture documentation that can be used with various tools and IDEs (e.g. via APM or in VS Code/GitHub Copilot) for **reviewing** and **writing**. The system checks arc42 documents against the formal and content requirements and helps create new documentation in an automated, structured, and cross-section manner.
 
-## Überblick
+## Overview
 
-Das Agentensystem besteht aus **24 spezialisierten Agenten** in fünf Kategorien:
+The agent system consists of **24 specialized agents** in five categories:
 
-- **3 Review-Orchestratoren** — steuern den Review-Ablauf
-- **12 Sektions-Review-Agenten** — prüfen jeweils eine arc42-Sektion
-- **7 Konflikt-Agenten** — analysieren sektionsübergreifende Widersprüche
-- **2 Write-Agenten** — erstellen arc42-Dokumentation interaktiv oder aus Code
+- **3 review orchestrators** coordinate the review process
+- **12 section review agents** each review one arc42 section
+- **7 conflict agents** analyze inconsistencies across sections
+- **2 writing agents** create arc42 documentation interactively or from code
 
-Vier Skills stellen gemeinsam genutzte Querschnittsfunktionalität bereit:
+Four skills provide shared cross-cutting functionality:
 
-- **[`arc42-review-format`](.agents/skills/arc42-review-format/SKILL.md)** — Review-Modi, Befund-Templates und allgemeine Regeln, die von allen Review-Agenten referenziert werden.
-- **[`arc42-orchestrator-format`](.agents/skills/arc42-orchestrator-format/SKILL.md)** — Gemeinsames Ausgabeformat für die drei Orchestrator-Agenten: Ampellogik, Übersichtstabellen, Konfliktkarte und konsolidierte Berichts-Templates.
-- **[`arc42-doc-layout`](.agents/skills/arc42-doc-layout/SKILL.md)** — Struktur-Erkennung für verschiedene arc42-Dokumentationslayouts (Multi-Folder, Flat-Files, Single-File) und Delegations-Protokoll für Orchestratoren.
-- **[`arc42-knowledge-graph`](.agents/skills/arc42-knowledge-graph/SKILL.md)** — Wandelt eine arc42-Dokumentation in einen Wissensgraphen (GraphML) um, den die Review-Agenten im Graph-Modus statt der rohen Dateien analysieren. Enthält Schema, Aufbau- und Validierungsskript (`scripts/`).
+- **[`arc42-review-format`](.agents/skills/arc42-review-format/SKILL.md)** — review modes, finding templates, and general rules referenced by all review agents.
+- **[`arc42-orchestrator-format`](.agents/skills/arc42-orchestrator-format/SKILL.md)** — shared output format for the three orchestrators: traffic-light status, summary tables, conflict map, and consolidated report templates.
+- **[`arc42-doc-layout`](.agents/skills/arc42-doc-layout/SKILL.md)** — detects different arc42 documentation layouts (multi-folder, flat files, single file) and defines the orchestrator delegation protocol.
+- **[`arc42-knowledge-graph`](.agents/skills/arc42-knowledge-graph/SKILL.md)** — converts arc42 documentation into a knowledge graph (GraphML) that review agents can analyze in graph mode instead of reading the raw files. Includes a schema and build and validation scripts (`scripts/`).
 
-13 Skills stelllen Funktionalität für des Schreiben von Dokumentation bereit:
+Thirteen skills support documentation writing:
 
-- **[`arc42-write-doc-layout`](.agents/skills/arc42-write-doc-layout/SKILL.md)** — Verzeichnisstruktur und Dateikonventionen für das Schreiben von arc42-Dokumentationen.
-- **`arc42-write-s01` bis `arc42-write-s12`** — 12 sektionsspezifische Write-Skills mit Anleitungen, Fragestellungen und Templates für jede arc42-Sektion.
+- **[`arc42-write-doc-layout`](.agents/skills/arc42-write-doc-layout/SKILL.md)** — directory structure and file conventions for writing arc42 documentation.
+- **`arc42-write-s01` through `arc42-write-s12`** — 12 section-specific writing skills with guidance, questions, and templates for each arc42 section.
 
-### Review-Modi
+### Review modes
 
-| Modus | Orchestrator | Beschreibung |
+| Mode | Orchestrator | Description |
 |---|---|---|
-| **Vollständiges Review** | `arc42-review` | Prüft alle Sektionen und führt Konfliktanalyse durch |
-| **Branch-Review** | `arc42-review-branch` | Reviewt nur die geänderten Dateien eines Git-Branches |
-| **Nur Konfliktanalyse** | `arc42-review-conflict` | Führt nur die sektionsübergreifende Konsistenzprüfung durch |
+| **Full review** | `arc42-review` | Reviews all sections and performs conflict analysis |
+| **Branch review** | `arc42-review-branch` | Reviews only files changed on a Git branch |
+| **Conflict analysis only** | `arc42-review-conflict` | Performs only the cross-section consistency review |
 
-### Analyse-Modi: Graph oder Datei
+### Analysis modes: graph or file
 
-Jeder Review läuft wahlweise in einem von zwei Analyse-Modi. Die Modi sind unabhängig vom Review-Modus oben und gelten für alle Orchestratoren und Agenten.
+Each review can use either of two analysis modes. These are independent of the review modes above and apply to all orchestrators and agents.
 
-| Analyse-Modus | Arbeitsgrundlage | Geeignet für |
+| Analysis mode | Basis | Suitable for |
 |---|---|---|
-| **Datei-Modus** | Die rohen Markdown-Dateien der Dokumentation, wie im ursprünglichen Ablauf | Einmalige oder kleine Reviews, ständig ändernde Dokumentation, keine Python-Umgebung |
-| **Graph-Modus** | Ein Wissensgraph (GraphML) mit Entitäten (Qualitätsziele, Bausteine, ADRs, Risiken …) und typisierten Beziehungen (`addresses`, `concretizes`, `threatens` …), jeweils mit Quelldatei, Anker und Evidenz | Wiederholte Reviews, große Dokumentationen, sektionsübergreifende Konfliktanalyse |
+| **File mode** | The raw Markdown documentation files, as in the original workflow | One-off or small reviews, frequently changing documentation, or environments without Python |
+| **Graph mode** | A GraphML knowledge graph containing entities (quality goals, building blocks, ADRs, risks, etc.) and typed relationships (`addresses`, `concretizes`, `threatens`, etc.), each with source file, anchor, and evidence | Repeated reviews, large documentation sets, and cross-section conflict analysis |
 
-Im Graph-Modus liefert der Graph strukturierte Fakten und die Zuordnungen zwischen Sektionen. Die inhaltliche Bewertung bleibt bei den Agenten, und jeder Befund zitiert weiterhin die Quelle. Anleitung: [Graph- oder Datei-Modus verwenden](#graph--oder-datei-modus-verwenden).
+In graph mode, the graph provides structured facts and mappings between sections. Agents remain responsible for content evaluation, and every finding still cites its source. See [Using graph or file mode](#using-graph-or-file-mode).
 
-![Wissensgraph des biking Beispiels](.attachments/biking_knowledge.png)
+![Knowledge graph of the biking example](.attachments/biking_knowledge.png)
 
-## Unterstützte Dokumentationsstrukturen
+## Supported documentation layouts
 
-Das System erkennt automatisch drei verschiedene Layouts einer arc42-Dokumentation — gesteuert durch den Skill [`arc42-doc-layout`](.agents/skills/arc42-doc-layout/SKILL.md):
+The system automatically detects three arc42 documentation layouts using the [`arc42-doc-layout`](.agents/skills/arc42-doc-layout/SKILL.md) skill:
 
-| Typ | Erkennungsmerkmal | Typisches Beispiel |
+| Type | Detection rule | Typical example |
 |---|---|---|
-| **Multi-Folder** | Unterordner mit nummerierten Namen | `01-Einfuehrung-und-Ziele/`, `02-Randbedingungen/` |
-| **Flat-Files** | Nur `.md`-Dateien im Verzeichnis, nummeriert oder mit Schlüsselwörtern | `chap-01-Anforderungen.md`, `chap-02-Randbedingungen.md` |
-| **Single-File** | Eine (oder wenige) `.md`-Datei(en) mit allen Kapiteln als `##`-Überschriften | `architecture.md`, `biking2-architecture.md` |
+| **Multi-folder** | Subfolders with numbered names | `01-Introduction-and-Goals/`, `02-Constraints/` |
+| **Flat files** | Only `.md` files in the directory, numbered or containing keywords | `chap-01-Anforderungen.md`, `chap-02-Constraints.md` |
+| **Single file** | One (or a few) `.md` files containing all chapters as `##` headings | `architecture.md`, `biking2-architecture.md` |
 
-Der Orchestrator erkennt den Typ automatisch, erstellt ein Sektion-zu-Datei-Mapping und übergibt jedem Sektions-Agenten die zugehörigen Dateipfade oder (bei Single-File) den extrahierten Inline-Content. Kein Sektions-Agent muss das Dokumentationslayout selbst kennen — das übernimmt der Skill.
+The orchestrator detects the layout, maps sections to files, and gives each section agent the corresponding file paths or (for a single-file layout) the extracted inline content. Section agents do not need to know the documentation layout; the skill handles it.
 
 ## Installation
 
-### Option A — APM (empfohlen, IDE-unabhängig)
+### Option A — APM (recommended, IDE-independent)
 
-Installiere die Pakete aus [`matthiasnissen/arc42agentic-packages`](https://github.com/matthiasnissen/arc42agentic-packages):
+Install the packages from [`matthiasnissen/arc42agentic-packages`](https://github.com/matthiasnissen/arc42agentic-packages):
 
 ```bash
 apm install matthiasnissen/arc42agentic-packages/arc42agenticreview
 apm install matthiasnissen/arc42agentic-packages/arc42agenticwrite
 ```
 
-APM funktioniert in Terminal, Zed, Cursor, VS Code und anderen APM-kompatiblen Tools. Einstieg: [APM Quick Start](https://microsoft.github.io/apm/getting-started/quick-start/).
+APM works in Terminal, Zed, Cursor, VS Code, and other APM-compatible tools. Get started with the [APM Quick Start](https://microsoft.github.io/apm/getting-started/quick-start/).
 
-### Option B — VS Code (manuell via Symlink)
+### Option B — VS Code (manual symlink)
 
-Voraussetzung: [VS Code](https://code.visualstudio.com/) mit [GitHub Copilot](https://github.com/features/copilot).
+Prerequisite: [VS Code](https://code.visualstudio.com/) with [GitHub Copilot](https://github.com/features/copilot).
 
-Die Agent-Dateien unter `.agents/` werden von VS Code/Copilot nicht automatisch erkannt. In diesem Repository sind die Agenten daher bereits zusätzlich unter `.github/agents/` enthalten.
+VS Code/Copilot does not automatically discover agent files under `.agents/`. In this repository, the agents are therefore also available under `.github/agents/`.
 
-Falls du nur `.agents/` in ein anderes Repository übernimmst, kannst du `.agents/` nach `.github/agents/` verlinken (macOS/Linux, aus dem Repo-Root):
-
-    mkdir -p .github
-    ln -s .agents .github/agents
-
-## Verwendung
-
-Wähle den jewiligen Agenten in GitHub Copilot aus. Verwende keine Delegation über `@arc42-review` da Copilot aktuell nur eine ebene der Delegation unterstützt, die Subagenten würden sonst sequentiell im gleichen Context ausgeführt.
-
-### Graph- oder Datei-Modus verwenden
-
-**Modus wählen.** Nenne den Modus im Prompt, zum Beispiel:
-
-- Graph-Modus: „Führe ein vollständiges Review im Graph-Modus durch“, „mit Graph“, „graphbasiert“
-- Datei-Modus: „Führe ein vollständiges Review im Datei-Modus durch“, „ohne Graph“, „klassisch“
-
-Ist der Modus nicht eindeutig, fragt der Orchestrator nach. Er teilt den gewählten Modus allen Sektions- und Konflikt-Agenten mit. Ruft man einen Sektions- oder Konflikt-Agenten direkt auf, fragt auch dieser nach dem Modus.
-
-**Was im Graph-Modus passiert.**
-
-1. Der Orchestrator sucht den Graphen unter `<Repository-Root>/.arc42-graph/<doku-ordner>.graphml` (Beispiel: `.arc42-graph/arc-doc.graphml`) mit `<doku-ordner>.manifest.json` und `<doku-ordner>.extraction.json`.
-2. Er prüft die Aktualität über die SHA-256-Hashes im Manifest. Ist der Graph aktuell, wird er ohne Neuaufbau wiederverwendet.
-3. Fehlt der Graph oder ist er veraltet, wird er neu aufgebaut: Der Agent extrahiert Entitäten und Beziehungen in eine JSON-Datei, und `scripts/build_graph.py` erzeugt daraus GraphML und Manifest, ergänzt Communities, validiert das Ergebnis und ersetzt alte Dateien nur bei Erfolg.
-4. Die Sektions-Agenten filtern ihre Sektion über die Community (`c-s01` … `c-s12`). Die Konflikt-Agenten arbeiten mit ihrer Konfliktdimension (`c-qs`, `c-sd`, `c-cc`, `c-cb`, `c-vc`, `c-ke`, `c-rq`) und lesen Zuordnungen aus den Kanten. Kanten mit `evidence=inferred` gelten nur mit Vorbehalt, im Zweifel wird die Quelle nachgelesen.
-
-Einen Neuaufbau erzwingst du mit „Graph neu bauen“ oder „ignoriere den Cache“ im Prompt.
-
-**Voraussetzung.** Der Aufbau braucht Python 3 (nur Standardbibliothek) und eine Terminalausführung. Ohne beides schreibt der Agent GraphML und Manifest direkt gemäß Schema und weist darauf hin, dass die Validierung nicht gelaufen ist. Der Datei-Modus benötigt keines von beidem.
-
-**Graph manuell bauen und prüfen.** Das ist nützlich, um einen Graphen unabhängig von einem Review zu erzeugen oder zu kontrollieren. Bei einer APM-Installation liegen die Skills unter `.github/skills/` statt `.agents/skills/`:
+If you copy only `.agents/` into another repository, you can link it to `.github/agents/` (macOS/Linux, from the repository root):
 
 ```bash
-# Extraktion (JSON) in einen Graphen überführen; --doc darf ein Ordner oder eine einzelne Datei sein
-python3 .agents/skills/arc42-knowledge-graph/scripts/build_graph.py extraktion.json --doc arc-doc --out-dir .arc42-graph
+mkdir -p .github
+ln -s .agents .github/agents
+```
 
-# Vorhandenen Graphen gegen Schema, Quelldateien und Manifest prüfen (Hinweis graph-duenn bei auffällig dünnen Graphen)
+## Usage
+
+Select the desired agent in GitHub Copilot. Do not delegate through `@arc42-review`: Copilot currently supports only one level of delegation, otherwise the subagents run sequentially in the same context.
+
+### Using graph or file mode
+
+**Choose a mode.** Specify it in your prompt, for example:
+
+- Graph mode: “Perform a full review in graph mode”, “with graph”, “graph-based”
+- File mode: “Perform a full review in file mode”, “without graph”, “classic”
+
+If the mode is unclear, the orchestrator asks. It tells all section and conflict agents which mode to use. If you call a section or conflict agent directly, it also asks for the mode.
+
+**What happens in graph mode:**
+
+1. The orchestrator looks for the graph at `<Repository-Root>/.arc42-graph/<documentation-folder>.graphml` (e.g. `.arc42-graph/arc-doc.graphml`), along with `<documentation-folder>.manifest.json` and `<documentation-folder>.extraction.json`.
+2. It checks freshness using the SHA-256 hashes in the manifest. If the graph is up to date, it is reused without rebuilding.
+3. If the graph is missing or outdated, it is rebuilt: the agent extracts entities and relationships into a JSON file, and `scripts/build_graph.py` creates the GraphML and manifest, adds communities, validates the result, and replaces old files only on success.
+4. Section agents filter their section by community (`c-s01` through `c-s12`). Conflict agents use their conflict-dimension communities (`c-qs`, `c-sd`, `c-cc`, `c-cb`, `c-vc`, `c-ke`, `c-rq`) and read mappings from the edges. Edges with `evidence=inferred` are treated with caution; when in doubt, consult the source.
+
+Force a rebuild by saying “rebuild the graph” or “ignore the cache” in your prompt.
+
+**Prerequisites.** Building requires Python 3 (standard library only) and terminal execution. If either is unavailable, the agent writes the GraphML and manifest directly according to the schema and notes that validation was not run. File mode requires neither.
+
+**Build and validate a graph manually.** This is useful for creating or checking a graph independently of a review. With an APM installation, skills are under `.github/skills/` instead of `.agents/skills/`:
+
+```bash
+# Convert an extraction (JSON) into a graph; --doc can be a directory or a single file
+python3 .agents/skills/arc42-knowledge-graph/scripts/build_graph.py extraction.json --doc arc-doc --out-dir .arc42-graph
+
+# Validate an existing graph against its schema, source files, and manifest
 python3 .agents/skills/arc42-knowledge-graph/scripts/validate_graph.py .arc42-graph/arc-doc.graphml --doc arc-doc --manifest .arc42-graph/arc-doc.manifest.json
 ```
 
-Beispielgraphen mit den zugehörigen Extraktionen zu DokChess liegen in [.arc42-graph_demo_results/](.arc42-graph_demo_results/).
+Example graphs and their extractions for DokChess are in [.arc42-graph_demo_results/](.arc42-graph_demo_results/).
 
-**Branch-Review im Graph-Modus.** `arc42-review-branch` baut den Graphen nicht komplett neu. Er entfernt die Knoten der geänderten Dateien aus der Extraktionsdatei, extrahiert diese Dateien neu und baut mit `build_graph.py --changed <datei>:added|modified` neu. Dadurch tragen die betroffenen Knoten und Kanten `changed=true`, und die Agenten prüfen nur diese und ihre Nachbarschaft.
+**Branch review in graph mode.** `arc42-review-branch` does not rebuild the entire graph. It removes nodes for changed files from the extraction, re-extracts those files, and rebuilds with `build_graph.py --changed <file>:added|modified`. Affected nodes and edges are marked `changed=true`, so agents review only those and their neighbors.
 
-### Vollständiges Review starten
+### Starting a full review
 
-Rufe in Copilot den Agenten `arc42-review` auf (z. B. über den Copilot-Chat) und nenne den Analyse-Modus (siehe oben). Er:
+Call the `arc42-review` agent in Copilot Chat and specify the analysis mode (see above). It:
 
-1. Identifiziert alle vorhandenen Sektionen unter `arc-doc/` (im Graph-Modus: stellt zusätzlich den Wissensgraphen bereit)
-2. Delegiert an die 12 Sektions-Agenten
-3. Startet die sektionsübergreifende Konfliktanalyse
-4. Erstellt einen konsolidierten Prüfbericht mit Ampel-Bewertung
+1. Identifies all existing sections under `arc-doc/` (and, in graph mode, prepares the knowledge graph)
+2. Delegates to the 12 section agents
+3. Starts cross-section conflict analysis
+4. Produces a consolidated report with traffic-light status
 
-Reviewresultate zu `arc-doc/` liegen für beide Analyse-Modi und drei Modelle vor:
+Review results for `arc-doc/` are available for both analysis modes and three models:
 
-| Modell | Graph-Modus | Datei-Modus |
+| Model | Graph mode | File mode |
 |---|---|---|
 | Opus 5.5 | [FullReviewResultGraphOpus55.md](FullReviewResultGraphOpus55.md) | [FullReviewResultFilesOpus55.md](FullReviewResultFilesOpus55.md) |
 | GPT 6.1 Sol | [FullReviewResultGraphGPT61Sol.md](FullReviewResultGraphGPT61Sol.md) | [FullReviewResultFilesGPT61Sol.md](FullReviewResultFilesGPT61Sol.md) |
 | Sonnet 5.5 | [FullReviewResultGraphSonnet55.md](FullReviewResultGraphSonnet55.md) | [FullReviewResultFilesSonnet55.md](FullReviewResultFilesSonnet55.md) |
 
-Je nach Modell und Modus unterscheiden sich die Resultate. Eine Bewertung der Reviews steht in [BewertungReviewResults.md](BewertungReviewResults.md), eine Bewertung der zugehörigen Graphen in [Bewertunggraphen.md](Bewertunggraphen.md).
+Results vary by model and mode. An evaluation of the reviews is in [BewertungReviewResults.md](BewertungReviewResults.md), and an evaluation of the corresponding graphs is in [Bewertunggraphen.md](Bewertunggraphen.md).
 
-Identifiziert alle vorhandenen Sektionen unter `arc-doc/`
+The agent identifies all sections under `arc-doc/`:
 
-![Analyse der Sektionen](.attachments/ScreenshotReviewAll01.png)
+![Section analysis](.attachments/ScreenshotReviewAll01.png)
 
-Delegiert an die 12 Sektions-Agenten:
+It delegates to the 12 section agents:
 
-![Parallele Subagenten](.attachments/ScreenshotReviewAll02.png)
+![Parallel subagents](.attachments/ScreenshotReviewAll02.png)
 
-Starten der sektionsübergreifenden Konfliktanalyse 
+It starts cross-section conflict analysis:
 
-![Parallele Konflikanalyse](.attachments/ScreenshotReviewAll03.png)
+![Parallel conflict analysis](.attachments/ScreenshotReviewAll03.png)
 
-### Branch-Review starten
+### Starting a branch review
 
-Rufe den Agenten `arc42-review-branch` auf. Er:
+Call the `arc42-review-branch` agent. It:
 
-1. Ermittelt geänderte Dateien via `git diff`
-2. Identifiziert betroffene arc42-Sektionen (im Graph-Modus aktualisiert er zusätzlich den Wissensgraphen inkrementell für die geänderten Dateien)
-3. Delegiert nur an die zuständigen Sektions-Agenten im **Delta-Modus**
-4. Löst relevante Konfliktanalysen basierend auf den geänderten Sektionen aus
-5. Erstellt einen fokussierten Änderungs-Review-Bericht
+1. Identifies changed files using `git diff`
+2. Identifies affected arc42 sections (and incrementally updates the knowledge graph for changed files in graph mode)
+3. Delegates only to the relevant section agents in **delta mode**
+4. Starts relevant conflict analyses based on the changed sections
+5. Produces a focused change-review report
 
-Ein Reviewresultat des Branches Konflikt/ADR befindet sich hier: [BranchReviewConflicADROpus46.md](BranchReviewConflicADROpus46.md)
+A review result for the Conflict/ADR branch is available here: [BranchReviewConflicADROpus46.md](BranchReviewConflicADROpus46.md).
 
-### Nur Konfliktanalyse starten
+### Starting conflict analysis only
 
-Rufe den Agenten `arc42-review-conflict` auf. Er führt alle 7 Konfliktdimensionen durch und liefert eine Konfliktkarte der Dokumentation.
+Call the `arc42-review-conflict` agent. It runs all 7 conflict dimensions and produces a conflict map of the documentation.
 
-Ein Reviewresultat befindet sich hier: [ConflictReviewResultOpus46.md](ConflictReviewResultOpus46.md)
+A review result is available here: [ConflictReviewResultOpus46.md](ConflictReviewResultOpus46.md).
 
-![Konfliktanalyse](.attachments/ScreenshotConflictReview.png)
+![Conflict analysis](.attachments/ScreenshotConflictReview.png)
 
-## Dokumentation schreiben
+## Writing documentation
 
-Neben dem Review bietet das System zwei Agenten zum **Erstellen** von arc42-Dokumentation:
+In addition to reviewing, the system provides two agents for **creating** arc42 documentation:
 
-### Interaktiv dokumentieren
+### Interactive documentation
 
-Rufe den Agenten `arc42-write` auf. Er führt dich systematisch durch alle 12 arc42-Sektionen:
+Call the `arc42-write` agent. It guides you through all 12 arc42 sections:
 
-1. Klärt Zielpfad und prüft auf bestehende Dokumentation
-2. Sammelt pro Sektion gezielt Informationen über Rückfragen
-3. Erstellt strukturierte Markdown-Dateien im arc42-Format
-4. Führt abschließend eine Konsistenzprüfung über alle Sektionen durch
+1. Clarifies the target path and checks for existing documentation
+2. Collects information for each section through focused questions
+3. Creates structured Markdown files in arc42 format
+4. Performs a final consistency check across all sections
 
-Der Agent lädt für jede Sektion den passenden Write-Skill (`arc42-write-s01` bis `arc42-write-s12`), der sektionsspezifische Fragen, Templates und Qualitätskriterien enthält.
+For each section, the agent loads the corresponding writing skill (`arc42-write-s01` through `arc42-write-s12`), which contains section-specific questions, templates, and quality criteria.
 
-### Aus Quellcode generieren
+### Generating documentation from source code
 
-Rufe den Agenten `arc42-write-from-code` auf. Er analysiert eine bestehende Codebase und leitet daraus eine arc42-Dokumentation ab:
+Call the `arc42-write-from-code` agent. It analyzes an existing codebase and derives arc42 documentation from it:
 
-1. Scannt Projektstruktur, Build-System, Dependencies und APIs
-2. Analysiert Quellcode-Module, Konfiguration und Deployment
-3. Generiert Dokumentation mit Kennzeichnung (aus Code abgeleitet vs. Annahmen)
-4. Stellt gezielte Rückfragen für nicht aus dem Code ableitbare Informationen (Business-Ziele, Stakeholder, strategische Gründe)
+1. Scans the project structure, build system, dependencies, and APIs
+2. Analyzes source modules, configuration, and deployment
+3. Generates documentation, distinguishing code-derived information from assumptions
+4. Asks focused questions about information that cannot be derived from code (business goals, stakeholders, strategic rationale)
 
-Inhalte, die der User noch ergänzen muss, werden mit `<!-- TODO: Bitte ergänzen -->` markiert, aus dem Code abgeleitete Annahmen mit `<!-- ABGELEITET: Aus Code erkannt, bitte verifizieren -->`.
+Content that the user must supply is marked with `<!-- TODO: Please complete -->`; assumptions derived from code are marked with `<!-- DERIVED: Detected from code, please verify -->`.
 
-## Agenten im Detail
+## Agent reference
 
-### Review-Orchestratoren
+### Review orchestrators
 
-| Agent | Beschreibung | Link |
+| Agent | Description | Link |
 |---|---|---|
-| `arc42-review` | Hauptorchestrator: Vollständiges Review aller Sektionen + Konfliktanalyse | [arc42-review](.agents/arc42-review.agent.md) |
-| `arc42-review-branch` | Branch-Review: Ermittelt geänderte Dateien per Git-Diff, delegiert gezielt im Delta-Modus | [arc42-review-branch](.agents/arc42-review-branch.agent.md) |
-| `arc42-review-conflict` | Konfliktanalyse-Orchestrator: Koordiniert alle 7 Konfliktdimensionen | [arc42-review-conflict](.agents/arc42-review-conflict.agent.md) |
+| `arc42-review` | Main orchestrator: full review of all sections plus conflict analysis | [arc42-review](.agents/arc42-review.agent.md) |
+| `arc42-review-branch` | Branch review: identifies changed files via Git diff and delegates selectively in delta mode | [arc42-review-branch](.agents/arc42-review-branch.agent.md) |
+| `arc42-review-conflict` | Conflict-analysis orchestrator: coordinates all 7 conflict dimensions | [arc42-review-conflict](.agents/arc42-review-conflict.agent.md) |
 
-### Sektions-Agenten
+### Section agents
 
-Jeder Sektions-Agent prüft eine arc42-Sektion gegen die offiziellen Kriterien. Alle unterstützen den **Vollständig-Modus** (prüft alles) und den **Delta-Modus** (prüft nur Änderungen).
+Each section agent checks an arc42 section against the official criteria. All support **full mode** (checks everything) and **delta mode** (checks only changes).
 
-| Agent | Sektion | Prüfgegenstand | Link |
-| --- | --- | --- | --- |
-| `arc42-review-s01-introduction` | 1 — Einführung und Ziele | Anforderungsüberblick, Qualitätsziele, Stakeholder | [arc42-review-s01-introduction](.agents/arc42-review-s01-introduction.agent.md) |
-| `arc42-review-s02-constraints` | 2 — Randbedingungen | Technische, organisatorische und politische Constraints, Konventionen | [arc42-review-s02-constraints](.agents/arc42-review-s02-constraints.agent.md) |
-| `arc42-review-s03-context` | 3 — Kontextabgrenzung | Fachlicher Kontext, technischer Kontext, externe Schnittstellen | [arc42-review-s03-context](.agents/arc42-review-s03-context.agent.md) |
-| `arc42-review-s04-solution-strategy` | 4 — Lösungsstrategie | Grundlegende Entscheidungen und Lösungsansätze | [arc42-review-s04-solution-strategy](.agents/arc42-review-s04-solution-strategy.agent.md) |
-| `arc42-review-s05-building-blocks` | 5 — Bausteinsicht | Statische Zerlegung, Blackbox/Whitebox, Hierarchieebenen | [arc42-review-s05-building-blocks](.agents/arc42-review-s05-building-blocks.agent.md) |
-| `arc42-review-s06-runtime` | 6 — Laufzeitsicht | Laufzeitszenarien, Interaktionen zwischen Bausteinen | [arc42-review-s06-runtime](.agents/arc42-review-s06-runtime.agent.md) |
-| `arc42-review-s07-deployment` | 7 — Verteilungssicht | Technische Infrastruktur, Deployment, Software-Hardware-Mapping | [arc42-review-s07-deployment](.agents/arc42-review-s07-deployment.agent.md) |
-| `arc42-review-s08-concepts` | 8 — Querschnittliche Konzepte | Übergreifende Lösungsansätze, Muster, Domänenmodelle | [arc42-review-s08-concepts](.agents/arc42-review-s08-concepts.agent.md) |
-| `arc42-review-s09-decisions` | 9 — Architekturentscheidungen | ADRs, Entscheidungsdokumentation (Nygard-Format) | [arc42-review-s09-decisions](.agents/arc42-review-s09-decisions.agent.md) |
-| `arc42-review-s10-quality` | 10 — Qualitätsanforderungen | Qualitätsbaum, Qualitätsszenarien | [arc42-review-s10-quality](.agents/arc42-review-s10-quality.agent.md) |
-| `arc42-review-s11-risks` | 11 — Risiken und technische Schulden | Risikoliste, technische Schulden, Maßnahmen | [arc42-review-s11-risks](.agents/arc42-review-s11-risks.agent.md) |
-| `arc42-review-s12-glossary` | 12 — Glossar | Begriffsdefinitionen, Terminologie-Konsistenz | [arc42-review-s12-glossary](.agents/arc42-review-s12-glossary.agent.md) |
+| Agent | Section | Review scope | Link |
+|---|---|---|---|
+| `arc42-review-s01-introduction` | 1 — Introduction and goals | Requirements overview, quality goals, stakeholders | [arc42-review-s01-introduction](.agents/arc42-review-s01-introduction.agent.md) |
+| `arc42-review-s02-constraints` | 2 — Constraints | Technical, organizational, and political constraints; conventions | [arc42-review-s02-constraints](.agents/arc42-review-s02-constraints.agent.md) |
+| `arc42-review-s03-context` | 3 — Context and scope | Business and technical context; external interfaces | [arc42-review-s03-context](.agents/arc42-review-s03-context.agent.md) |
+| `arc42-review-s04-solution-strategy` | 4 — Solution strategy | Fundamental decisions and solution approaches | [arc42-review-s04-solution-strategy](.agents/arc42-review-s04-solution-strategy.agent.md) |
+| `arc42-review-s05-building-blocks` | 5 — Building block view | Static decomposition, black-box/white-box descriptions, hierarchy | [arc42-review-s05-building-blocks](.agents/arc42-review-s05-building-blocks.agent.md) |
+| `arc42-review-s06-runtime` | 6 — Runtime view | Runtime scenarios and interactions between building blocks | [arc42-review-s06-runtime](.agents/arc42-review-s06-runtime.agent.md) |
+| `arc42-review-s07-deployment` | 7 — Deployment view | Infrastructure, deployment, software-to-hardware mapping | [arc42-review-s07-deployment](.agents/arc42-review-s07-deployment.agent.md) |
+| `arc42-review-s08-concepts` | 8 — Cross-cutting concepts | Cross-cutting approaches, patterns, domain models | [arc42-review-s08-concepts](.agents/arc42-review-s08-concepts.agent.md) |
+| `arc42-review-s09-decisions` | 9 — Architecture decisions | ADRs and decision records (Nygard format) | [arc42-review-s09-decisions](.agents/arc42-review-s09-decisions.agent.md) |
+| `arc42-review-s10-quality` | 10 — Quality requirements | Quality tree and quality scenarios | [arc42-review-s10-quality](.agents/arc42-review-s10-quality.agent.md) |
+| `arc42-review-s11-risks` | 11 — Risks and technical debt | Risk list, technical debt, and mitigation | [arc42-review-s11-risks](.agents/arc42-review-s11-risks.agent.md) |
+| `arc42-review-s12-glossary` | 12 — Glossary | Term definitions and terminology consistency | [arc42-review-s12-glossary](.agents/arc42-review-s12-glossary.agent.md) |
 
-### Konflikt-Agenten
+### Conflict agents
 
-Die Konflikt-Agenten prüfen die **sektionsübergreifende Konsistenz** und decken Widersprüche zwischen zusammenhängenden Sektionen auf. Alle unterstützen Vollständig- und Delta-Modus.
+Conflict agents check **cross-section consistency** and identify contradictions between related sections. All support full and delta modes.
 
-| Agent | Dimension | Sektionen | Prüfgegenstand | Link |
+| Agent | Dimension | Sections | Review scope | Link |
 |---|---|---|---|---|
-| `arc42-review-conflict-quality-strategy` | Qualitätsstrang | S1 ↔ S4 ↔ S10 | Konsistenz von Qualitätszielen, Strategie und Qualitätsszenarien | [arc42-review-conflict-quality-strategy](.agents/arc42-review-conflict-quality-strategy.agent.md) |
-| `arc42-review-conflict-strategy-decisions` | Strategie ↔ Entscheidungen | S4 ↔ S9 | Alignment und Redundanzen zwischen Strategie und ADRs | [arc42-review-conflict-strategy-decisions](.agents/arc42-review-conflict-strategy-decisions.agent.md) |
-| `arc42-review-conflict-constraints-compliance` | Constraint-Compliance | S2 ↔ S4/S8/S9 | Verletzung von Randbedingungen durch Strategie, Konzepte oder Entscheidungen | [arc42-review-conflict-constraints-compliance](.agents/arc42-review-conflict-constraints-compliance.agent.md) |
-| `arc42-review-conflict-context-building-blocks` | Kontext ↔ Bausteine | S3 ↔ S5 | Schnittstellen-Konsistenz zwischen Kontextdiagramm und Bausteinsicht | [arc42-review-conflict-context-building-blocks](.agents/arc42-review-conflict-context-building-blocks.agent.md) |
-| `arc42-review-conflict-views-consistency` | Sichten-Konsistenz | S5 ↔ S6 ↔ S7 | Baustein-Konsistenz über Baustein-, Laufzeit- und Verteilungssicht | [arc42-review-conflict-views-consistency](.agents/arc42-review-conflict-views-consistency.agent.md) |
-| `arc42-review-conflict-concepts-decisions` | Konzepte ↔ Entscheidungen | S8 ↔ S9 | Trennung und Konsistenz zwischen Konzepten und Entscheidungen | [arc42-review-conflict-concepts-decisions](.agents/arc42-review-conflict-concepts-decisions.agent.md) |
-| `arc42-review-conflict-risks-quality` | Risiken ↔ Qualität | S11 ↔ S1/S10 | Ob Risiken Qualitätsziele bedrohen und Gegenmaßnahmen existieren | [arc42-review-conflict-risks-quality](.agents/arc42-review-conflict-risks-quality.agent.md) |
+| `arc42-review-conflict-quality-strategy` | Quality thread | S1 ↔ S4 ↔ S10 | Consistency of quality goals, strategy, and quality scenarios | [arc42-review-conflict-quality-strategy](.agents/arc42-review-conflict-quality-strategy.agent.md) |
+| `arc42-review-conflict-strategy-decisions` | Strategy ↔ decisions | S4 ↔ S9 | Alignment and redundancy between strategy and ADRs | [arc42-review-conflict-strategy-decisions](.agents/arc42-review-conflict-strategy-decisions.agent.md) |
+| `arc42-review-conflict-constraints-compliance` | Constraint compliance | S2 ↔ S4/S8/S9 | Constraints violated by strategies, concepts, or decisions | [arc42-review-conflict-constraints-compliance](.agents/arc42-review-conflict-constraints-compliance.agent.md) |
+| `arc42-review-conflict-context-building-blocks` | Context ↔ building blocks | S3 ↔ S5 | Interface consistency between the context diagram and building-block view | [arc42-review-conflict-context-building-blocks](.agents/arc42-review-conflict-context-building-blocks.agent.md) |
+| `arc42-review-conflict-views-consistency` | View consistency | S5 ↔ S6 ↔ S7 | Consistency of building blocks across building-block, runtime, and deployment views | [arc42-review-conflict-views-consistency](.agents/arc42-review-conflict-views-consistency.agent.md) |
+| `arc42-review-conflict-concepts-decisions` | Concepts ↔ decisions | S8 ↔ S9 | Separation and consistency between concepts and decisions | [arc42-review-conflict-concepts-decisions](.agents/arc42-review-conflict-concepts-decisions.agent.md) |
+| `arc42-review-conflict-risks-quality` | Risks ↔ quality | S11 ↔ S1/S10 | Whether risks threaten quality goals and have mitigations | [arc42-review-conflict-risks-quality](.agents/arc42-review-conflict-risks-quality.agent.md) |
 
-### Write-Agenten
+### Writing agents
 
-| Agent | Beschreibung | Link |
+| Agent | Description | Link |
 |---|---|---|
-| `arc42-write` | Interaktive Erstellung einer arc42-Dokumentation im Dialog mit dem User | [arc42-write](.agents/arc42-write.agent.md) |
-| `arc42-write-from-code` | Generiert arc42-Dokumentation aus bestehender Codebase per Reverse-Engineering | [arc42-write-from-code](.agents/arc42-write-from-code.agent.md) |
+| `arc42-write` | Creates arc42 documentation interactively with the user | [arc42-write](.agents/arc42-write.agent.md) |
+| `arc42-write-from-code` | Generates arc42 documentation from an existing codebase through reverse engineering | [arc42-write-from-code](.agents/arc42-write-from-code.agent.md) |
 
-## Delegationsfluss
+## Delegation flow
 
-```
-Vollständiges Review:
+```text
+Full review:
   arc42-review
-    ├── arc42-review-s01-introduction  (Vollständig-Modus)
+    ├── arc42-review-s01-introduction  (full mode)
     ├── arc42-review-s02-constraints    ...
     ├── ...
     ├── arc42-review-s12-glossary
-    |   arc42-review-conflict
     ├── arc42-review-conflict-quality-strategy
     ├── arc42-review-conflict-strategy-decisions
     ├── arc42-review-conflict-constraints-compliance
@@ -263,98 +264,97 @@ Vollständiges Review:
     ├── arc42-review-conflict-concepts-decisions
     └── arc42-review-conflict-risks-quality
 
-Branch-Review:
+Branch review:
   arc42-review-branch
-    ├── git diff → betroffene Sektionen ermitteln
-    ├── arc42-review-s04-solution-strategy  (Delta-Modus, nur Änderungen)
-    ├── arc42-review-s09-decisions           (Delta-Modus, nur Änderungen)
-    ├── ...nur betroffene Agenten...
-    ├── arc42-review-conflict-strategy-decisions  (Delta-Modus)
-    └── ...nur relevante Konflikt-Agenten...
+    ├── git diff → identify affected sections
+    ├── arc42-review-s04-solution-strategy  (delta mode, changes only)
+    ├── arc42-review-s09-decisions           (delta mode, changes only)
+    ├── ...affected agents only...
+    └── ...relevant conflict agents only...
 
-Interaktiv schreiben:
+Interactive writing:
   arc42-write
-    ├── Zielpfad klären, Bestandsaufnahme
-    ├── Pro Sektion: Write-Skill laden → Fragen → Entwurf → Feedback → Datei
-    └── Konsistenzprüfung über alle Sektionen
+    ├── clarify target path and inspect existing documentation
+    ├── for each section: load writing skill → questions → draft → feedback → file
+    └── consistency check across all sections
 
-Aus Code generieren:
+Generate from code:
   arc42-write-from-code
-    ├── Codebase-Analyse (Struktur, Build, Dependencies, APIs, Deployment)
-    ├── Pro Sektion: Write-Skill laden → aus Code ableiten → Rückfragen
-    └── Dokumentation mit TODO/ABGELEITET-Markern
+    ├── codebase analysis (structure, build, dependencies, APIs, deployment)
+    ├── for each section: load writing skill → derive from code → ask questions
+    └── documentation with TODO/DERIVED markers
 ```
 
-## Beispiel-Dokumentation (`arc-doc/`)
+## Example documentation (`arc-doc/`)
 
-Das Verzeichnis `arc-doc/` enthält eine vollständige arc42-Architekturdokumentation des Schach-Programms **DokChess** als Referenzbeispiel. Die Dokumentation stammt von Stefan Zörner und ist unter [dokchess.de](https://www.dokchess.de/) im Detail beschrieben.
+The `arc-doc/` directory contains complete arc42 architecture documentation for the chess program **DokChess** as a reference example. The documentation was created by Stefan Zörner and is described in detail at [dokchess.de](https://www.dokchess.de/).
 
-Die Dokumentation von Stefan wurde automatisch heruntergeladen und in Markdown überführt. Von mir wurden die dokumentierten Entscheidungen in das ADR Format von Michael Nygard überführt.
+Stefan's documentation was downloaded and converted to Markdown. I converted the documented decisions to Michael Nygard's ADR format.
 
-Die Struktur folgt dem [arc42-Template](https://docs.arc42.org/home/) mit 12 Sektionen:
+The structure follows the [arc42 template](https://docs.arc42.org/home/) with 12 sections:
 
-```
+```text
 arc-doc/
-├── 00-Ueberblick/              Überblick
-├── 01-Einfuehrung-und-Ziele/   Aufgabenstellung, Qualitätsziele, Stakeholder
-├── 02-Randbedingungen/          Technisch, Organisatorisch, Konventionen
-├── 03-Kontextabgrenzung/        Fachlicher und technischer Kontext
-├── 04-Loesungsstrategie/        Aufbau, Spielstrategie, Anbindung
-├── 05-Bausteinsicht/            Ebene 1 & 2, XBoard, Engine, Spielregeln
-├── 06-Laufzeitsicht/            Zugermittlung
-├── 07-Verteilungssicht/         Infrastruktur Windows
-├── 08-Konzepte/                 Domänenmodell, Validierung, Logging, Testbarkeit
-├── 09-Entscheidungen/           Anbindung, Stellungsobjekte
-├── 10-Qualitaetsanforderungen/  Qualitätsbaum, Qualitätsszenarien
-├── 11-Risiken/                  Frontend, Aufwand, Spielstärke
-├── 12-Glossar/                  Begriffe
-└── images/                      Diagramme und Abbildungen
+├── 00-Overview/                 Overview
+├── 01-Introduction-and-Goals/      Requirements, quality goals, stakeholders
+├── 02-Constraints/             Technical, organizational, conventions
+├── 03-Context-and-Scope/           Business and technical context
+├── 04-Solution-Strategy/           Structure, game strategy, integration
+├── 05-Building-Block-View/               Levels 1 and 2, XBoard, engine, game rules
+├── 06-Runtime-View/               Move calculation
+├── 07-Deployment-View/            Windows infrastructure
+├── 08-Cross-cutting-Concepts/                    Domain model, validation, logging, testability
+├── 09-Architecture-Decisions/              Integration, position objects
+├── 10-Quality-Requirements/     Quality tree, quality scenarios
+├── 11-Risks-and-Technical-Debt/                     Frontend, effort, playing strength
+├── 12-Glossary/                     Terms
+└── images/                         Diagrams and figures
 ```
 
-> Die Beispiel-Dokumentation steht unter der Lizenz [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) von Stefan Zörner / [dokchess.de](https://www.dokchess.de/). Siehe [arc-doc/LICENSE.md](arc-doc/LICENSE.md).
+> The example documentation is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) by Stefan Zörner / [dokchess.de](https://www.dokchess.de/). See [arc-doc/LICENSE.md](arc-doc/LICENSE.md).
 
-## Branches zum Testen
+## Test branches
 
-Das Repository enthält Branches, in denen gezielt Änderungen an der arc42-Dokumentation vorgenommen wurden. Diese dienen dazu, die **Branch-Review-Funktionalität** (`arc42-review-branch`) zu testen:
+The repository contains branches with deliberate changes to the arc42 documentation. They are used to test the **branch review functionality** (`arc42-review-branch`):
 
-1. Wechsle zu einem Test-Branch: `git checkout <branch-name>`
-2. Starte den Branch-Review: `arc42-review-branch`
-3. Der Agent erkennt automatisch die Änderungen gegenüber `main` und reviewt nur die betroffenen Dateien
+1. Switch to a test branch: `git checkout <branch-name>`
+2. Start the branch review: `arc42-review-branch`
+3. The agent automatically detects changes relative to `main` and reviews only affected files
 
-So lässt sich das Delta-Review in der Praxis ausprobieren und überprüfen, ob die Agenten korrekt im Delta-Modus arbeiten.
+This lets you try the delta review in practice and verify that agents work correctly in delta mode.
 
-## Prüfwerkzeuge und Tests
+## Validation tools and tests
 
-Die Skripte laufen ohne LLM und nutzen nur die Python-Standardbibliothek. Die Skripte in den Skills (`scripts/`) werden mit den APM-Paketen ausgeliefert, `tools/` dient nur der Entwicklung in diesem Repository:
+The scripts run without an LLM and use only the Python standard library. Scripts in skills (`scripts/`) are distributed with the APM packages; `tools/` is for development in this repository:
 
-| Werkzeug | Zweck |
+| Tool | Purpose |
 |---|---|
-| `.agents/skills/arc42-knowledge-graph/scripts/build_graph.py`, `validate_graph.py` | Graph aufbauen und prüfen (siehe oben) |
-| `.agents/skills/arc42-review-format/scripts/check_review.py <bericht.md>` | Prüft einen Review-Bericht formal: eindeutige Befund-IDs, Schweregrad-Summen, Links und Zeilenanker, wörtliche Zitate, Vorschläge. Mit `--gold dokchess` sucht es zusätzlich die Hauptwidersprüche der Beispiel-Dokumentation |
-| `tools/graph_scorecard.py <name>=<graphml> …` | Vergleicht Graphen mit Soll-Werten zu `arc-doc/` (DokChess-spezifisch) |
+| `.agents/skills/arc42-knowledge-graph/scripts/build_graph.py`, `validate_graph.py` | Build and validate graphs (see above) |
+| `.agents/skills/arc42-review-format/scripts/check_review.py <report.md>` | Formally validates a review report: unique finding IDs, severity totals, links and line anchors, literal quotes, and suggestions. `--gold dokchess` also checks for the main contradictions in the example documentation |
+| `tools/graph_scorecard.py <name>=<graphml> …` | Compares graphs against expected values for `arc-doc/` (DokChess-specific) |
 
-Regressionstests für Aufbau- und Validierungsskript sowie die Berichtsprüfung:
+Regression tests for the build and validation scripts and report checker:
 
 ```bash
 python3 -m unittest discover -s tests
 ```
 
-## Lizenz
+## License
 
-Dieses Repository steht unter der [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) Lizenz.
+This repository is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-| Komponente | Pfad | Lizenz |
+| Component | Path | License |
 |---|---|---|
 | arc42agentic | `.agents/` | [CC BY-SA 4.0](LICENSE) |
-| DokChess-Beispieldokumentation | `arc-doc/` | [CC BY-NC-SA 4.0](arc-doc/LICENSE.md) von Stefan Zörner / [dokchess.de](https://www.dokchess.de/) |
+| DokChess example documentation | `arc-doc/` | [CC BY-NC-SA 4.0](arc-doc/LICENSE.md) by Stefan Zörner / [dokchess.de](https://www.dokchess.de/) |
 
-## Projektstruktur
+## Project structure
 
-```
+```text
 arc42agentic/
-├── README.md               ← Diese Datei
-├── LICENSE                  CC BY-SA 4.0
-├── .agents/                 24 Agent-Definitionen (.agent.md) + 17 Skills
+├── README.md                 ← This file
+├── LICENSE                   CC BY-SA 4.0
+├── .agents/                  24 agent definitions (.agent.md) + 17 skills
 │   ├── arc42-review.agent.md
 │   ├── arc42-review-branch.agent.md
 │   ├── arc42-review-conflict.agent.md
@@ -367,26 +367,26 @@ arc42agentic/
 │   ├── arc42-write.agent.md
 │   ├── arc42-write-from-code.agent.md
 │   └── skills/
-│       ├── arc42-doc-layout/            Struktur-Erkennung, Delegations-Protokoll
-│       ├── arc42-review-format/         Befund-Formate, Review-Modi
-│       ├── arc42-orchestrator-format/   Ampellogik, Ausgabe-Templates, Konfliktkarte
-│       ├── arc42-knowledge-graph/       Wissensgraph (GraphML): Schema, Aufbau- und Validierungsskript
-│       ├── arc42-write-doc-layout/      Verzeichnisstruktur beim Schreiben
-│       └── arc42-write-s01..s12/        12 sektionsspezifische Write-Skills
-├── tools/                       Prüfwerkzeuge ohne LLM (Review-Bericht, Graph-Scorecard)
-├── tests/                       Regressionstests (`python3 -m unittest discover -s tests`)
-├── .arc42-graph_demo_results/   Beispielgraphen und Extraktionen zu DokChess
-└── arc-doc/                     Beispiel-Dokumentation (DokChess, CC BY-NC-SA 4.0)
-    ├── LICENSE.md           CC BY-NC-SA 4.0 Lizenz
-    ├── 01-Einfuehrung-und-Ziele/
+│       ├── arc42-doc-layout/            Layout detection and delegation protocol
+│       ├── arc42-review-format/          Finding formats and review modes
+│       ├── arc42-orchestrator-format/    Traffic-light logic, output templates, conflict map
+│       ├── arc42-knowledge-graph/        GraphML schema, build and validation scripts
+│       ├── arc42-write-doc-layout/       Directory structure for writing
+│       └── arc42-write-s01..s12/         12 section-specific writing skills
+├── tools/                    Validation tools without LLM (report, graph scorecard)
+├── tests/                    Regression tests (`python3 -m unittest discover -s tests`)
+├── .arc42-graph_demo_results/ Example graphs and extractions for DokChess
+└── arc-doc/                  Example documentation (DokChess, CC BY-NC-SA 4.0)
+    ├── LICENSE.md
+    ├── 01-Introduction-and-Goals/
     ├── ...
-    ├── 12-Glossar/
+    ├── 12-Glossary/
     └── images/
 ```
 
-## Weiterführende Links
+## Further reading
 
-- [arc42 — Dokumentation für Softwarearchitektur](https://docs.arc42.org/home/)
-- [DokChess — Die Beispiel-Dokumentation](https://www.dokchess.de/)
-- [arc42-Template auf GitHub](https://github.com/arc42/arc42-template)
-- [arc42agentic-packages — APM-Pakete für die Agenten](https://github.com/matthiasnissen/arc42agentic-packages)
+- [arc42 — Documentation for software architecture](https://docs.arc42.org/home/)
+- [DokChess — The example documentation](https://www.dokchess.de/)
+- [arc42 template on GitHub](https://github.com/arc42/arc42-template)
+- [arc42agentic-packages — APM packages for the agents](https://github.com/matthiasnissen/arc42agentic-packages)

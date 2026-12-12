@@ -1,119 +1,53 @@
 ---
 name: arc42-write-s07-deployment
-description: "Schreibt arc42 Sektion 7 (Verteilungssicht): Technische Infrastruktur, Hardware, Deployment, Software-Hardware-Mapping, Environments. Use when: Sektion 7 schreiben, Verteilungssicht, Deployment View, Infrastruktur, Hardware, Mapping, Kubernetes, Cloud dokumentieren."
+description: "Writes arc42 Section 7 (Deployment View): technical infrastructure, hardware, deployment, environments, and software-to-hardware mapping."
 ---
 
-# arc42 Sektion 7: Verteilungssicht schreiben
+# Write arc42 Section 7: Deployment View
 
-## Zweck
+## Purpose
 
-Die Verteilungssicht beschreibt:
-1. Die technische Infrastruktur zur Ausführung des Systems (Knoten, Netzwerke, Kanäle)
-2. Das Mapping der Software-Bausteine auf diese Infrastrukturelemente
+Describe (1) the technical infrastructure that runs the system (nodes, networks, channels) and (2) how software blocks map to those infrastructure elements. This is a core arc42 section.
 
-**Dies ist eine der Kernsektionen der arc42-Dokumentation.**
+## Files
 
-## Dateistruktur
+Use `07-Deployment-View/07-01-Infrastructure.md`, with optional files for additional environments.
 
-```
-07-Verteilungssicht/
-├── 07-01-Infrastruktur.md
-└── 07-02-<Umgebung>.md (optional, bei mehreren Umgebungen)
-```
+## Questions for the user
 
-## Interaktive Fragen an den User
+Ask where the system runs (on-premises/cloud/hybrid), which servers/nodes exist, what environments are used, how blocks are deployed (containers/VMs/serverless/PaaS), network topology, scaling approach, block-to-node mapping, and infrastructure quality requirements (availability/redundancy).
 
-1. **Wo läuft das System?** (On-Premise, Cloud, Hybrid? Welcher Cloud-Provider?)
-2. **Welche Server/Knoten gibt es?** (Application-Server, Datenbank-Server, Load-Balancer, CDN)
-3. **Welche Umgebungen existieren?** (Development, Staging, Production)
-4. **Wie werden die Software-Bausteine deployed?** (Container, VMs, Serverless, PaaS)
-5. **Welche Netzwerk-Topologie liegt vor?** (VPC, Subnetze, DMZ, Firewalls)
-6. **Wie wird skaliert?** (Horizontal, Vertikal, Auto-Scaling)
-7. **Welcher Baustein läuft auf welchem Knoten?** (Mapping Software → Hardware)
-8. **Gibt es besondere Qualitätsanforderungen an die Infrastruktur?** (Verfügbarkeit, Redundanz)
+## Codebase analysis
 
-## Codebase-Analyse-Hinweise
+Inspect Docker/Kubernetes manifests, Terraform/CloudFormation/Pulumi, CI/CD deployment targets, environment-specific configuration, and autoscaling configuration.
 
-- **Deployment**: Aus `Dockerfile`, `docker-compose.yml`, Kubernetes-Manifeste (`k8s/`, `helm/`)
-- **Cloud-Infrastruktur**: Aus Terraform-Files (`.tf`), CloudFormation, Pulumi
-- **CI/CD**: Aus `.github/workflows/`, `Jenkinsfile`, `.gitlab-ci.yml` → Deploy-Targets
-- **Environments**: Aus Environment-spezifischen Configs (`application-prod.yml`, `.env.production`)
-- **Scaling**: Aus HPA-Configs (Kubernetes), Auto-Scaling-Groups (AWS)
-
-## Templates
-
-### 07-01-Infrastruktur.md
+## Template
 
 ```markdown
-# Verteilungssicht
+# Deployment View
 
-## Infrastruktur Ebene 1
+## Infrastructure Level 1
+### Overview diagram
+<!-- Show the relevant infrastructure topology. -->
 
-### Übersichtsdiagramm
+### Rationale and quality attributes
+<Why this infrastructure? Which quality requirements does it address?>
 
-```mermaid
-graph TB
-    subgraph Cloud [Cloud Provider]
-        subgraph VPC [VPC]
-            LB[Load Balancer]
-            subgraph Subnet1 [Public Subnet]
-                APP1[App Server 1]
-                APP2[App Server 2]
-            end
-            subgraph Subnet2 [Private Subnet]
-                DB[(Datenbank)]
-                CACHE[(Cache)]
-            end
-        end
-    end
-    User[Benutzer] -->|HTTPS| LB
-    LB --> APP1
-    LB --> APP2
-    APP1 --> DB
-    APP2 --> DB
-    APP1 --> CACHE
+### Software-to-infrastructure mapping
+| Software block | Infrastructure node | Notes |
+|---|---|---|
+| <Block> | <Node> | <Instances/resources> |
+
+### Node descriptions
+<Type, operating system, resources, and installed runtime/software for each important node>
 ```
 
-### Motivation
+## Best practices
 
-<Warum diese Infrastrukturstruktur? Welche Qualitätsanforderungen werden adressiert?>
+Document the essential topology, justify hardware/infrastructure choices, include all materially different environments, use Level 1 for the overview and Level 2 only as needed, explicitly map blocks to nodes, describe important nodes, and prefer deployment diagrams (UML or Mermaid) over prose alone.
 
-### Qualitäts- und Performance-Merkmale
+## Cross-references
 
-- **Verfügbarkeit:** <z.B. 99.9%, Multi-AZ Deployment>
-- **Skalierung:** <z.B. Auto-Scaling 2-10 Instanzen>
-- **Redundanz:** <z.B. Datenbank mit Read-Replicas>
-
-### Mapping Software → Infrastruktur
-
-| Software-Baustein | Infrastruktur-Knoten | Bemerkung |
-|------------------|---------------------|-----------|
-| <Baustein A> | <App Server (Container)> | <z.B. 2 Instanzen, 2 CPU, 4GB RAM> |
-| <Baustein B> | <App Server (Container)> | <Co-located mit Baustein A> |
-| <Datenbank-Schema> | <RDS PostgreSQL> | <db.r5.large, Multi-AZ> |
-
-### Knoten-Beschreibungen
-
-#### <Knoten 1: Application Server>
-
-- **Typ:** <z.B. Container auf Kubernetes, EC2 t3.large>
-- **OS:** <z.B. Alpine Linux 3.18>
-- **Ressourcen:** <CPU, RAM, Storage>
-- **Software:** <Installierte Software/Runtime>
-```
-
-## Best Practices (aus arc42-Tipps)
-
-- **Infrastruktur dokumentieren**: Auch bei Cloud-Systemen die wesentliche Topologie beschreiben
-- **Hardware-Entscheidungen begründen**: Warum diese Infrastruktur? Welche Alternativen gab es?
-- **Alle Umgebungen dokumentieren**: Insbesondere wenn sich Prod von Dev signifikant unterscheidet
-- **Hierarchisch aufbauen**: Ebene 1 zeigt den Überblick, Ebene 2 Details bei Bedarf
-- **Mapping explizit machen**: Welcher Baustein läuft wo? Tabelle ist dafür ideal
-- **Knoten erklären**: Jeden wichtigen Knoten kurz beschreiben (Typ, OS, Ressourcen)
-- **UML-Deployment-Diagramme oder Mermaid**: Diagramme sind effektiver als nur Text
-
-## Querverweise
-
-- ← **Sektion 3.2** (Technischer Kontext): Technischer Kontext ist oft der Ausgangspunkt
-- ← **Sektion 5** (Bausteinsicht): Bausteine werden auf Infrastruktur gemappt
-- → **Sektion 8** (Konzepte): Deployment-Konzepte, CI/CD als querschnittliches Konzept
+- **Section 3.2:** Technical context often informs deployment.
+- **Section 5:** Map building blocks onto infrastructure.
+- **Section 8:** Describe deployment/CI/CD as cross-cutting concepts where appropriate.

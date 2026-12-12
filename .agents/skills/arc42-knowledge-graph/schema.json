@@ -1,5 +1,5 @@
 {
-  "$comment": "Maschinenlesbarer Vertrag für arc42-Wissensgraphen. Quelle der Wahrheit für Vokabular, Pflichtattribute, Kantensignaturen und Evidence-Regeln. Wird von scripts/validate_graph.py gelesen; die Tabellen in SKILL.md beschreiben denselben Vertrag in Prosa.",
+  "$comment": "Machine-readable contract for arc42 knowledge graphs. Source of truth for vocabulary, required attributes, edge signatures, and evidence rules. Read by scripts/validate_graph.py; the tables in SKILL.md describe the same contract in prose.",
   "schema_version": "1.0.0",
 
   "graphml": {
@@ -39,7 +39,7 @@
   "section_attribute_pattern": "^\\d{1,2}([._ -].*)?$",
   "doc_extensions": [".md", ".markdown", ".adoc", ".asciidoc", ".rst"],
   "evidence_values": ["explicit", "structural", "inferred"],
-  "explicit_description_markers": ["„", "“", "\"", "»", "«", "→", "->", "siehe", "see ", "Tabelle", "Table", "Abschnitt", "Section", "Kapitel", "Chapter", "ADR"],
+  "explicit_description_markers": ["„", "“", "\"", "»", "«", "→", "->", "see ", "table", "section", "chapter", "ADR", "siehe", "Tabelle", "Abschnitt", "Kapitel"],
 
   "node_types": {
     "Requirement":         {"sections": [1],  "required": ["description"]},
@@ -69,7 +69,7 @@
                             "enums": {"category": ["usage", "change", "fault"]}},
     "Risk":                {"sections": [11], "required": ["description", "priority", "category"],
                             "enums": {"priority": ["hoch", "mittel", "niedrig", "nicht angegeben"]},
-                            "$comment": "Beispiele auf examples.arc42.org bewerten Risiken meist nicht; wo doch, mit Low/Medium/High (docToolchain: Wahrscheinlichkeit x Auswirkung -> Priorität; NFDI4Earth: high/medium/low). Nur die in der Doku genannte Bewertung übernehmen, sonst 'nicht angegeben'. Wahrscheinlichkeit/Auswirkung gehören in description."},
+                            "$comment": "Examples on examples.arc42.org usually do not rate risks; where they do, they use Low/Medium/High (docToolchain: probability × impact → priority; NFDI4Earth: high/medium/low). Use only a rating stated in the documentation; otherwise use 'not specified'. Record probability and impact in description."},
     "Mitigation":          {"sections": [11], "required": ["description"]},
     "GlossaryTerm":        {"sections": [12], "required": ["description"]},
     "System":              {"sections": [0],  "required": ["description"]},
@@ -103,33 +103,33 @@
 
   "communities": {
     "sections": {
-      "c-s00": {"section": 0, "required": false, "label": "Sektion 0: Überblick"},
-      "c-s01": {"section": 1, "required": true, "label": "Sektion 1: Einführung und Ziele"},
-      "c-s02": {"section": 2, "required": true, "label": "Sektion 2: Randbedingungen"},
-      "c-s03": {"section": 3, "required": true, "label": "Sektion 3: Kontextabgrenzung"},
-      "c-s04": {"section": 4, "required": true, "label": "Sektion 4: Lösungsstrategie"},
-      "c-s05": {"section": 5, "required": true, "label": "Sektion 5: Bausteinsicht"},
-      "c-s06": {"section": 6, "required": true, "label": "Sektion 6: Laufzeitsicht"},
-      "c-s07": {"section": 7, "required": true, "label": "Sektion 7: Verteilungssicht"},
-      "c-s08": {"section": 8, "required": true, "label": "Sektion 8: Querschnittliche Konzepte"},
-      "c-s09": {"section": 9, "required": true, "label": "Sektion 9: Architekturentscheidungen"},
-      "c-s10": {"section": 10, "required": true, "label": "Sektion 10: Qualitätsanforderungen"},
-      "c-s11": {"section": 11, "required": true, "label": "Sektion 11: Risiken und technische Schulden"},
-      "c-s12": {"section": 12, "required": true, "label": "Sektion 12: Glossar"}
+      "c-s00": {"section": 0, "required": false, "label": "Section 0: Overview"},
+      "c-s01": {"section": 1, "required": true, "label": "Section 1: Introduction and Goals"},
+      "c-s02": {"section": 2, "required": true, "label": "Section 2: Constraints"},
+      "c-s03": {"section": 3, "required": true, "label": "Section 3: Context and Scope"},
+      "c-s04": {"section": 4, "required": true, "label": "Section 4: Solution Strategy"},
+      "c-s05": {"section": 5, "required": true, "label": "Section 5: Building Block View"},
+      "c-s06": {"section": 6, "required": true, "label": "Section 6: Runtime View"},
+      "c-s07": {"section": 7, "required": true, "label": "Section 7: Deployment View"},
+      "c-s08": {"section": 8, "required": true, "label": "Section 8: Cross-cutting Concepts"},
+      "c-s09": {"section": 9, "required": true, "label": "Section 9: Architecture Decisions"},
+      "c-s10": {"section": 10, "required": true, "label": "Section 10: Quality Requirements"},
+      "c-s11": {"section": 11, "required": true, "label": "Section 11: Risks and Technical Debt"},
+      "c-s12": {"section": 12, "required": true, "label": "Section 12: Glossary"}
     },
     "conflict_dimensions": {
-      "c-qs": {"sections": [1, 4, 10], "label": "Qualitätsstrang (S1 ↔ S4 ↔ S10)"},
-      "c-sd": {"sections": [4, 9], "label": "Strategie ↔ Entscheidungen (S4 ↔ S9)"},
-      "c-cc": {"sections": [2, 4, 8, 9], "label": "Constraint-Compliance (S2 ↔ S4/S8/S9)"},
-      "c-cb": {"sections": [3, 5], "label": "Kontext ↔ Bausteinsicht (S3 ↔ S5)"},
-      "c-vc": {"sections": [5, 6, 7], "label": "Sichten-Konsistenz (S5 ↔ S6 ↔ S7)"},
-      "c-ke": {"sections": [8, 9], "label": "Konzepte ↔ Entscheidungen (S8 ↔ S9)"},
-      "c-rq": {"sections": [1, 10, 11], "label": "Risiken ↔ Qualität (S11 ↔ S1/S10)"}
+      "c-qs": {"sections": [1, 4, 10], "label": "Quality thread (S1 ↔ S4 ↔ S10)"},
+      "c-sd": {"sections": [4, 9], "label": "Strategy ↔ decisions (S4 ↔ S9)"},
+      "c-cc": {"sections": [2, 4, 8, 9], "label": "Constraint compliance (S2 ↔ S4/S8/S9)"},
+      "c-cb": {"sections": [3, 5], "label": "Context ↔ building blocks (S3 ↔ S5)"},
+      "c-vc": {"sections": [5, 6, 7], "label": "View consistency (S5 ↔ S6 ↔ S7)"},
+      "c-ke": {"sections": [8, 9], "label": "Concepts ↔ decisions (S8 ↔ S9)"},
+      "c-rq": {"sections": [1, 10, 11], "label": "Risks ↔ quality (S11 ↔ S1/S10)"}
     }
   },
 
   "extraction": {
-    "$comment": "Zwischenformat, das das Modell schreibt und scripts/build_graph.py in GraphML + Manifest überführt. Communities, member_of-Kanten, Kanten-IDs, Hashes und Manifest erzeugt das Skript.",
+    "$comment": "Intermediate format written by the model and converted to GraphML and a manifest by scripts/build_graph.py. The script generates communities, member_of edges, edge IDs, hashes, and the manifest.",
     "node_fields": {
       "required": ["id", "type", "label", "section", "description", "source_file", "source_anchor"],
       "optional": ["status", "priority", "category"]

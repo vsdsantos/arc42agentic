@@ -1,102 +1,56 @@
 ---
 name: arc42-write-s04-solution-strategy
-description: "Schreibt arc42 Sektion 4 (Lösungsstrategie): Fundamentale Entwurfsentscheidungen, Technologieentscheidungen, Top-Level-Zerlegung, Ansätze zur Erreichung von Qualitätszielen. Use when: Sektion 4 schreiben, Lösungsstrategie, Solution Strategy, Technologieentscheidungen, Architekturansätze dokumentieren."
+description: "Writes arc42 Section 4 (Solution Strategy): fundamental design and technology decisions, top-level decomposition, and approaches to quality goals."
 ---
 
-# arc42 Sektion 4: Lösungsstrategie schreiben
+# Write arc42 Section 4: Solution Strategy
 
-## Zweck
+## Purpose
 
-Kurze Zusammenfassung und Erklärung der fundamentalen Entwurfsentscheidungen und Lösungsansätze, die die Architektur des Systems formen:
-- Technologieentscheidungen
-- Entscheidungen über die Top-Level-Zerlegung (Architekturmuster)
-- Ansätze zur Erreichung wesentlicher Qualitätsziele
-- Relevante Organisationsentscheidungen
+Briefly summarize the fundamental design decisions and approaches shaping the system: technology choices, top-level decomposition/architecture pattern, approaches to key quality goals, and relevant organizational decisions.
 
-## Dateistruktur
+## Files
 
-```
-04-Loesungsstrategie/
-└── 04-01-Strategie.md
-```
+Default: `04-Solution-Strategy/04-01-Introduction.md`. For extensive strategies, split into focused files such as technology decisions, architecture approach, quality-goal approaches, and organizational approaches.
 
-Bei umfangreichen Strategien optional aufteilbar:
+## Questions for the user
 
-```
-04-Loesungsstrategie/
-├── 04-01-Technologieentscheidungen.md
-├── 04-02-Architekturansatz.md
-├── 04-03-Qualitaetsziel-Ansaetze.md
-└── 04-04-Organisatorische-Ansaetze.md
-```
+Ask which architecture pattern was chosen and why; which technologies form the foundation; how each Section 1.2 quality goal is addressed; how the system is decomposed (by domain, layer, or feature); and which organizational decisions influence the architecture (e.g. team topology).
 
-## Interaktive Fragen an den User
+## Codebase analysis
 
-1. **Welches Architekturmuster wurde gewählt?** (Microservices, Monolith, Modular Monolith, Event-Driven, Hexagonal, Layered etc.)
-2. **Warum dieses Muster?** Was war die Hauptmotivation?
-3. **Welche Technologien bilden das Fundament?** (Programmiersprache, Framework, Datenbank, Cloud-Provider)
-4. **Wie wird Qualitätsziel X erreicht?** (Pro Qualitätsziel aus Sektion 1.2 einen Ansatz)
-5. **Gibt es eine Top-Level-Zerlegungsstrategie?** (z.B. nach Domäne, nach Layer, nach Feature)
-6. **Welche organisatorischen Entscheidungen beeinflussen die Architektur?** (z.B. Team-Topologie, Conway's Law)
+Use package/module structure to infer architectural patterns and decomposition; build files to identify technologies; and libraries (e.g. caching, circuit breakers, testing frameworks) as possible evidence of quality approaches. Verify assumptions with the user.
 
-## Codebase-Analyse-Hinweise
-
-- **Architekturmuster**: Aus Package-Struktur (layers vs. features vs. modules), Multi-Modul-Projekte (→ Microservices/Modular)
-- **Technologien**: Aus Build-Files und Dependencies direkt ableitbar
-- **Top-Level-Zerlegung**: Aus der obersten Package/Modul-Ebene
-- **Qualitätsziel-Ansätze**: Aus Libraries (Cache → Performance, Circuit-Breaker → Resilience, Test-Frameworks → Testbarkeit)
-
-## Templates
-
-### 04-01-Strategie.md
+## Template
 
 ```markdown
-# Lösungsstrategie
+# Solution Strategy
 
-## Technologieentscheidungen
+## Technology Decisions
+| Technology | Choice | Rationale |
+|---|---|---|
+| Language | <e.g. Kotlin> | <Why?> |
 
-| Technologie | Entscheidung | Begründung |
-|------------|-------------|-----------|
-| Programmiersprache | <z.B. Kotlin> | <Warum?> |
-| Framework | <z.B. Spring Boot 3> | <Warum?> |
-| Datenbank | <z.B. PostgreSQL> | <Warum?> |
-| Messaging | <z.B. Apache Kafka> | <Warum?> |
-| Cloud | <z.B. AWS> | <Warum?> |
+## Top-level Decomposition
+<Architecture pattern, decomposition strategy, rationale, and alternatives considered>
 
-## Top-Level-Zerlegung
+## Approaches to Quality Goals
+| Quality goal | Approach | Details/reference |
+|---|---|---|
+| <Goal from S1.2> | <Strategic approach> | <Concept or decision> |
 
-<Beschreibung des gewählten Architekturansatzes und der Zerlegungsstrategie>
-
-**Gewähltes Architekturmuster:** <z.B. Modular Monolith mit DDD-Bounded-Contexts>
-
-**Begründung:** <Warum dieses Muster? Welche Alternativen wurden betrachtet?>
-
-## Ansätze zur Erreichung der Qualitätsziele
-
-| Qualitätsziel | Ansatz | Details |
-|--------------|--------|---------|
-| <Qualitätsziel aus S1.2> | <Strategischer Ansatz> | <Verweis auf Konzept/Entscheidung> |
-| <Qualitätsziel aus S1.2> | <Strategischer Ansatz> | <Verweis> |
-
-## Organisatorische Entscheidungen
-
-- <z.B. Entwicklungsprozess: Trunk-Based Development mit Feature-Flags>
-- <z.B. Team-Struktur: Cross-funktionale Teams entlang von Domänengrenzen>
+## Organizational Decisions
+- <Relevant process or team decision>
 ```
 
-## Best Practices (aus arc42-Tipps)
+## Best practices
 
-- **Kompakt halten**: Strategie als Keyword-Liste oder Tabelle, keine langen Prosa-Texte
-- **Qualitätsziele verknüpfen**: Jeden Ansatz einem Qualitätsziel aus Sektion 1.2 zuordnen
-- **Auf Details verweisen**: Detailliertere Erklärungen in Sektion 5 (Struktur), Sektion 8 (Konzepte) oder Sektion 9 (Entscheidungen)
-- **Iterativ wachsen lassen**: Muss nicht von Anfang an vollständig sein
-- **Begründungen liefern**: Nicht nur WAS entschieden wurde, sondern WARUM
-- **Alternativen erwähnen**: Kurz andeuten, welche Alternativen existierten
+Keep the strategy concise (keywords or tables), link each approach to a Section 1.2 goal, refer to detailed explanations in Sections 5/8/9, provide rationale and briefly mention alternatives, and let the section evolve iteratively.
 
-## Querverweise
+## Cross-references
 
-- ← **Sektion 1.2** (Qualitätsziele): Die Strategie muss die Qualitätsziele adressieren
-- → **Sektion 5** (Bausteinsicht): Strukturelle Details zur Zerlegungsstrategie
-- → **Sektion 8** (Konzepte): Detaillierte Ausarbeitung der Lösungsansätze
-- → **Sektion 9** (Entscheidungen): ADRs für die fundamentalen Entscheidungen
-- ← **Sektion 2** (Randbedingungen): Strategie muss im Rahmen der Constraints bleiben
+- **Section 1.2:** Goals that the strategy must address.
+- **Section 5:** Structural details.
+- **Section 8:** Detailed solution concepts.
+- **Section 9:** ADRs for fundamental decisions.
+- **Section 2:** Constraints the strategy must respect.
