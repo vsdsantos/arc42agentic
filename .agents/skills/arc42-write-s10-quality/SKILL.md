@@ -12,9 +12,9 @@ Capture all relevant quality requirements. The most important goals are summariz
 ## Files
 
 ```text
-10-Qualitaetsanforderungen/
-├── 10-01-Qualitaetsbaum.md
-└── 10-02-Qualitaetsszenarien.md
+10-Quality-Requirements/
+├── 10-01-Quality-Tree.md
+└── 10-02-Quality-Scenarios.md
 ```
 
 ## Questions for the user
@@ -33,7 +33,7 @@ Look for load tests/SLAs, security scans, coverage thresholds, health checks, me
 |---|---|---|---|
 | #efficient | <Measurable requirement> | High | QS-01 |
 
-See [Section 1.2](../01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md) for the top goals.
+See [Section 1.2](../01-Introduction-and-Goals/01-02-Quality-Goals.md) for the top goals.
 ```
 
 ```markdown

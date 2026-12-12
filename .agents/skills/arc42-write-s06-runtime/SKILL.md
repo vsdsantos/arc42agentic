@@ -11,7 +11,7 @@ Describe concrete behavior and interactions between system blocks through scenar
 
 ## Files
 
-Use one numbered file per scenario under `06-Laufzeitsicht/`, or consolidate scenarios in `06-01-Szenarien.md`.
+Use one numbered file per scenario under `06-Runtime-View/`, or consolidate scenarios in `06-01-Scenarios.md`.
 
 ## Questions for the user
 

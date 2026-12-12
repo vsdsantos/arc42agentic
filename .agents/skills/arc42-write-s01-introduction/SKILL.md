@@ -15,10 +15,10 @@ Describe the key requirements and drivers for the architects and development tea
 ## Files
 
 ```text
-01-Einfuehrung-und-Ziele/
-├── 01-01-Aufgabenstellung.md
-├── 01-02-Qualitaetsziele.md
-└── 01-03-Stakeholder.md
+01-Introduction-and-Goals/
+├── 01-01-Requirements-Overview.md
+├── 01-02-Quality-Goals.md
+└── 01-03-Stakeholders.md
 ```
 
 ## Questions for the user
@@ -74,7 +74,7 @@ Requirements may be inferred from README files, package metadata, and API endpoi
 |---|---|---|
 | 1 | <e.g. performance> | <Measurable scenario and acceptance criterion> |
 
-See [Section 10](../10-Qualitaetsanforderungen/) for detailed requirements and scenarios.
+See [Section 10](../10-Quality-Requirements/) for detailed requirements and scenarios.
 ```
 
 ### Stakeholders

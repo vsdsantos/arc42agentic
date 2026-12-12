@@ -40,18 +40,18 @@ For multi-folder documentation, the standard mapping is:
 
 | Folder | Section agent |
 |---|---|
-| `01-Einfuehrung-und-Ziele/` | `arc42-review-s01-introduction` |
-| `02-Randbedingungen/` | `arc42-review-s02-constraints` |
-| `03-Kontextabgrenzung/` | `arc42-review-s03-context` |
-| `04-Loesungsstrategie/` | `arc42-review-s04-solution-strategy` |
-| `05-Bausteinsicht/` | `arc42-review-s05-building-blocks` |
-| `06-Laufzeitsicht/` | `arc42-review-s06-runtime` |
-| `07-Verteilungssicht/` | `arc42-review-s07-deployment` |
-| `08-Konzepte/` | `arc42-review-s08-concepts` |
-| `09-Entscheidungen/` | `arc42-review-s09-decisions` |
-| `10-Qualitaetsanforderungen/` | `arc42-review-s10-quality` |
-| `11-Risiken/` | `arc42-review-s11-risks` |
-| `12-Glossar/` | `arc42-review-s12-glossary` |
+| `01-Introduction-and-Goals/` | `arc42-review-s01-introduction` |
+| `02-Constraints/` | `arc42-review-s02-constraints` |
+| `03-Context-and-Scope/` | `arc42-review-s03-context` |
+| `04-Solution-Strategy/` | `arc42-review-s04-solution-strategy` |
+| `05-Building-Block-View/` | `arc42-review-s05-building-blocks` |
+| `06-Runtime-View/` | `arc42-review-s06-runtime` |
+| `07-Deployment-View/` | `arc42-review-s07-deployment` |
+| `08-Cross-cutting-Concepts/` | `arc42-review-s08-concepts` |
+| `09-Architecture-Decisions/` | `arc42-review-s09-decisions` |
+| `10-Quality-Requirements/` | `arc42-review-s10-quality` |
+| `11-Risks-and-Technical-Debt/` | `arc42-review-s11-risks` |
+| `12-Glossary/` | `arc42-review-s12-glossary` |
 
 For flat-file and single-file layouts, use the keyword mapping in `arc42-doc-layout`.
 

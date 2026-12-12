@@ -11,7 +11,7 @@ Briefly summarize the fundamental design decisions and approaches shaping the sy
 
 ## Files
 
-Default: `04-Loesungsstrategie/04-01-Strategie.md`. For extensive strategies, split into focused files such as technology decisions, architecture approach, quality-goal approaches, and organizational approaches.
+Default: `04-Solution-Strategy/04-01-Introduction.md`. For extensive strategies, split into focused files such as technology decisions, architecture approach, quality-goal approaches, and organizational approaches.
 
 ## Questions for the user
 

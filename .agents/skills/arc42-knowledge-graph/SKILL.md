@@ -57,7 +57,7 @@ Example extraction:
       "section": "1.2",
       "priority": "5",
       "description": "Move calculation is fast because the engine is demonstrated live.",
-      "source_file": "01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md",
+      "source_file": "01-Introduction-and-Goals/01-02-Quality-Goals.md",
       "source_anchor": "## 1.2 Quality Goals"
     }
   ],
@@ -108,7 +108,7 @@ The graph uses a shared key set, like a property graph.
 |---|---|---|---|
 | `d0` | `label` | string | Entity display name |
 | `d1` | `type` | string | Controlled entity type, e.g. `QualityGoal`, `ArchitectureDecision`, `Community` |
-| `d2` | `section` | string | arc42 section number/folder, e.g. `1.2`, `9`, `10.2`, `05-Bausteinsicht` |
+| `d2` | `section` | string | arc42 section number/folder, e.g. `1.2`, `9`, `10.2`, `05-Building-Block-View` |
 | `d3` | `description` | string | Summary/definition sufficient for an agent to review without opening the source |
 | `d4` | `status` | string | ADR status when applicable; otherwise empty |
 | `d5` | `priority` | string | Rank, severity, or hierarchy level |

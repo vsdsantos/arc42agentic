@@ -13,7 +13,7 @@ Common topics include domain model, persistence/data access, UI/UX, business rul
 
 ## Files
 
-Create one file per relevant concept under `08-Konzepte/`, e.g. `08-01-domain-model.md`.
+Create one file per relevant concept under `08-Cross-cutting-Concepts/`, e.g. `08-01-domain-model.md`.
 
 ## Questions for the user
 

@@ -12,9 +12,9 @@ Define the system boundary and its communication partners (neighboring systems a
 ## Files
 
 ```text
-03-Kontextabgrenzung/
-├── 03-01-Fachlicher-Kontext.md
-└── 03-02-Technischer-Kontext.md
+03-Context-and-Scope/
+├── 03-01-Business-Context.md
+└── 03-02-Technical-Context.md
 ```
 
 ## Questions for the user

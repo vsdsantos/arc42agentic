@@ -11,7 +11,7 @@ Describe (1) the technical infrastructure that runs the system (nodes, networks,
 
 ## Files
 
-Use `07-Verteilungssicht/07-01-Infrastruktur.md`, with optional files for additional environments.
+Use `07-Deployment-View/07-01-Infrastructure.md`, with optional files for additional environments.
 
 ## Questions for the user
 

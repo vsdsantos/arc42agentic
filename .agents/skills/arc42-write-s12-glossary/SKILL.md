@@ -11,7 +11,7 @@ Define the key domain and technical terms stakeholders need when discussing the 
 
 ## Files
 
-Use `12-Glossar/12-01-Begriffe.md`; split into domain terms, technical terms, or abbreviations only when the glossary is extensive.
+Use `12-Glossary/12-02-Terms.md`; split into domain terms, technical terms, or abbreviations only when the glossary is extensive.
 
 ## Questions for the user
 

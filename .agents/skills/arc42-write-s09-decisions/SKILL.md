@@ -11,7 +11,7 @@ Document important, costly, critical, or risky architecture decisions with syste
 
 ## Files
 
-Use one numbered ADR per file under `09-Entscheidungen/`.
+Use one numbered ADR per file under `09-Architecture-Decisions/`.
 
 ## Questions for the user
 

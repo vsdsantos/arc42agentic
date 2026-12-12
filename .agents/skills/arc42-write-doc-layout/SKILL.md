@@ -11,31 +11,31 @@ This skill defines the default directory structure and file naming conventions f
 
 ```text
 <doc-root>/
-├── 00-Ueberblick/00-00-Overview.md
-├── 01-Einfuehrung-und-Ziele/
-│   ├── 01-01-Aufgabenstellung.md
-│   ├── 01-02-Qualitaetsziele.md
-│   └── 01-03-Stakeholder.md
-├── 02-Randbedingungen/
-│   ├── 02-01-Technisch.md
-│   ├── 02-02-Organisatorisch.md
-│   └── 02-03-Konventionen.md
-├── 03-Kontextabgrenzung/
-│   ├── 03-01-Fachlicher-Kontext.md
-│   └── 03-02-Technischer-Kontext.md
-├── 04-Loesungsstrategie/04-01-Strategie.md
-├── 05-Bausteinsicht/
-│   ├── 05-01-Ebene-1.md
-│   └── 05-02-Ebene-2-<name>.md
-├── 06-Laufzeitsicht/06-01-<scenario>.md
-├── 07-Verteilungssicht/07-01-Infrastruktur.md
-├── 08-Konzepte/08-XX-<concept-name>.md
-├── 09-Entscheidungen/09-XX-<decision>.md
-├── 10-Qualitaetsanforderungen/
-│   ├── 10-01-Qualitaetsbaum.md
-│   └── 10-02-Qualitaetsszenarien.md
-├── 11-Risiken/11-XX-<risk>.md
-├── 12-Glossar/12-01-Begriffe.md
+├── 00-Overview/00-00-Overview.md
+├── 01-Introduction-and-Goals/
+│   ├── 01-01-Requirements-Overview.md
+│   ├── 01-02-Quality-Goals.md
+│   └── 01-03-Stakeholders.md
+├── 02-Constraints/
+│   ├── 02-01-Technical-Constraints.md
+│   ├── 02-02-Organizational-Constraints.md
+│   └── 02-03-Conventions.md
+├── 03-Context-and-Scope/
+│   ├── 03-01-Business-Context.md
+│   └── 03-02-Technical-Context.md
+├── 04-Solution-Strategy/04-01-Introduction.md
+├── 05-Building-Block-View/
+│   ├── 05-01-Level-1.md
+│   └── 05-02-Level-2-<name>.md
+├── 06-Runtime-View/06-01-<scenario>.md
+├── 07-Deployment-View/07-01-Infrastructure.md
+├── 08-Cross-cutting-Concepts/08-XX-<concept-name>.md
+├── 09-Architecture-Decisions/09-XX-<decision>.md
+├── 10-Quality-Requirements/
+│   ├── 10-01-Quality-Tree.md
+│   └── 10-02-Quality-Scenarios.md
+├── 11-Risks-and-Technical-Debt/11-XX-<risk>.md
+├── 12-Glossary/12-02-Terms.md
 └── images/
 ```
 
@@ -60,19 +60,19 @@ Before creating files:
 
 | Section | Standard folder | Skill |
 |---|---|---|
-| S0 | `00-Ueberblick/` | — |
-| S1 | `01-Einfuehrung-und-Ziele/` | `arc42-write-s01-introduction` |
-| S2 | `02-Randbedingungen/` | `arc42-write-s02-constraints` |
-| S3 | `03-Kontextabgrenzung/` | `arc42-write-s03-context` |
-| S4 | `04-Loesungsstrategie/` | `arc42-write-s04-solution-strategy` |
-| S5 | `05-Bausteinsicht/` | `arc42-write-s05-building-blocks` |
-| S6 | `06-Laufzeitsicht/` | `arc42-write-s06-runtime` |
-| S7 | `07-Verteilungssicht/` | `arc42-write-s07-deployment` |
-| S8 | `08-Konzepte/` | `arc42-write-s08-concepts` |
-| S9 | `09-Entscheidungen/` | `arc42-write-s09-decisions` |
-| S10 | `10-Qualitaetsanforderungen/` | `arc42-write-s10-quality` |
-| S11 | `11-Risiken/` | `arc42-write-s11-risks` |
-| S12 | `12-Glossar/` | `arc42-write-s12-glossary` |
+| S0 | `00-Overview/` | — |
+| S1 | `01-Introduction-and-Goals/` | `arc42-write-s01-introduction` |
+| S2 | `02-Constraints/` | `arc42-write-s02-constraints` |
+| S3 | `03-Context-and-Scope/` | `arc42-write-s03-context` |
+| S4 | `04-Solution-Strategy/` | `arc42-write-s04-solution-strategy` |
+| S5 | `05-Building-Block-View/` | `arc42-write-s05-building-blocks` |
+| S6 | `06-Runtime-View/` | `arc42-write-s06-runtime` |
+| S7 | `07-Deployment-View/` | `arc42-write-s07-deployment` |
+| S8 | `08-Cross-cutting-Concepts/` | `arc42-write-s08-concepts` |
+| S9 | `09-Architecture-Decisions/` | `arc42-write-s09-decisions` |
+| S10 | `10-Quality-Requirements/` | `arc42-write-s10-quality` |
+| S11 | `11-Risks-and-Technical-Debt/` | `arc42-write-s11-risks` |
+| S12 | `12-Glossary/` | `arc42-write-s12-glossary` |
 
 ## Alternative layouts
 

@@ -12,10 +12,10 @@ Document all conditions that limit architecture and implementation decisions. Co
 ## Files
 
 ```text
-02-Randbedingungen/
-├── 02-01-Technisch.md
-├── 02-02-Organisatorisch.md
-└── 02-03-Konventionen.md
+02-Constraints/
+├── 02-01-Technical-Constraints.md
+├── 02-02-Organizational-Constraints.md
+└── 02-03-Conventions.md
 ```
 
 ## Questions for the user

@@ -50,8 +50,8 @@ The system automatically detects three arc42 documentation layouts using the [`a
 
 | Type | Detection rule | Typical example |
 |---|---|---|
-| **Multi-folder** | Subfolders with numbered names | `01-Einfuehrung-und-Ziele/`, `02-Randbedingungen/` |
-| **Flat files** | Only `.md` files in the directory, numbered or containing keywords | `chap-01-Anforderungen.md`, `chap-02-Randbedingungen.md` |
+| **Multi-folder** | Subfolders with numbered names | `01-Introduction-and-Goals/`, `02-Constraints/` |
+| **Flat files** | Only `.md` files in the directory, numbered or containing keywords | `chap-01-Anforderungen.md`, `chap-02-Constraints.md` |
 | **Single file** | One (or a few) `.md` files containing all chapters as `##` headings | `architecture.md`, `biking2-architecture.md` |
 
 The orchestrator detects the layout, maps sections to files, and gives each section agent the corresponding file paths or (for a single-file layout) the extracted inline content. Section agents do not need to know the documentation layout; the skill handles it.
@@ -295,19 +295,19 @@ The structure follows the [arc42 template](https://docs.arc42.org/home/) with 12
 
 ```text
 arc-doc/
-├── 00-Ueberblick/                 Overview
-├── 01-Einfuehrung-und-Ziele/      Requirements, quality goals, stakeholders
-├── 02-Randbedingungen/             Technical, organizational, conventions
-├── 03-Kontextabgrenzung/           Business and technical context
-├── 04-Loesungsstrategie/           Structure, game strategy, integration
-├── 05-Bausteinsicht/               Levels 1 and 2, XBoard, engine, game rules
-├── 06-Laufzeitsicht/               Move calculation
-├── 07-Verteilungssicht/            Windows infrastructure
-├── 08-Konzepte/                    Domain model, validation, logging, testability
-├── 09-Entscheidungen/              Integration, position objects
-├── 10-Qualitaetsanforderungen/     Quality tree, quality scenarios
-├── 11-Risiken/                     Frontend, effort, playing strength
-├── 12-Glossar/                     Terms
+├── 00-Overview/                 Overview
+├── 01-Introduction-and-Goals/      Requirements, quality goals, stakeholders
+├── 02-Constraints/             Technical, organizational, conventions
+├── 03-Context-and-Scope/           Business and technical context
+├── 04-Solution-Strategy/           Structure, game strategy, integration
+├── 05-Building-Block-View/               Levels 1 and 2, XBoard, engine, game rules
+├── 06-Runtime-View/               Move calculation
+├── 07-Deployment-View/            Windows infrastructure
+├── 08-Cross-cutting-Concepts/                    Domain model, validation, logging, testability
+├── 09-Architecture-Decisions/              Integration, position objects
+├── 10-Quality-Requirements/     Quality tree, quality scenarios
+├── 11-Risks-and-Technical-Debt/                     Frontend, effort, playing strength
+├── 12-Glossary/                     Terms
 └── images/                         Diagrams and figures
 ```
 
@@ -378,9 +378,9 @@ arc42agentic/
 ├── .arc42-graph_demo_results/ Example graphs and extractions for DokChess
 └── arc-doc/                  Example documentation (DokChess, CC BY-NC-SA 4.0)
     ├── LICENSE.md
-    ├── 01-Einfuehrung-und-Ziele/
+    ├── 01-Introduction-and-Goals/
     ├── ...
-    ├── 12-Glossar/
+    ├── 12-Glossary/
     └── images/
 ```
 

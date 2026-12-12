@@ -24,7 +24,7 @@ Inspect the documentation directory and one level below it.
 
 **Detection:** The directory contains section subfolders whose names begin with a two-digit number or contain arc42 section names.
 
-Examples: `01-Einfuehrung-und-Ziele/`, `02-Randbedingungen/`, `05-Bausteinsicht/`.
+Examples: `01-Introduction-and-Goals/`, `02-Constraints/`, `05-Building-Block-View/`.
 
 This is the most common layout in arc42 repositories.
 
@@ -52,18 +52,18 @@ This layout is common for AsciiDoc/Confluence exports or compact architecture do
 
 | Section | Standard folder |
 |---|---|
-| S1 | `01-Einfuehrung-und-Ziele/` |
-| S2 | `02-Randbedingungen/` |
-| S3 | `03-Kontextabgrenzung/` |
-| S4 | `04-Loesungsstrategie/` |
-| S5 | `05-Bausteinsicht/` |
-| S6 | `06-Laufzeitsicht/` |
-| S7 | `07-Verteilungssicht/` |
-| S8 | `08-Konzepte/` |
-| S9 | `09-Entscheidungen/` |
-| S10 | `10-Qualitaetsanforderungen/` |
-| S11 | `11-Risiken/` |
-| S12 | `12-Glossar/` |
+| S1 | `01-Introduction-and-Goals/` |
+| S2 | `02-Constraints/` |
+| S3 | `03-Context-and-Scope/` |
+| S4 | `04-Solution-Strategy/` |
+| S5 | `05-Building-Block-View/` |
+| S6 | `06-Runtime-View/` |
+| S7 | `07-Deployment-View/` |
+| S8 | `08-Cross-cutting-Concepts/` |
+| S9 | `09-Architecture-Decisions/` |
+| S10 | `10-Quality-Requirements/` |
+| S11 | `11-Risks-and-Technical-Debt/` |
+| S12 | `12-Glossary/` |
 
 **Type B (flat files):** List all `.md` files and map them to sections using filename keywords:
 

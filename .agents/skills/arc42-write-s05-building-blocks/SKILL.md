@@ -17,9 +17,9 @@ Build the view hierarchically:
 ## Files
 
 ```text
-05-Bausteinsicht/
-├── 05-01-Ebene-1.md
-└── 05-02-Ebene-2-<block-name>.md (optional)
+05-Building-Block-View/
+├── 05-01-Level-1.md
+└── 05-02-Level-2-<block-name>.md (optional)
 ```
 
 ## Questions for the user

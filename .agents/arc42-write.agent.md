@@ -16,31 +16,31 @@ Unless the user specifies otherwise, use this structure:
 
 ```text
 <doc-path>/
-├── 01-Einfuehrung-und-Ziele/
-│   ├── 01-01-Aufgabenstellung.md
-│   ├── 01-02-Qualitaetsziele.md
-│   └── 01-03-Stakeholder.md
-├── 02-Randbedingungen/
-│   ├── 02-01-Technisch.md
-│   ├── 02-02-Organisatorisch.md
-│   └── 02-03-Konventionen.md
-├── 03-Kontextabgrenzung/
-│   ├── 03-01-Fachlicher-Kontext.md
-│   └── 03-02-Technischer-Kontext.md
-├── 04-Loesungsstrategie/04-01-Strategie.md
-├── 05-Bausteinsicht/
-│   ├── 05-01-Ebene-1.md
-│   └── 05-02-Ebene-2.md (if needed)
-├── 06-Laufzeitsicht/06-01-Szenarien.md
-├── 07-Verteilungssicht/07-01-Infrastruktur.md
-├── 08-Konzepte/08-XX-<concept-name>.md (one file per concept)
-├── 09-Entscheidungen/09-XX-<decision>.md (one ADR per file)
-├── 10-Qualitaetsanforderungen/
-│   ├── 10-01-Qualitaetsbaum.md
-│   └── 10-02-Qualitaetsszenarien.md
-├── 11-Risiken/11-XX-<risk>.md (one file per risk)
-├── 12-Glossar/12-01-Begriffe.md
-└── 00-Ueberblick/00-00-Overview.md (optional)
+├── 01-Introduction-and-Goals/
+│   ├── 01-01-Requirements-Overview.md
+│   ├── 01-02-Quality-Goals.md
+│   └── 01-03-Stakeholders.md
+├── 02-Constraints/
+│   ├── 02-01-Technical-Constraints.md
+│   ├── 02-02-Organizational-Constraints.md
+│   └── 02-03-Conventions.md
+├── 03-Context-and-Scope/
+│   ├── 03-01-Business-Context.md
+│   └── 03-02-Technical-Context.md
+├── 04-Solution-Strategy/04-01-Introduction.md
+├── 05-Building-Block-View/
+│   ├── 05-01-Level-1.md
+│   └── 05-02-Level-2.md (if needed)
+├── 06-Runtime-View/06-01-Scenarios.md
+├── 07-Deployment-View/07-01-Infrastructure.md
+├── 08-Cross-cutting-Concepts/08-XX-<concept-name>.md (one file per concept)
+├── 09-Architecture-Decisions/09-XX-<decision>.md (one ADR per file)
+├── 10-Quality-Requirements/
+│   ├── 10-01-Quality-Tree.md
+│   └── 10-02-Quality-Scenarios.md
+├── 11-Risks-and-Technical-Debt/11-XX-<risk>.md (one file per risk)
+├── 12-Glossary/12-02-Terms.md
+└── 00-Overview/00-00-Overview.md (optional)
 ```
 
 ## Workflow
