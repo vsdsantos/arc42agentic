@@ -1,685 +1,685 @@
-# arc42 Dokumentations-Review (Graph-Modus, `arc-doc/`)
+# arc42 Documentation Review (Graph Mode, `arc-doc/`)
 
-Es gab keinen Graphen, er wurde neu aufgebaut. Er liegt unter [.arc42-graph_demo_results/FullReviewRunSonnet55/arc-doc.graphml](.arc42-graph_demo_results/FullReviewRunSonnet55/arc-doc.graphml) mit Manifest und Extraktion im selben Ordner. Er hat 158 Knoten und 557 Kanten, die Validierung lief mit 0 Fehlern und 0 Warnungen. Die Diagramme (Ebene 1, Ebene 2 Engine, Walkthrough, Deployment, Qualitätsbaum) wurden ausgewertet, die zugehörigen Kanten sind daher `explicit`.
+No graph existed, so one was rebuilt. It is located at [.arc42-graph_demo_results/FullReviewRunSonnet55/arc-doc.graphml](.arc42-graph_demo_results/FullReviewRunSonnet55/arc-doc.graphml), with its manifest and extraction in the same directory. It has 158 nodes and 557 edges; validation completed with 0 errors and 0 warnings. The diagrams (level 1, level 2 Engine, walkthrough, deployment, quality tree) were evaluated, so the corresponding edges are `explicit`.
 
-## Gesamtübersicht
+## Executive Summary
 
-| Sektion | Status | Befunde |
+| Section | Status | Findings |
 |---|---|---|
-| 1. Einführung und Ziele | 🟡 | Stakeholder unvollständig (Spielende, Demo-Verantwortliche), Rollen und Erwartungen unscharf |
-| 2. Randbedingungen | 🟡 | Versionsstände (Java, Git/SVN) vermischt, keine Referenzhardware, Lizenz- und Veröffentlichungsumfang offen |
-| 3. Kontextabgrenzung | 🟡 | Remisangebote ohne Abgrenzung, keine Datenflüsse im Diagramm, Endspiel-Status unklar |
-| 4. Lösungsstrategie | 🟡 | Zielname „Attraktive Spielstärke“ weicht von 1.2 ab, Effizienz vs. Lesbarkeit, Reaktivität mit Suchbeschleunigung vermischt |
-| 5. Bausteinsicht | 🟡 | Remisangebote vs. XBoard-Umfang, asynchroner Schnittstellenvertrag mit offenen Randfällen |
-| 6. Laufzeitsicht | 🟡 | Nur der Normalfall: kein Abbruch-/Fehlerpfad, Engine-Interna implizit |
-| 7. Verteilungssicht | 🟡 | Keine Motivation, keine Umgebungsabgrenzung, kein Ressourcenbedarf |
-| 8. Konzepte | 🔴 | Z02 (unzulässige Stellung) wird vom Konzept nicht erfüllt, `onError`-Pfad unpräzise, Antwortzeittests nicht reproduzierbar |
-| 9. Entscheidungen | 🟡 | ADR-Datum 2026 bei Erhebungsstand 2011, Messbasis der „30 %“ nicht belegt |
-| 10. Qualitätsanforderungen | 🔴 | Spielstärkeziel nicht vollständig prüfbar, E01/E02 überlappen, subjektive Kriterien |
-| 11. Risiken | 🔴 | Validierungsrisiko fehlt, keine Bewertung/Priorisierung, zurückgestellte Regeln nicht als technische Schuld geführt |
-| 12. Glossar | 🟡 | Definitionslücken (en passant, Endspiel, Minimax, Engine), Bitboard und Stellung fehlen |
+| 1. Introduction and Goals | 🟡 | Stakeholders are incomplete (players, demo operators), and roles and expectations are vague |
+| 2. Constraints | 🟡 | Java and Git/SVN versions are mixed together, reference hardware is missing, and licensing and publication scope are unresolved |
+| 3. Context and Scope | 🟡 | Draw offers are not distinguished from supported features, the diagram has no data flows, and endgame integration status is unclear |
+| 4. Solution Strategy | 🟡 | The goal name “Attractive Playing Strength” differs from 1.2; efficiency and readability are in tension; reactivity is conflated with search acceleration |
+| 5. Building-Block View | 🟡 | Draw offers conflict with XBoard scope; asynchronous interface contract has unresolved edge cases |
+| 6. Runtime View | 🟡 | Only the normal case is covered: no cancellation or error path, and Engine internals are implicit |
+| 7. Deployment View | 🟡 | No rationale, environment distinction, or resource requirements |
+| 8. Concepts | 🔴 | The concept does not meet Z02 (invalid position); the `onError` path is imprecise; response-time tests are not reproducible |
+| 9. Decisions | 🟡 | ADR date is 2026 despite a 2011 survey; the basis for the “30%” measurement is not substantiated |
+| 10. Quality Requirements | 🔴 | Playing-strength goal cannot be fully tested, E01/E02 overlap, and criteria are subjective |
+| 11. Risks | 🔴 | Validation risk is missing, risks are not assessed or prioritized, and deferred rules are not recorded as technical debt |
+| 12. Glossary | 🟡 | Definitions are missing (en passant, endgame, Minimax, Engine), and Bitboard and Position are not defined |
 
-## Sektions-Reviews
+## Section Reviews
 
-### Sektion 1: Einführung und Ziele
+### Section 1: Introduction and Goals
 
-#### S01-01 Stakeholder fehlen
-**Schwere:** 🟡 Empfehlung
-**Datei:** [01-03-Stakeholder.md](arc-doc/01-Einfuehrung-und-Ziele/01-03-Stakeholder.md)
+#### S01-01 Stakeholders are missing
+**Severity:** 🟡 Recommendation
+**File:** [01-03-Stakeholders.md](arc-doc/01-Introduction-and-Goals/01-03-Stakeholders.md)
 
-**Befund:** Spielende fehlen trotz der Anforderung „Spiel gegen menschliche Gegner“. Verantwortliche für Installation und Live-Demonstration sind nicht erfasst.
+**Finding:** Players are missing despite the requirement “play against human opponents.” People responsible for installation and live demonstrations are not included.
 
-**Änderungsvorschlag:**
-> | Gelegenheitsspielerinnen und Gelegenheitsspieler | Erwarten regelkonformes Spiel, eine angemessene Herausforderung und kurze Antwortzeiten über ein vorhandenes Schach-Frontend. |
-> | Verantwortliche für Live-Demonstrationen | Erwarten nachvollziehbare Installations- und Konfigurationsschritte sowie einen zuverlässigen Ablauf auf einem Standard-Notebook. Diese Rolle kann vom Autor übernommen werden. |
+**Suggested change:**
+> | Casual players | Expect rule-compliant play, an appropriate challenge, and short response times through an existing chess frontend. |
+> | Live demonstration operators | Expect clear installation and configuration steps and reliable operation on a standard laptop. The author may fill this role. |
 
-#### S01-02 Rollen und Erwartungen teilweise unbestimmt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [01-03-Stakeholder.md](arc-doc/01-Einfuehrung-und-Ziele/01-03-Stakeholder.md)
+#### S01-02 Roles and expectations are partly unspecified
+**Severity:** 🟡 Recommendation
+**File:** [01-03-Stakeholders.md](arc-doc/01-Introduction-and-Goals/01-03-Stakeholders.md)
 
-**Befund:** `oose Innovative Informatik` hat nur eine Unternehmensbeschreibung, keine Erwartung an Architektur oder Dokumentation. Zörners Entwicklerrolle bleibt implizit.
+**Finding:** `oose Innovative Informatik` has only an organization description, with no expectations for the architecture or documentation. Zörner's developer role remains implicit.
 
-**Änderungsvorschlag:**
-> | Stefan Zörner – Autor, Entwickler und Vortragender | Benötigt attraktive Beispiele für sein Buch sowie verständliche Architektur- und Implementierungsbeschreibungen für Weiterentwicklung, Workshops und Vorträge. |
-> | oose Innovative Informatik – Schulungsunternehmen | Erwartet fachlich nachvollziehbares und zuverlässig demonstrierbares Anschauungsmaterial für Seminare, Workshops und Coaching. |
+**Suggested change:**
+> | Stefan Zörner – author, developer, and presenter | Needs compelling examples for his book and understandable architecture and implementation descriptions for further development, workshops, and presentations. |
+> | oose Innovative Informatik – training company | Expects technically clear and reliably demonstrable examples for seminars, workshops, and coaching. |
 
-#### S01-03 Status weiterführender Anforderungsdokumente
-**Schwere:** 🟢 Hinweis
-**Datei:** [01-01-Aufgabenstellung.md](arc-doc/01-Einfuehrung-und-Ziele/01-01-Aufgabenstellung.md)
+#### S01-03 Status of further requirements documents
+**Severity:** 🟢 Note
+**File:** [01-01-Requirements-Overview.md](arc-doc/01-Introduction-and-Goals/01-01-Requirements-Overview.md)
 
-**Befund:** Verweise auf separate Anforderungsdokumente fehlen. Falls eine Spezifikation geführt wird, ist sie zu verlinken.
+**Finding:** References to separate requirements documents are missing. If a specification exists, link to it.
 
-### Sektion 2: Randbedingungen
+### Section 2: Constraints
 
-#### S02-01 Gültigkeit historischer und späterer Vorgaben unklar
-**Schwere:** 🟡 Empfehlung
-**Datei:** [02-01-Technisch.md](arc-doc/02-Randbedingungen/02-01-Technisch.md), [02-02-Organisatorisch.md](arc-doc/02-Randbedingungen/02-02-Organisatorisch.md)
+#### S02-01 Applicability of historical and later requirements is unclear
+**Severity:** 🟡 Recommendation
+**File:** [02-01-Technical-Constraints.md](arc-doc/02-Constraints/02-01-Technical-Constraints.md), [02-02-Organizational-Constraints.md](arc-doc/02-Constraints/02-02-Organizational-Constraints.md)
 
-**Befund:** `s02-c-java`, `s02-c-zeitplan` und `s02-c-versionsverwaltung` vermischen Vorgaben und spätere Entwicklungen (Java SE 6/7/11, SVN/Git) ohne Versionszuordnung.
+**Finding:** `s02-c-java`, `s02-c-zeitplan`, and `s02-c-versionsverwaltung` mix requirements with later developments (Java SE 6/7/11, SVN/Git) without mapping them to versions.
 
-**Änderungsvorschlag:**
-> Die Termine bis Februar 2012 beziehen sich auf DokChess 1.0. Für diese Version wurde Java SE 6 verwendet; spätere Entwicklungsstände verwendeten Java SE 7 beziehungsweise 11 sowie Git bei GitHub statt Subversion bei SourceForge. Die Unterstützung zukünftiger Java-Versionen ist ein Kompatibilitätsziel, keine geprüfte Zusicherung.
+**Suggested change:**
+> Dates through February 2012 apply to DokChess 1.0. That version used Java SE 6; later development states used Java SE 7 and 11, and Git on GitHub instead of Subversion on SourceForge. Supporting future Java versions is a compatibility goal, not a verified guarantee.
 
-#### S02-02 Hardwaregrenze nicht überprüfbar
-**Schwere:** 🟡 Empfehlung
-**Datei:** [02-01-Technisch.md](arc-doc/02-Randbedingungen/02-01-Technisch.md)
+#### S02-02 Hardware limit cannot be verified
+**Severity:** 🟡 Recommendation
+**File:** [02-01-Technical-Constraints.md](arc-doc/02-Constraints/02-01-Technical-Constraints.md)
 
-**Befund:** „Marktübliches Standard-Notebook“ ist keine reproduzierbare Prüfgrundlage, besonders weil Effizienztests laut 8.7 hardwareabhängig sind.
+**Finding:** “Commercially available standard laptop” is not a reproducible test baseline, especially since efficiency tests depend on hardware according to 8.7.
 
-**Änderungsvorschlag:**
-> Die Effizienzvorgaben werden auf einer dokumentierten Referenzkonfiguration überprüft (CPU, Kerne, Arbeitsspeicher, Betriebssystem, JVM-Version, JVM-Speicherlimit). Die konkrete Konfiguration ist noch festzulegen.
+**Suggested change:**
+> Verify efficiency requirements on a documented reference configuration (CPU, cores, memory, operating system, JVM version, JVM memory limit). The specific configuration still needs to be defined.
 
-#### S02-03 Veröffentlichungsumfang und Lizenzfolgen offen
-**Schwere:** 🟡 Empfehlung
-**Datei:** [02-02-Organisatorisch.md](arc-doc/02-Randbedingungen/02-02-Organisatorisch.md)
+#### S02-03 Publication scope and licensing implications are unresolved
+**Severity:** 🟡 Recommendation
+**File:** [02-02-Organizational-Constraints.md](arc-doc/02-Constraints/02-02-Organizational-Constraints.md)
 
-**Befund:** „oder zumindest Teile“ lässt den Veröffentlichungsumfang offen. Folgen für mitverteilte Fremdsoftware unter GPLv3 fehlen.
+**Finding:** “or at least parts” leaves the publication scope open. Implications for third-party software distributed under GPLv3 are missing.
 
-**Änderungsvorschlag:**
-> Der verbindliche Umfang der Open-Source-Veröffentlichung ist komponentenweise festzulegen. Vor der Aufnahme mitverteilter Fremdsoftware ist deren Lizenz auf Vereinbarkeit mit GPLv3 zu prüfen. Separat installierte Frontends sind von mitverteilten Komponenten zu unterscheiden.
+**Suggested change:**
+> Define the binding scope of the open-source release component by component. Before including third-party software in a distribution, check whether its license is compatible with GPLv3. Distinguish separately installed frontends from distributed components.
 
-#### S02-04 Konsequenzen und Freiheitsgrade nur teilweise erklärt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [02-02-Organisatorisch.md](arc-doc/02-Randbedingungen/02-02-Organisatorisch.md)
+#### S02-04 Consequences and degrees of freedom are only partly explained
+**Severity:** 🟡 Recommendation
+**File:** [02-02-Organizational-Constraints.md](arc-doc/02-Constraints/02-02-Organizational-Constraints.md)
 
-**Befund:** Bei Team, Werkzeugen und Tests bleibt die Verbindlichkeit unklar. Ausdrücklich als Muss formuliert ist nur die IDE-unabhängige Gradle-Baubarkeit.
+**Finding:** The binding nature of team, tools, and tests is unclear. Only the IDE-independent Gradle build is explicitly stated as mandatory.
 
-### Sektion 3: Kontextabgrenzung
+### Section 3: Context and Scope
 
-#### S03-01 Remisangebote ohne Implementierungsabgrenzung
-**Schwere:** 🟡 Empfehlung
-**Datei:** [03-01-Fachlicher-Kontext.md](arc-doc/03-Kontextabgrenzung/03-01-Fachlicher-Kontext.md)
+#### S03-01 Draw offers lack an implementation-scope distinction
+**Severity:** 🟡 Recommendation
+**File:** [03-01-Business-Context.md](arc-doc/03-Context-and-Scope/03-01-Business-Context.md)
 
-**Befund:** Der Kontext nennt Remisangebote, [5.2](arc-doc/05-Bausteinsicht/05-02-XBoard-Protokoll.md) schließt ihre Unterstützung aus.
+**Finding:** The context mentions draw offers, while [5.2](arc-doc/05-Building-Block-View/05-02-XBoard-Protocol.md) excludes their support.
 
-**Änderungsvorschlag:**
-> Der realisierte Informationsaustausch umfasst insbesondere die Spielzüge. Remisangebote werden von der aktuellen XBoard-Implementierung nicht unterstützt (siehe Abschnitt 5.2).
+**Suggested change:**
+> The implemented information exchange primarily covers game moves. Draw offers are not supported by the current XBoard implementation (see section 5.2).
 
-#### S03-02 Datenflüsse und Erweiterungsstatus fehlen im Diagramm
-**Schwere:** 🟡 Empfehlung
-**Datei:** [03-01-Fachlicher-Kontext.md](arc-doc/03-Kontextabgrenzung/03-01-Fachlicher-Kontext.md)
+#### S03-02 Data flows and extension status are missing from the diagram
+**Severity:** 🟡 Recommendation
+**File:** [03-01-Business-Context.md](arc-doc/03-Context-and-Scope/03-01-Business-Context.md)
 
-**Befund:** Das Diagramm hat unbeschriftete, ungerichtete Verbindungen. Endspiele erscheinen gleichrangig mit realisierten Anbindungen, obwohl nicht implementiert.
+**Finding:** The diagram has unlabeled, undirected connections. Endgame databases appear on the same footing as implemented integrations, even though they are not implemented.
 
-**Änderungsvorschlag:**
-> Verbindungen beschriften und richten: Gegner → DokChess: gegnerische Züge; DokChess → Gegner: eigene Züge; DokChess → Eröffnungsbibliothek: Stellung; Bibliothek → DokChess: Zugkandidaten. Endspielanbindung gestrichelt als „Erweiterungsoption, nicht implementiert“.
+**Suggested change:**
+> Label and direct the connections: opponent → DokChess: opponent moves; DokChess → opponent: DokChess moves; DokChess → opening book: position; book → DokChess: candidate moves. Show endgame integration as a dashed line labeled “extension option, not implemented.”
 
-#### S03-03 Fachlich-technisches Mapping unvollständig
-**Schwere:** 🟡 Empfehlung
-**Datei:** [03-02-Technischer-Kontext.md](arc-doc/03-Kontextabgrenzung/03-02-Technischer-Kontext.md)
+#### S03-03 Business-to-technical mapping is incomplete
+**Severity:** 🟡 Recommendation
+**File:** [03-02-Technical-Context.md](arc-doc/03-Context-and-Scope/03-02-Technical-Context.md)
 
-**Befund:** Nur menschliche Spieler sind ausdrücklich dem Frontend zugeordnet. Der Computergegner läuft laut 8.3 ebenfalls über das Frontend.
+**Finding:** Only human players are explicitly mapped to the frontend. According to 8.3, the computer opponent also interacts through the frontend.
 
-**Änderungsvorschlag:**
-> Menschlicher Gegner und Computergegner werden über einen vorgeschalteten XBoard-Client vermittelt (Standardeingabe/-ausgabe). Fachliches Eröffnungswissen wird durch optionale Polyglot-Buchdateien bereitgestellt, die ausschließlich lesend genutzt werden. Für Endspielwissen besteht kein implementierter technischer Kanal.
+**Suggested change:**
+> Human and computer opponents are mediated by a preceding XBoard client (standard input/output). Business opening knowledge is provided through optional Polyglot book files, which are accessed read-only. No technical channel for endgame knowledge has been implemented.
 
-#### S03-04 Schnittstellenrisiken und Qualitätsanforderungen nicht zugeordnet
-**Schwere:** 🟡 Empfehlung
-**Datei:** [03-02-Technischer-Kontext.md](arc-doc/03-Kontextabgrenzung/03-02-Technischer-Kontext.md)
+#### S03-04 Interface risks and quality requirements are not mapped
+**Severity:** 🟡 Recommendation
+**File:** [03-02-Technical-Context.md](arc-doc/03-Context-and-Scope/03-02-Technical-Context.md)
 
-**Befund:** Frontend-Integrationsrisiko (11.1), Schnittstellenszenarien (K01, E01, E02, Z01) und die fehlende fachliche Validierung von Buchdateien (8.4) werden in Sektion 3 nicht benannt.
+**Finding:** The frontend integration risk (11.1), interface scenarios (K01, E01, E02, Z01), and missing semantic validation of book files (8.4) are not mentioned in section 3.
 
-### Sektion 4: Lösungsstrategie
+### Section 4: Solution Strategy
 
-#### S04-01 Qualitätsziel Spielstärke abweichend bezeichnet
-**Schwere:** 🟡 Empfehlung
-**Datei:** [04-01-Einstieg.md](arc-doc/04-Loesungsstrategie/04-01-Einstieg.md)
+#### S04-01 Playing-strength quality goal has a different name
+**Severity:** 🟡 Recommendation
+**File:** [04-01-Introduction.md](arc-doc/04-Solution-Strategy/04-01-Introduction.md)
 
-**Befund:** Die Tabelle nennt „Attraktive Spielstärke (Attraktivität)“, 1.2 dagegen „Akzeptable Spielstärke (Funktionale Eignung)“.
+**Finding:** The table says “Attractive Playing Strength (Attractiveness),” while 1.2 says “Acceptable Playing Strength (Functional Suitability).”
 
-**Änderungsvorschlag:** Zielbezeichnung auf „Akzeptable Spielstärke (Funktionale Eignung)“ angleichen.
+**Suggested change:** Align the goal name with “Acceptable Playing Strength (Functional Suitability).”
 
-#### S04-02 Effizienzansatz nicht gegen Lesbarkeitspriorität abgegrenzt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [04-01-Einstieg.md](arc-doc/04-Loesungsstrategie/04-01-Einstieg.md), [04-02-Aufbau.md](arc-doc/04-Loesungsstrategie/04-02-Aufbau.md)
+#### S04-02 Efficiency approach is not reconciled with the priority on readability
+**Severity:** 🟡 Recommendation
+**File:** [04-01-Introduction.md](arc-doc/04-Solution-Strategy/04-01-Introduction.md), [04-02-Top-Level-Decomposition.md](arc-doc/04-Solution-Strategy/04-02-Top-Level-Decomposition.md)
 
-**Befund:** „Effiziente Implementierung des Domänenmodells“ (4.1) steht gegen „auf Kosten von Effizienz“ (4.2). Die Abwägung bleibt offen.
+**Finding:** “Efficient implementation of the domain model” (4.1) conflicts with “at the expense of efficiency” (4.2). The trade-off remains unexplained.
 
-**Änderungsvorschlag:**
-> Ersetze durch „Domänenmodell mit Vorrang für Verständlichkeit; Effizienzabsicherung durch Integrationstests mit Zeitvorgaben (siehe Abschnitt 4.2 und 10.2).“
+**Suggested change:**
+> Replace with “Domain model prioritizing understandability; verify efficiency through integration tests with timing limits (see sections 4.2 and 10.2).”
 
-#### S04-03 Reaktivität und Suchbeschleunigung vermischt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [04-01-Einstieg.md](arc-doc/04-Loesungsstrategie/04-01-Einstieg.md), [04-04-Anbindung.md](arc-doc/04-Loesungsstrategie/04-04-Anbindung.md)
+#### S04-03 Reactivity is conflated with search acceleration
+**Severity:** 🟡 Recommendation
+**File:** [04-01-Introduction.md](arc-doc/04-Solution-Strategy/04-01-Introduction.md), [04-04-Integration.md](arc-doc/04-Solution-Strategy/04-04-Integration.md)
 
-**Befund:** Reactive Extensions sind in 4.1 dem schnellen Berechnen zugeordnet, in 4.4 aber der Ansprechbarkeit. Die Basisimplementierung ist laut 4.3 nicht nebenläufig.
+**Finding:** In 4.1, Reactive Extensions are associated with fast calculation, but in 4.4 with responsiveness. According to 4.3, the base implementation is not concurrent.
 
-**Änderungsvorschlag:**
-> Reactive Extensions halten die Anbindung während der Zugermittlung ansprechbar und übermitteln bessere Züge als Events. Die Suchbeschleunigung erfolgt durch Alpha-Beta-Suche; ein paralleler Minimax ist als austauschbares Beispiel enthalten.
+**Suggested change:**
+> Reactive Extensions keep the integration responsive while moves are being calculated and deliver better moves as events. Search is accelerated using Alpha-Beta; a parallel Minimax is included as a replaceable example.
 
-#### S04-04 Organisatorische Strategie nicht angebunden
-**Schwere:** 🟢 Hinweis
-**Datei:** [04-01-Einstieg.md](arc-doc/04-Loesungsstrategie/04-01-Einstieg.md)
+#### S04-04 Organizational strategy is not connected
+**Severity:** 🟢 Note
+**File:** [04-01-Introduction.md](arc-doc/04-Solution-Strategy/04-01-Introduction.md)
 
-**Befund:** Das risikogetriebene, iterative Vorgehen aus 2.2 hat in Sektion 4 keine Einordnung oder keinen Verweis.
+**Finding:** Section 4 does not explain or reference the risk-driven, iterative approach from 2.2.
 
-### Sektion 5: Bausteinsicht
+### Section 5: Building-Block View
 
-#### S05-01 Protokollumfang nicht mit dem fachlichen Kontext abgeglichen
-**Schwere:** 🟡 Empfehlung
-**Datei:** [05-02-XBoard-Protokoll.md](arc-doc/05-Bausteinsicht/05-02-XBoard-Protokoll.md)
+#### S05-01 Protocol scope is not reconciled with the business context
+**Severity:** 🟡 Recommendation
+**File:** [05-02-XBoard-Protocol.md](arc-doc/05-Building-Block-View/05-02-XBoard-Protocol.md)
 
-**Befund:** 3.1 nennt Remisangebote, 5.2 schließt sie aus und erklärt den Umfang zugleich für ausreichend.
+**Finding:** Section 3.1 mentions draw offers, while 5.2 excludes them and nevertheless describes the scope as sufficient.
 
-**Änderungsvorschlag:**
-> Der in Abschnitt 3.1 beschriebene Informationsaustausch umfasst auch Remisangebote. Diese werden vom aktuellen XBoard-Subsystem nicht unterstützt.
+**Suggested change:**
+> The information exchange described in section 3.1 also includes draw offers. These are not supported by the current XBoard subsystem.
 
-#### S05-02 Asynchroner Schnittstellenvertrag lässt Randfälle offen
-**Schwere:** 🟡 Empfehlung
-**Datei:** [05-04-Engine.md](arc-doc/05-Bausteinsicht/05-04-Engine.md), [05-07-Zugsuche.md](arc-doc/05-Bausteinsicht/05-07-Zugsuche.md)
+#### S05-02 Asynchronous interface contract leaves edge cases open
+**Severity:** 🟡 Recommendation
+**File:** [05-04-Engine.md](arc-doc/05-Building-Block-View/05-04-Engine.md), [05-07-Move-Search.md](arc-doc/05-Building-Block-View/05-07-Move-Search.md)
 
-**Befund:** Offen sind: Abschluss ohne Zugkandidaten, Ereignisse nach Abbruch, überlappende Suchaufträge, Verwendung von Ergebnissen einer abgebrochenen Suche für eine geänderte Stellung.
+**Finding:** The following remain unresolved: completion without candidate moves, events after cancellation, overlapping search requests, and use of results from a cancelled search for a changed position.
 
-#### S05-03 Zerlegungsbegründung besser erschließbar machen
-**Schwere:** 🟢 Hinweis
-**Datei:** [05-01-Ebene-1.md](arc-doc/05-Bausteinsicht/05-01-Ebene-1.md)
+#### S05-03 Make the rationale for decomposition easier to find
+**Severity:** 🟢 Note
+**File:** [05-01-Level-1.md](arc-doc/05-Building-Block-View/05-01-Level-1.md)
 
-**Befund:** Die Begründung steht in 4.2, 5.1 verweist nicht darauf.
+**Finding:** The rationale is in 4.2, but 5.1 does not refer to it.
 
-### Sektion 6: Laufzeitsicht
+### Section 6: Runtime View
 
-#### S06-01 Reaktion auf Eingaben während der Zugberechnung fehlt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [06-01-Zugermittlung.md](arc-doc/06-Laufzeitsicht/06-01-Zugermittlung.md)
+#### S06-01 Response to input during move calculation is missing
+**Severity:** 🟡 Recommendation
+**File:** [06-01-Move-Calculation.md](arc-doc/06-Runtime-View/06-01-Move-Calculation.md)
 
-**Befund:** Der Walkthrough begründet den asynchronen Aufruf mit Ansprechbarkeit, zeigt aber nur eine ungestört abgeschlossene Suche. Sofortiges Ziehen (4.4) und `sucheAbbrechen` (5.7) kommen nicht vor.
+**Finding:** The walkthrough justifies the asynchronous call by the need to remain responsive, but shows only an uninterrupted search. Immediate move selection (4.4) and `sucheAbbrechen` (5.7) are not covered.
 
-**Änderungsvorschlag:**
-> Ergänzendes Szenario „Eingabe während laufender Zugermittlung“: Weiterleitung an die Engine, Abbruch der Zugsuche, Ausgabe des ausgewählten Zuges. Fall ohne bisher gelieferten Kandidaten und verspätete Ereignisse sind festzulegen.
+**Suggested change:**
+> Add a “Input during ongoing move calculation” scenario: forward input to the Engine, cancel the move search, and output the selected move. Specify the case where no candidate has yet been returned and how late events are handled.
 
-#### S06-02 Fehlerpfad an der externen Schnittstelle fehlt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [06-01-Zugermittlung.md](arc-doc/06-Laufzeitsicht/06-01-Zugermittlung.md)
+#### S06-02 Error path at the external interface is missing
+**Severity:** 🟡 Recommendation
+**File:** [06-01-Move-Calculation.md](arc-doc/06-Runtime-View/06-01-Move-Calculation.md)
 
-**Befund:** Validierung wird nur für einen zulässigen Zug gezeigt, [8.4](arc-doc/08-Konzepte/08-04-Validierung.md) beschreibt „Illegal move“.
+**Finding:** Validation is shown only for a legal move, while [8.4](arc-doc/08-Cross-cutting-Concepts/08-04-Validation.md) describes “Illegal move.”
 
-**Änderungsvorschlag:**
-> Alternativablauf „Unzulässiger Gegnerzug“: XBoard prüft mit den Spielregeln, antwortet mit „Illegal move“ und gibt den Zug nicht an die Engine weiter. Es wird keine Zugermittlung gestartet.
+**Suggested change:**
+> Alternative flow “Illegal opponent move”: XBoard checks the move using the chess rules, responds with “Illegal move,” and does not forward the move to the Engine. No move calculation is started.
 
-#### S06-03 Zusammenarbeit innerhalb der Engine implizit
-**Schwere:** 🟡 Empfehlung
-**Datei:** [06-01-Zugermittlung.md](arc-doc/06-Laufzeitsicht/06-01-Zugermittlung.md)
+#### S06-03 Collaboration inside the Engine is implicit
+**Severity:** 🟡 Recommendation
+**File:** [06-01-Move-Calculation.md](arc-doc/06-Runtime-View/06-01-Move-Calculation.md)
 
-**Befund:** Zugsuche und Stellungsbewertung werden nur textlich („untersucht und bewertet“) erwähnt, im Diagramm fehlen sie.
+**Finding:** Move Search and Position Evaluation are mentioned only in the text (“examines and evaluates”) and are missing from the diagram.
 
-**Änderungsvorschlag:**
-> Verfeinerung auf Ebene 2: Liefert die Eröffnungsbibliothek keinen Zug, delegiert die Engine an die Zugsuche. Diese exploriert mit den Spielregeln den Spielbaum bis zur Suchtiefe und bewertet mit der Stellungsbewertung. Bessere Kandidaten kommen per `onNext`, der Abschluss per `onComplete`.
+**Suggested change:**
+> Level 2 refinement: If the opening book returns no move, the Engine delegates to Move Search. It explores the game tree to the search depth using the chess rules and evaluates positions with Position Evaluation. Better candidates are delivered through `onNext`, and completion through `onComplete`.
 
-### Sektion 7: Verteilungssicht
+### Section 7: Deployment View
 
-#### S07-01 Motivation der Deployment-Struktur fehlt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [07-01-Infrastruktur-Windows.md](arc-doc/07-Verteilungssicht/07-01-Infrastruktur-Windows.md)
+#### S07-01 Rationale for the deployment structure is missing
+**Severity:** 🟡 Recommendation
+**File:** [07-01-Windows-Infrastructure.md](arc-doc/07-Deployment-View/07-01-Windows-Infrastructure.md)
 
-**Befund:** Die Wahl der lokalen Ein-Rechner-Struktur ist nicht begründet.
+**Finding:** The choice of a local, single-machine structure is not justified.
 
-**Änderungsvorschlag:**
-> Die Variante bündelt Frontend und Engine auf einem Windows-PC und ermöglicht den lokalen Spielbetrieb ohne Server oder Netzwerkdienste. Die Kommunikation erfolgt lokal über Standardeingabe und -ausgabe.
+**Suggested change:**
+> This variant places the frontend and Engine on one Windows PC and enables local gameplay without a server or network services. Communication takes place locally through standard input and output.
 
-#### S07-02 Entwicklungs-, Test- und Betriebsumgebung nicht abgegrenzt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [07-01-Infrastruktur-Windows.md](arc-doc/07-Verteilungssicht/07-01-Infrastruktur-Windows.md)
+#### S07-02 Development, test, and runtime environments are not distinguished
+**Severity:** 🟡 Recommendation
+**File:** [07-01-Windows-Infrastructure.md](arc-doc/07-Deployment-View/07-01-Windows-Infrastructure.md)
 
-**Befund:** Das Diagramm beschreibt den Spielbetrieb. Entwicklungs- und Testumgebung sind nicht zugeordnet.
+**Finding:** The diagram describes gameplay. Development and test environments are not mapped.
 
-#### S07-03 Ressourcenbedarf fehlt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [07-01-Infrastruktur-Windows.md](arc-doc/07-Verteilungssicht/07-01-Infrastruktur-Windows.md)
+#### S07-03 Resource requirements are missing
+**Severity:** 🟡 Recommendation
+**File:** [07-01-Windows-Infrastructure.md](arc-doc/07-Deployment-View/07-01-Windows-Infrastructure.md)
 
-**Befund:** CPU- und Speicherbedarf fehlen, besonders relevant bei paralleler Zugsuche.
+**Finding:** CPU and memory requirements are missing, particularly relevant for parallel move search.
 
-### Sektion 8: Konzepte
+### Section 8: Concepts
 
-#### S8-01 Ungültige Anfangsstellungen: Konzept erfüllt Z02 nicht
-**Schwere:** 🔴 Kritisch
-**Datei:** [08-04-Validierung.md](arc-doc/08-Konzepte/08-04-Validierung.md), [08-05-Fehlerbehandlung.md](arc-doc/08-Konzepte/08-05-Fehlerbehandlung.md)
+#### S8-01 Invalid starting positions: concept does not meet Z02
+**Severity:** 🔴 Critical
+**File:** [08-04-Validation.md](arc-doc/08-Cross-cutting-Concepts/08-04-Validation.md), [08-05-Error-Handling.md](arc-doc/08-Cross-cutting-Concepts/08-05-Error-Handling.md)
 
-**Befund:** 8.4 prüft beim Stellungsaufbau „nicht aber, ob die Position zulässig ist“. 8.5 behandelt ungültige Stellungen nur „falls erkannt“ und arbeitet „normal“ weiter. [Z02](arc-doc/10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md) verlangt, dass die Engine die Situation erkennt und das Spiel beendet.
+**Finding:** When constructing a position, 8.4 checks “not, however, whether the position is legal.” Section 8.5 handles invalid positions only “if detected” and continues “normally.” [Z02](arc-doc/10-Quality-Requirements/10-02-Quality-Scenarios.md) requires the Engine to detect the situation and end the game.
 
-**Änderungsvorschlag:**
-> Bekannte Abweichung zu Z02: Der beschriebene Ansatz garantiert weder die Erkennung einer unzulässigen Anfangsstellung noch die Beendigung der Partie. Zur Erfüllung muss vor der Zugermittlung eine fachliche Stellungsvalidierung erfolgen; bei Ungültigkeit meldet das XBoard-Subsystem den Fehler und verhindert weitere Zugermittlungen.
+**Suggested change:**
+> Known deviation from Z02: The described approach guarantees neither detection of an illegal starting position nor termination of the game. To meet Z02, semantically validate the position before move calculation; if it is invalid, the XBoard subsystem reports the error and prevents further move calculations.
 
-#### S8-02 Asynchrone Fehlerbehandlung unpräzise
-**Schwere:** 🟡 Empfehlung
-**Datei:** [08-05-Fehlerbehandlung.md](arc-doc/08-Konzepte/08-05-Fehlerbehandlung.md)
+#### S8-02 Asynchronous error handling is imprecise
+**Severity:** 🟡 Recommendation
+**File:** [08-05-Error-Handling.md](arc-doc/08-Cross-cutting-Concepts/08-05-Error-Handling.md)
 
-**Befund:** Wie `onError` in eine Protokollmeldung überführt wird und welcher Zustand nach fehlgeschlagener Zugermittlung bleibt, ist nicht beschrieben.
+**Finding:** The document does not describe how `onError` becomes a protocol message or what state remains after move calculation fails.
 
-**Änderungsvorschlag:**
-> Das XBoard-Subsystem behandelt synchrone Runtime Exceptions und asynchrone `onError`-Signale über denselben Meldepfad zu `tellusererror`. Ein `onError` beendet die betroffene Zugermittlung. Ein Bibliotheksfehler erlaubt das Spiel ohne Eröffnungsbibliothek, eine ungültige Stellung erfordert eine neue gültige Ausgangsstellung.
+**Suggested change:**
+> The XBoard subsystem routes synchronous runtime exceptions and asynchronous `onError` signals through the same reporting path to `tellusererror`. An `onError` terminates the affected move calculation. A book error allows the game to continue without an opening book; an invalid position requires a new, valid starting position.
 
-#### S8-03 Antwortzeittests nicht reproduzierbar spezifiziert
-**Schwere:** 🟡 Empfehlung
-**Datei:** [08-07-Testbarkeit.md](arc-doc/08-Konzepte/08-07-Testbarkeit.md)
+#### S8-03 Response-time tests are not specified reproducibly
+**Severity:** 🟡 Recommendation
+**File:** [08-07-Testability.md](arc-doc/08-Cross-cutting-Concepts/08-07-Testability.md)
 
-**Befund:** „Der Erfolg dieser Tests hängt von der eingesetzten Hardware ab.“ Referenzumgebung, Suchkonfiguration und Messung der „denkt“-Rückmeldung (E02) fehlen.
+**Finding:** “The success of these tests depends on the hardware used.” The reference environment, search configuration, and measurement of the “thinking” notification (E02) are missing.
 
-**Änderungsvorschlag:**
-> Antwortzeittests werden E01 und E02 zugeordnet und dokumentieren FEN-Eingabestellung, Suchkonfiguration, Hardware, JVM-Version sowie Beginn und Ende der Messung. Die Rückmeldung „denkt“ (5 s) und der erste Zug (10 s) werden getrennt geprüft.
+**Suggested change:**
+> Map response-time tests to E01 and E02 and document the FEN input position, search configuration, hardware, JVM version, and start and end of measurement. Test the “thinking” notification (5 s) and first move (10 s) separately.
 
-### Sektion 9: Architekturentscheidungen
+### Section 9: Architecture Decisions
 
-#### S09-01 Historische Bewertungsbasis nicht zum Entscheidungsdatum eingeordnet
-**Schwere:** 🟡 Empfehlung
-**Datei:** [09-01-Anbindung.md](arc-doc/09-Entscheidungen/09-01-Anbindung.md)
+#### S09-01 Historical evaluation basis is not contextualized against the decision date
+**Severity:** 🟡 Recommendation
+**File:** [09-01-Integration.md](arc-doc/09-Architecture-Decisions/09-01-Integration.md)
 
-**Befund:** `Accepted (2026-03-10)` bei einer Frontend-Erhebung „Stand 2011“. Offen ist, ob nachdokumentiert oder neu bewertet wurde.
+**Finding:** The ADR says `Accepted (2026-03-10)` but the frontend survey is “as of 2011.” It is unclear whether this is a retrospective record or a new assessment.
 
-**Änderungsvorschlag:**
-> Die Vergleichstabelle beschreibt den Erhebungsstand 2011. Eine erneute Prüfung zum Statusdatum 2026-03-10 ist nicht dokumentiert; daraus lässt sich keine aktuelle Kompatibilitätszusage ableiten.
+**Suggested change:**
+> The comparison table describes the survey as of 2011. No reassessment as of the status date 2026-03-10 is documented; no current compatibility guarantee can be inferred from it.
 
-#### S09-02 Leistungsbegründung nicht nachprüfbar
-**Schwere:** 🟡 Empfehlung
-**Datei:** [09-02-Stellungsobjekte.md](arc-doc/09-Entscheidungen/09-02-Stellungsobjekte.md)
+#### S09-02 Performance rationale cannot be verified
+**Severity:** 🟡 Recommendation
+**File:** [09-02-Position-Objects.md](arc-doc/09-Architecture-Decisions/09-02-Position-Objects.md)
 
-**Befund:** Zu „ca. 30 Prozent“ und „geforderten Grenzen“ fehlen Ausgangsstellung, absolute Laufzeiten, Hardware, JVM, Messverfahren und Grenzwerte.
+**Finding:** The “approximately 30 percent” and “required limits” lack starting positions, absolute runtimes, hardware, JVM, measurement method, and thresholds.
 
-**Änderungsvorschlag:**
-> Das Ergebnis ist ein orientierender Hinweis, kein reproduzierbarer Nachweis. Messdaten und das zugehörige Qualitätsszenario mit Grenzwert sind zu ergänzen.
+**Suggested change:**
+> The result is indicative, not reproducible evidence. Add measurement data and the corresponding quality scenario with a threshold.
 
-### Sektion 10: Qualitätsanforderungen
+### Section 10: Quality Requirements
 
-#### S10-01 Spielstärkeziel nicht vollständig prüfbar
-**Schwere:** 🔴 Kritisch
-**Datei:** [10-02-Qualitaetsszenarien.md](arc-doc/10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md)
+#### S10-01 Playing-strength goal cannot be fully tested
+**Severity:** 🔴 Critical
+**File:** [10-02-Quality-Scenarios.md](arc-doc/10-Quality-Requirements/10-02-Quality-Scenarios.md)
 
-**Befund:** F02–F04 prüfen einzelne taktische Fähigkeiten, nicht „schwache Gegner sicher zu schlagen und Gelegenheitsspieler zumindest zu fordern“ (1.2).
+**Finding:** F02–F04 test individual tactical abilities, not the goal of “reliably beating weak opponents and at least challenging casual players” (1.2).
 
-**Änderungsvorschlag:**
-> F05: DokChess spielt je 100 Partien gegen vorab festgelegte Referenzgegner für schwache Spieler und Gelegenheitsspieler (gleiche Zeitbudgets, ausgeglichene Farbverteilung). Akzeptanz: mindestens 80 % der möglichen Punkte gegen schwache Gegner und 40 % gegen Gelegenheitsspieler. Gegner, Versionen, Einstellungen und Ergebnisse werden protokolliert.
+**Suggested change:**
+> F05: DokChess plays 100 games each against predefined reference opponents representing weak players and casual players (equal time budgets, balanced color distribution). Acceptance: at least 80% of possible points against weak opponents and 40% against casual players. Record the opponents, versions, settings, and results.
 
-Die Schwellenwerte sind Vorschläge zur Abstimmung, keine bestehenden Anforderungen.
+The thresholds are proposals for discussion, not existing requirements.
 
-#### S10-02 Zeitgrenzen und Messbedingungen nicht eindeutig
-**Schwere:** 🟡 Empfehlung
-**Datei:** [10-02-Qualitaetsszenarien.md](arc-doc/10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md)
+#### S10-02 Time limits and measurement conditions are ambiguous
+**Severity:** 🟡 Recommendation
+**File:** [10-02-Quality-Scenarios.md](arc-doc/10-Quality-Requirements/10-02-Quality-Scenarios.md)
 
-**Befund:** E01 fordert fünf Sekunden generell, E02 erlaubt zehn für den ersten Zug. Hardware, Laufzeitumgebung, Suchkonfiguration und Messbeginn fehlen.
+**Finding:** E01 generally requires five seconds, while E02 allows ten seconds for the first move. Hardware, runtime environment, search configuration, and measurement start are missing.
 
-**Änderungsvorschlag:**
-> E01 gilt ab dem zweiten Engine-Zug; für den ersten gilt ausschließlich E02. Gemessen wird vom vollständigen Empfang des gegnerischen Zugs bis zur vollständigen Ausgabe des Antwortzugs, auf einem versionierten Messprofil.
+**Suggested change:**
+> E01 applies from the second Engine move onward; only E02 applies to the first move. Measure from full receipt of the opponent's move to full output of the response, using a versioned measurement profile.
 
-#### S10-03 Analysierbarkeit teilweise subjektiv bewertet
-**Schwere:** 🟡 Empfehlung
-**Datei:** [10-02-Qualitaetsszenarien.md](arc-doc/10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md)
+#### S10-03 Analyzability is assessed partly subjectively
+**Severity:** 🟡 Recommendation
+**File:** [10-02-Quality-Scenarios.md](arc-doc/10-Quality-Requirements/10-02-Quality-Scenarios.md)
 
-**Befund:** „Erschließen“, „unverzüglich“, „ohne Umwege“ (W01–W03) ergeben keine eindeutige Bestehensentscheidung.
+**Finding:** “Understand,” “immediately,” and “without detours” (W01–W03) do not provide an unambiguous pass/fail decision.
 
-**Änderungsvorschlag:**
-> W01 bestanden, wenn die Testperson binnen 15 Minuten Hauptbausteine, Verantwortlichkeiten und Ablauf der Zugermittlung korrekt erläutert. W02: Beispielinhalt binnen einer Minute. W03: Paket und Implementierungsklasse binnen fünf Minuten benennen.
+**Suggested change:**
+> W01 passes if the test person correctly explains the main building blocks, their responsibilities, and the move-calculation process within 15 minutes. W02: find example content within one minute. W03: identify the package and implementation class within five minutes.
 
-#### S10-04 Änderungsaufwand nur teilweise begrenzt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [10-02-Qualitaetsszenarien.md](arc-doc/10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md)
+#### S10-04 Change effort is only partly limited
+**Severity:** 🟡 Recommendation
+**File:** [10-02-Quality-Scenarios.md](arc-doc/10-Quality-Requirements/10-02-Quality-Scenarios.md)
 
-**Befund:** W04 und P01 haben keine Aufwandsgrenze, W05 lässt offen, ob „eine Woche“ Kalenderdauer oder Personenaufwand ist.
+**Finding:** W04 and P01 have no effort limit, and W05 does not clarify whether “one week” means elapsed time or person-effort.
 
-#### S10-05 Funktionale und Fehlerszenarien nicht reproduzierbar
-**Schwere:** 🟡 Empfehlung
-**Datei:** [10-02-Qualitaetsszenarien.md](arc-doc/10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md)
+#### S10-05 Functional and failure scenarios are not reproducible
+**Severity:** 🟡 Recommendation
+**File:** [10-02-Quality-Scenarios.md](arc-doc/10-Quality-Requirements/10-02-Quality-Scenarios.md)
 
-**Befund:** F01–F04 und Z01/Z02 haben keine Referenzstellungen und keine zulässigen Ergebnisse. Z01 verlangt Fehlermeldung, unveränderten Zustand und Weiterspielen mit legalem Zug, Z02 Fehlermeldung ohne Zugberechnung.
+**Finding:** F01–F04 and Z01/Z02 have no reference positions or acceptable results. Z01 requires an error message, unchanged state, and continued play with a legal move; Z02 requires an error message without move calculation.
 
-### Sektion 11: Risiken und technische Schulden
+### Section 11: Risks and Technical Debt
 
-#### S11-01 Bekannte Validierungsrisiken fehlen
-**Schwere:** 🔴 Kritisch
-**Datei:** [11-02-Aufwand.md](arc-doc/11-Risiken/11-02-Aufwand.md)
+#### S11-01 Known validation risks are missing
+**Severity:** 🔴 Critical
+**File:** [11-02-Effort.md](arc-doc/11-Risks-and-Technical-Debt/11-02-Effort.md)
 
-**Befund:** Kein Risiko erfasst die Validierungslücken aus [8.4](arc-doc/08-Konzepte/08-04-Validierung.md): Unzulässige Stellungen können Laufzeitfehler verursachen, fehlerhafte Eröffnungsbibliotheken ungültige Züge.
+**Finding:** No risk covers the validation gaps in [8.4](arc-doc/08-Cross-cutting-Concepts/08-04-Validation.md): illegal positions can cause runtime errors, and malformed opening books can produce illegal moves.
 
-**Änderungsvorschlag:**
-> Risiko „Unzureichend validierte Eingaben“: Unzulässige Ausgangsstellungen und fehlerhafte Eröffnungsdaten können Laufzeitfehler bzw. ungültige Engine-Züge verursachen (siehe 8.4). Maßnahmen: Ausgangsstellungen vor Suchbeginn plausibilisieren, Bibliothekszüge auf Regelkonformität prüfen und bei Ungültigkeit auf die Zugsuche zurückfallen; Negativtests für beide Eingabekanäle.
+**Suggested change:**
+> Risk “Insufficiently validated input”: Illegal starting positions and malformed opening data can cause runtime errors or illegal Engine moves (see 8.4). Measures: check starting positions for plausibility before search, verify book moves against the rules and fall back to move search when invalid; add negative tests for both input channels.
 
-#### S11-02 Risikobewertung und Priorisierung fehlen
-**Schwere:** 🟡 Empfehlung
-**Datei:** [11-01-Frontend.md](arc-doc/11-Risiken/11-01-Frontend.md), [11-02-Aufwand.md](arc-doc/11-Risiken/11-02-Aufwand.md), [11-03-Spielstaerke.md](arc-doc/11-Risiken/11-03-Spielstaerke.md)
+#### S11-02 Risk assessment and prioritization are missing
+**Severity:** 🟡 Recommendation
+**File:** [11-01-Frontend.md](arc-doc/11-Risks-and-Technical-Debt/11-01-Frontend.md), [11-02-Effort.md](arc-doc/11-Risks-and-Technical-Debt/11-02-Effort.md), [11-03-Playing-Strength.md](arc-doc/11-Risks-and-Technical-Debt/11-03-Playing-Strength.md)
 
-**Befund:** Alle drei Risiken sind unbewertet. Verantwortliche, Maßnahmenstatus und Prüftermine fehlen.
+**Finding:** None of the three risks is assessed. Owners, mitigation status, and review dates are missing.
 
-**Änderungsvorschlag:**
-> Eintrittswahrscheinlichkeit und Auswirkung je Risiko als niedrig, mittel oder hoch bewerten, daraus eine Priorität ableiten und je Eintrag Verantwortliche, Maßnahmenstatus, Prüftermin und Restrisiko dokumentieren.
+**Suggested change:**
+> Assess the likelihood and impact of each risk as low, medium, or high; derive a priority; and document an owner, mitigation status, review date, and residual risk for each entry.
 
-#### S11-03 Zurückgestellte Regeln nicht als technische Schuld geführt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [11-02-Aufwand.md](arc-doc/11-Risiken/11-02-Aufwand.md)
+#### S11-03 Deferred rules are not recorded as technical debt
+**Severity:** 🟡 Recommendation
+**File:** [11-02-Effort.md](arc-doc/11-Risks-and-Technical-Debt/11-02-Effort.md)
 
-**Befund:** 50-Züge-Regel und Stellungswiederholung sind zurückgestellt, ohne spätere Bearbeitung festzulegen. Das steht in Spannung zu „Vollständige Implementierung der FIDE-Schachregeln“ (1.1).
+**Finding:** The fifty-move rule and threefold repetition are deferred without a plan for later implementation. This conflicts with “Complete implementation of the FIDE chess rules” (1.1).
 
-**Änderungsvorschlag:**
-> Technische Schuld: 50-Züge-Regel und Stellungswiederholung sind vorläufig nicht implementiert (betrifft Remiserkennung, nicht die Legalität einzelner Züge). Nachimplementierung als eigener Arbeitspunkt; Verantwortlichkeit, Zieltermin oder eine akzeptierte Scope-Ausnahme festlegen.
+**Suggested change:**
+> Technical debt: The fifty-move rule and threefold repetition are not implemented for now (this affects draw detection, not the legality of individual moves). Track implementation as a separate work item; define an owner, target date, or accepted scope exception.
 
-#### S11-04 Maßnahmen ohne überprüfbaren Abschluss
-**Schwere:** 🟡 Empfehlung
-**Datei:** [11-01-Frontend.md](arc-doc/11-Risiken/11-01-Frontend.md), [11-03-Spielstaerke.md](arc-doc/11-Risiken/11-03-Spielstaerke.md)
+#### S11-04 Measures have no verifiable completion criteria
+**Severity:** 🟡 Recommendation
+**File:** [11-01-Frontend.md](arc-doc/11-Risks-and-Technical-Debt/11-01-Frontend.md), [11-03-Playing-Strength.md](arc-doc/11-Risks-and-Technical-Debt/11-03-Playing-Strength.md)
 
-**Befund:** Der Proof of Concept hat keine Abnahmekriterien, bei den Schachaufgaben-Tests fehlt eine Reaktion auf unzureichende Ergebnisse.
+**Finding:** The proof of concept has no acceptance criteria, and the chess-puzzle tests specify no response to insufficient results.
 
-**Änderungsvorschlag:**
-> Der Frontend-Proof-of-Concept ist abgeschlossen, wenn Einbindung und Test gemäß K01 gelingen und eine Partie samt Beendigung funktioniert. Für 11.3 werden F02–F04 sowie E01–E02 automatisiert geprüft; bei Nichterfüllung werden Suchstrategie bzw. Bewertung angepasst.
+**Suggested change:**
+> The frontend proof of concept is complete when integration and testing meet K01 and a game can be played through to termination. For 11.3, automate checks for F02–F04 and E01–E02; if they fail, adjust the search strategy or evaluation.
 
-#### S11-05 Breite der Risikoermittlung nicht nachvollziehbar
-**Schwere:** 🟡 Empfehlung
-**Datei:** [11-02-Aufwand.md](arc-doc/11-Risiken/11-02-Aufwand.md)
+#### S11-05 Scope of risk identification is not traceable
+**Severity:** 🟡 Recommendation
+**File:** [11-02-Effort.md](arc-doc/11-Risks-and-Technical-Debt/11-02-Effort.md)
 
-**Befund:** Eine systematische Risikoermittlung mit Stakeholdern ist nicht dokumentiert. Die XBoard-Teilimplementierung aus 5.2 ist nicht als Schuld oder akzeptierte Scope-Grenze bewertet.
+**Finding:** Systematic risk identification involving stakeholders is not documented. The partial XBoard implementation in 5.2 is not assessed as technical debt or an accepted scope boundary.
 
-### Sektion 12: Glossar
+### Section 12: Glossary
 
-#### S12-01 Zeitliche Bedingung für en passant fehlt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [12-02-Begriffe.md](arc-doc/12-Glossar/12-02-Begriffe.md)
+#### S12-01 Time condition for en passant is missing
+**Severity:** 🟡 Recommendation
+**File:** [12-02-Terms.md](arc-doc/12-Glossary/12-02-Terms.md)
 
-**Änderungsvorschlag:**
-> En passant ist ein besonderer Bauernschlag unmittelbar nach einem gegnerischen Bauerndoppelschritt aus der Grundstellung. Ein benachbarter eigener Bauer darf den gegnerischen Bauern so schlagen, als wäre dieser nur ein Feld vorgerückt.
+**Suggested change:**
+> En passant is a special pawn capture immediately after an opposing pawn advances two squares from its starting position. An adjacent pawn may capture it as if it had advanced only one square.
 
-#### S12-02 Endspiel verwechselt Figurenanzahl mit Figurenarten
-**Schwere:** 🟡 Empfehlung
-**Datei:** [12-02-Begriffe.md](arc-doc/12-Glossar/12-02-Begriffe.md)
+#### S12-02 Endgame definition confuses piece count with piece types
+**Severity:** 🟡 Recommendation
+**File:** [12-02-Terms.md](arc-doc/12-Glossary/12-02-Terms.md)
 
-**Änderungsvorschlag:**
-> Endspiel bezeichnet die späte Phase einer Schachpartie mit typischerweise deutlich reduziertem Material.
+**Suggested change:**
+> An endgame is the late phase of a chess game, typically with significantly reduced material.
 
-#### S12-03 Minimax suggeriert uneingeschränkte Optimalität
-**Schwere:** 🟡 Empfehlung
-**Datei:** [12-02-Begriffe.md](arc-doc/12-Glossar/12-02-Begriffe.md)
+#### S12-03 Minimax implies unrestricted optimality
+**Severity:** 🟡 Recommendation
+**File:** [12-02-Terms.md](arc-doc/12-Glossary/12-02-Terms.md)
 
-**Änderungsvorschlag:**
-> Minimax bewertet einen Spielbaum unter der Annahme bestmöglicher gegnerischer Antworten. DokChess untersucht ihn bis zu einer festgelegten Suchtiefe und wählt den gemäß Bewertungsfunktion besten Zug; globale Optimalität ist nicht garantiert.
+**Suggested change:**
+> Minimax evaluates a game tree assuming the best possible opponent responses. DokChess searches to a fixed depth and selects the move rated best by its evaluation function; global optimality is not guaranteed.
 
-#### S12-04 Zwei Bedeutungen von Engine ungetrennt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [12-02-Begriffe.md](arc-doc/12-Glossar/12-02-Begriffe.md)
+#### S12-04 Two meanings of Engine are not distinguished
+**Severity:** 🟡 Recommendation
+**File:** [12-02-Terms.md](arc-doc/12-Glossary/12-02-Terms.md)
 
-**Befund:** 1.1 bezeichnet das Gesamtsystem als Schach-Engine, 5.4 einen internen Baustein.
+**Finding:** Section 1.1 calls the whole system a chess engine, while 5.4 uses the term for an internal building block.
 
-**Änderungsvorschlag:**
-> Schach-Engine bezeichnet die Software zur Berechnung von Schachzügen, hier DokChess insgesamt. „Subsystem Engine“ bezeichnet den internen Baustein aus Abschnitt 5.4.
+**Suggested change:**
+> Chess engine refers to software that calculates chess moves, here DokChess as a whole. “Engine subsystem” refers to the internal building block in section 5.4.
 
-#### S12-05 Zug und Stellung brauchen eindeutige Einordnung
-**Schwere:** 🟡 Empfehlung
-**Datei:** [12-02-Begriffe.md](arc-doc/12-Glossar/12-02-Begriffe.md)
+#### S12-05 Move and position need clear definitions
+**Severity:** 🟡 Recommendation
+**File:** [12-02-Terms.md](arc-doc/12-Glossary/12-02-Terms.md)
 
-**Befund:** „Halbzug“ verwendet „Zug“ für ein Zugpaar, die Klasse `Zug` ist eine einzelne Aktion. „Stellung“ fehlt als Eintrag.
+**Finding:** “Half-move” uses “move” for a pair of moves, while the `Zug` class represents a single action. “Position” is missing as a glossary entry.
 
-**Änderungsvorschlag:**
-> Halbzug: Einzelne Spieleraktion; die Klasse Zug repräsentiert einen Halbzug. Stellung: Figurenanordnung einschließlich Spieler am Zug, Rochaderechten und möglicher En-passant-Schlagoption (siehe Abschnitt 8.2).
+**Suggested change:**
+> Half-move: A single player's action; the `Zug` class represents a half-move. Position: Piece placement including the side to move, castling rights, and any en passant capture opportunity (see section 8.2).
 
-#### S12-06 Bitboard fehlt
-**Schwere:** 🟡 Empfehlung
-**Datei:** [12-02-Begriffe.md](arc-doc/12-Glossar/12-02-Begriffe.md)
+#### S12-06 Bitboard is missing
+**Severity:** 🟡 Recommendation
+**File:** [12-02-Terms.md](arc-doc/12-Glossary/12-02-Terms.md)
 
-**Befund:** W05 verwendet „Bitboard-Repräsentation“ ohne Glossareintrag.
+**Finding:** W05 uses “Bitboard representation” without a glossary entry.
 
-**Änderungsvorschlag:**
-> Bitboard: Darstellung einer Menge von Schachbrettfeldern durch 64 Bits, eines je Feld.
+**Suggested change:**
+> Bitboard: A representation of a set of chessboard squares using 64 bits, one per square.
 
-#### S12-07 Englische Bildbeschriftungen ohne Übersetzung
-**Schwere:** 🟡 Empfehlung
-**Datei:** [12-01-Einstieg.md](arc-doc/12-Glossar/12-01-Einstieg.md)
+#### S12-07 English image labels have not been translated
+**Severity:** 🟡 Recommendation
+**File:** [12-01-Introduction.md](arc-doc/12-Glossary/12-01-Introduction.md)
 
-**Befund:** Die Bilder verwenden englische Begriffe, entgegen der Sprachkonvention 2.3. Für die Bilder existieren keine Graphknoten.
+**Finding:** The images use English terms, contrary to language convention 2.3. The images have no graph nodes.
 
-**Änderungsvorschlag:**
-> Figuren: Pawn = Bauer, Bishop = Läufer, Knight = Springer, Rook = Turm, Queen = Dame, King = König. Brett: Square = Feld, Ranks = Reihen (1–8), Files = Linien (a–h).
+**Suggested change:**
+> Pieces: Pawn = pawn, Bishop = bishop, Knight = knight, Rook = rook, Queen = queen, King = king. Board: Square = square, Ranks = ranks (1–8), Files = files (a–h).
 
-## Sektionsübergreifende Konflikte
+## Cross-Section Conflicts
 
-| Konfliktdimension | Status | Befunde |
+| Conflict dimension | Status | Findings |
 |---|---|---|
-| Qualitätsstrang (S1 ↔ S4 ↔ S10) | 🟡 | E01/E02 überlappen, taktische Tests belegen die Spielstärkezusage nicht |
-| Strategie ↔ Entscheidungen (S4 ↔ S9) | 🟡 | DI/Zerlegung/Reactive Extensions und Polyglot-Wahl ohne ADR |
-| Constraint-Compliance (S2 ↔ S4/S8/S9) | 🟢 | Keine Verletzung. Nur Hinweis: Gradle/CheckStyle/GPLv3-Nachweise fehlen |
-| Kontext ↔ Bausteine (S3 ↔ S5) | 🟡 | Remisangebote, Endspiel-Status |
-| Sichten-Konsistenz (S5 ↔ S6 ↔ S7) | 🟢 | Keine Konflikte |
-| Konzepte ↔ Entscheidungen (S8 ↔ S9) | 🟡 | DI-Framework-Verzicht und Logging-Verzicht sind Entscheidungen, stehen aber nur in S8 |
-| Risiken ↔ Qualität (S11 ↔ S1/S10) | 🔴 | Validierungsrisiko fehlt, Änderbarkeit ohne Risiko, Maßnahme 11.3 deckt den Zielkonflikt nur teilweise ab |
+| Quality thread (S1 ↔ S4 ↔ S10) | 🟡 | E01/E02 overlap, and tactical tests do not substantiate the playing-strength promise |
+| Strategy ↔ Decisions (S4 ↔ S9) | 🟡 | DI/decomposition/Reactive Extensions and the Polyglot choice lack ADRs |
+| Constraint compliance (S2 ↔ S4/S8/S9) | 🟢 | No violation. Note only: evidence for Gradle/CheckStyle/GPLv3 is missing |
+| Context ↔ Building Blocks (S3 ↔ S5) | 🟡 | Draw offers, endgame status |
+| View consistency (S5 ↔ S6 ↔ S7) | 🟢 | No conflicts |
+| Concepts ↔ Decisions (S8 ↔ S9) | 🟡 | Omitting a DI framework and logging are decisions, but appear only in S8 |
+| Risks ↔ Quality (S11 ↔ S1/S10) | 🔴 | Validation risk is missing, modifiability has no risk assessment, and measure 11.3 only partly addresses the trade-off |
 
-### 1. Qualitätsstrang (S1 ↔ S4 ↔ S10)
+### 1. Quality Thread (S1 ↔ S4 ↔ S10)
 
-| Qualitätsziel (Rang) | Strategieansatz (S4) | Szenario (S10) | Status |
+| Quality goal (rank) | Strategy approach (S4) | Scenario (S10) | Status |
 |---|---|---|---|
-| Analysierbarkeit (1) | arc42-Überblick, Domänenmodell, deutsche Bezeichner, javadoc | W01, W02, W03, W05 | ✅ |
-| Änderbarkeit (2) | Java, Schnittstellen, unveränderliche Objekte, DI, Tests | W04, W05, P01 | ✅ |
-| Interoperabilität (3) | XBoard, portables Java | K01 | ✅ |
-| Spielstärke (4) | Eröffnungsbibliotheken, Minimax, taktische Tests | F02, F03, F04 | ⚠️ Partienstärke nicht abgesichert |
-| Effizienz (5) | Reactive Extensions, Alpha-Beta, effizientes Domänenmodell, Zeitvorgaben | E01, E02 | ⚠️ Überlappende Zeitgrenzen |
+| Analyzability (1) | arc42 overview, domain model, German identifiers, Javadoc | W01, W02, W03, W05 | ✅ |
+| Modifiability (2) | Java, interfaces, immutable objects, DI, tests | W04, W05, P01 | ✅ |
+| Interoperability (3) | XBoard, portable Java | K01 | ✅ |
+| Playing strength (4) | Opening books, Minimax, tactical tests | F02, F03, F04 | ⚠️ Full-game strength is not substantiated |
+| Efficiency (5) | Reactive Extensions, Alpha-Beta, efficient domain model, time limits | E01, E02 | ⚠️ Overlapping time limits |
 
-#### KQS-01 Unterschiedliche Zeitgrenzen für den ersten Antwortzug
-**Konflikttyp:** K5 – Uneindeutige Akzeptanzkriterien
-**Schwere:** 🟡 Warnung
-**Betroffene Dateien:**
-- [10-02-Qualitaetsszenarien.md](arc-doc/10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md) — E01: „innerhalb von fünf Sekunden“, E02: erster Antwortzug „innerhalb von maximal zehn Sekunden“.
-- [04-01-Einstieg.md](arc-doc/04-Loesungsstrategie/04-01-Einstieg.md) — „Integrationstests mit Zeitvorgaben“.
+#### KQS-01 Different time limits for the first response
+**Conflict type:** K5 – ambiguous acceptance criteria
+**Severity:** 🟡 Warning
+**Affected files:**
+- [10-02-Quality-Scenarios.md](arc-doc/10-Quality-Requirements/10-02-Quality-Scenarios.md) — E01: “within five seconds”; E02: the first response move “within a maximum of ten seconds.”
+- [04-01-Introduction.md](arc-doc/04-Solution-Strategy/04-01-Introduction.md) — “integration tests with time limits.”
 
-**Beschreibung:** Eine Antwort nach acht Sekunden erfüllt E02, verletzt aber E01. Eine Ausnahme für Initialisierung ist nicht definiert.
+**Description:** A response after eight seconds meets E02 but violates E01. No initialization exception is defined.
 
-**Lösungsvorschlag:**
-> Nach dem ersten Antwortzug gemäß E02 antwortet die Engine während einer Partie auf jeden gegnerischen Zug innerhalb von fünf Sekunden mit einem Zug.
+**Suggested resolution:**
+> After the first response under E02, the Engine responds to every opponent move during a game with a move within five seconds.
 
-#### KQS-02 Taktische Tests belegen das Spielstärkeniveau nicht
-**Konflikttyp:** K5 – Messbarkeits-Lücke
-**Schwere:** 🟡 Warnung
-**Betroffene Dateien:**
-- [01-02-Qualitaetsziele.md](arc-doc/01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md) — „schwache Gegner sicher zu schlagen und Gelegenheitsspieler zumindest zu fordern“.
-- [04-02-Aufbau.md](arc-doc/04-Loesungsstrategie/04-02-Aufbau.md) — akzeptable Spielstärke werde durch das Durchspielen der Szenarien gezeigt.
-- [10-02-Qualitaetsszenarien.md](arc-doc/10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md) — F02, F03, F04.
+#### KQS-02 Tactical tests do not substantiate playing strength
+**Conflict type:** K5 – measurability gap
+**Severity:** 🟡 Warning
+**Affected files:**
+- [01-02-Quality-Goals.md](arc-doc/01-Introduction-and-Goals/01-02-Quality-Goals.md) — “reliably beat weak opponents and at least challenge casual players.”
+- [04-02-Top-Level-Decomposition.md](arc-doc/04-Solution-Strategy/04-02-Top-Level-Decomposition.md) — claims that acceptable playing strength is demonstrated by running through the scenarios.
+- [10-02-Quality-Scenarios.md](arc-doc/10-Quality-Requirements/10-02-Quality-Scenarios.md) — F02, F03, F04.
 
-**Beschreibung:** Die Szenarien haben prüfbare taktische Ergebnisse, aber kein Kriterium für die Leistung über vollständige Partien.
+**Description:** The scenarios have testable tactical outcomes but no criterion for performance over full games.
 
-**Lösungsvorschlag:**
-> Die zugeordneten Qualitätsszenarien prüfen taktische Mindestfähigkeiten. Ob DokChess schwache Gegner zuverlässig schlägt und Gelegenheitsspieler fordert, ist dadurch noch nicht nachgewiesen.
+**Suggested resolution:**
+> The assigned quality scenarios test minimum tactical abilities. They do not yet demonstrate that DokChess reliably beats weak opponents and challenges casual players.
 
-Zusätzlich ein Partienszenario mit festgelegten Gegnern, Zeitbudget, Stichprobengröße und Erfolgsschwelle aufnehmen.
+Additionally, add a full-game scenario with defined opponents, time budget, sample size, and success threshold.
 
-### 2. Strategie ↔ Entscheidungen (S4 ↔ S9)
+### 2. Strategy ↔ Decisions (S4 ↔ S9)
 
-| Strategische Festlegung (S4) | Entscheidung (S9) | Status |
+| Strategic approach (S4) | Decision (S9) | Status |
 |---|---|---|
-| XBoard, Anbindung über stdin/stdout | ADR 09-01 (`realizes`) | ✅ |
-| Unveränderliche fachliche Objekte | ADR 09-02 (`realizes`) | ✅ für `Stellung` belegt |
-| Lesbarkeit vor Effizienz | ADR 09-02 (Verweis aus 4.2) | ✅ bewerteter Zielkonflikt |
-| Schnittstellen, Zerlegung, Dependency Injection | keine ADR | 🔲 |
-| Reactive Extensions | keine ADR | 🔲 |
-| Eröffnungsbibliotheken, Polyglot | keine ADR | 🔲 |
+| XBoard integration over stdin/stdout | ADR 09-01 (`realizes`) | ✅ |
+| Immutable domain objects | ADR 09-02 (`realizes`) | ✅ substantiated for `Stellung` |
+| Readability over efficiency | ADR 09-02 (referenced from 4.2) | ✅ assessed trade-off |
+| Interfaces, decomposition, Dependency Injection | no ADR | 🔲 |
+| Reactive Extensions | no ADR | 🔲 |
+| Opening books, Polyglot | no ADR | 🔲 |
 
-#### KSE-01 Zentrale Struktur- und Nebenläufigkeitsentscheidungen ohne ADR
-**Konflikttyp:** K4 – Strategie ohne Entscheidungsgrundlage
-**Schwere:** 🟡 Warnung
-**Betroffene Dateien:**
-- [04-02-Aufbau.md](arc-doc/04-Loesungsstrategie/04-02-Aufbau.md) — „Alle Teile sind durch Schnittstellen abstrahiert, die Implementierungen werden per Dependency Injection zusammengesteckt.“
-- [04-04-Anbindung.md](arc-doc/04-Loesungsstrategie/04-04-Anbindung.md) — Anbindung über „Reactive Extensions“.
+#### KSE-01 Core structural and concurrency decisions lack ADRs
+**Conflict type:** K4 – strategy without a decision record
+**Severity:** 🟡 Warning
+**Affected files:**
+- [04-02-Top-Level-Decomposition.md](arc-doc/04-Solution-Strategy/04-02-Top-Level-Decomposition.md) — “All parts are abstracted by interfaces, and implementations are assembled using Dependency Injection.”
+- [04-04-Integration.md](arc-doc/04-Solution-Strategy/04-04-Integration.md) — integration using “Reactive Extensions.”
 
-**Beschreibung:** `s04-sa-zerlegung`, `s04-sa-dependency-injection`, `s04-sa-schnittstellen-kernabstraktionen` und `s04-sa-reactive-extensions` haben keine eingehende `realizes`-Kante. Alternativen und Abwägung fehlen. Es ist eine Dokumentationslücke, keine fehlende Umsetzung.
+**Description:** `s04-sa-zerlegung`, `s04-sa-dependency-injection`, `s04-sa-schnittstellen-kernabstraktionen`, and `s04-sa-reactive-extensions` have no incoming `realizes` edge. Alternatives and trade-offs are missing. This is a documentation gap, not missing implementation.
 
-**Lösungsvorschlag:** Zwei ADRs ergänzen:
-> Die vier Hauptteile werden über Schnittstellen entkoppelt und per Dependency Injection zusammengesetzt, damit Implementierungen unabhängig austauschbar und testbar bleiben.
-> Die Engine-Anbindung verwendet Reactive Extensions, damit DokChess während der Zugermittlung ansprechbar bleibt.
+**Suggested resolution:** Add two ADRs:
+> Decouple the four main components through interfaces and assemble them using Dependency Injection so implementations remain independently replaceable and testable.
+> Use Reactive Extensions to integrate the Engine so DokChess remains responsive while calculating moves.
 
-#### KSE-02 Polyglot-Formatwahl ohne Entscheidungsabwägung
-**Konflikttyp:** K4 – Strategie ohne Entscheidungsgrundlage
-**Schwere:** 🟡 Warnung
-**Betroffene Dateien:**
-- [04-03-Spielstrategie.md](arc-doc/04-Loesungsstrategie/04-03-Spielstrategie.md) — „Für die Integration von Eröffnungsbibliotheken wurde das Dateiformat ‚Polyglot Opening Book‘ implementiert“.
+#### KSE-02 Polyglot format choice lacks a decision trade-off
+**Conflict type:** K4 – strategy without a decision record
+**Severity:** 🟡 Warning
+**Affected files:**
+- [04-03-Game-Strategy.md](arc-doc/04-Solution-Strategy/04-03-Game-Strategy.md) — “The ‘Polyglot Opening Book’ file format was implemented for integrating opening books.”
 
-**Beschreibung:** Die Auswahl des Formats ist nicht begründet, keine ADR behandelt sie.
+**Description:** The format selection is not justified, and no ADR addresses it.
 
-**Lösungsvorschlag:**
-> DokChess integriert Eröffnungsbibliotheken zunächst im Format Polyglot Opening Book. Die Formatanbindung bleibt hinter einem austauschbaren Adapter gekapselt.
+**Suggested resolution:**
+> DokChess initially integrates opening books in the Polyglot Opening Book format. Encapsulate the format integration behind a replaceable adapter.
 
-### 3. Constraint-Compliance (S2 ↔ S4/S8/S9)
+### 3. Constraint Compliance (S2 ↔ S4/S8/S9)
 
-Geprüft: 15 Constraints, 16 `constrains`-Kanten (3 explizit, 13 inferiert). Keine belegte Verletzung.
+Checked: 15 constraints, 16 `constrains` edges (3 explicit, 13 inferred). No substantiated violation.
 
-#### KRC-01 Prozess-, Build- und Konventionsvorgaben nicht durchgängig nachverfolgbar
-**Konflikttyp:** K2/K3 – ungeprüfte Randbedingungen, keine belegte Verletzung
-**Schwere:** 🟢 Hinweis
-**Betroffene Dateien:**
-- [02-02-Organisatorisch.md](arc-doc/02-Randbedingungen/02-02-Organisatorisch.md) — „allein mit Gradle, also ohne IDE baubar“; GPLv3.
-- [02-03-Konventionen.md](arc-doc/02-Randbedingungen/02-03-Konventionen.md) — CheckStyle.
-- [08-07-Testbarkeit.md](arc-doc/08-Konzepte/08-07-Testbarkeit.md) — keine Gradle-/CheckStyle-Ausführung oder Lizenzprüfung.
+#### KRC-01 Process, build, and convention requirements are not consistently traceable
+**Conflict type:** K2/K3 – unchecked constraints, no substantiated violation
+**Severity:** 🟢 Note
+**Affected files:**
+- [02-02-Organizational-Constraints.md](arc-doc/02-Constraints/02-02-Organizational-Constraints.md) — “buildable using Gradle alone, without an IDE”; GPLv3.
+- [02-03-Conventions.md](arc-doc/02-Constraints/02-03-Conventions.md) — CheckStyle.
+- [08-07-Testability.md](arc-doc/08-Cross-cutting-Concepts/08-07-Testability.md) — no Gradle/CheckStyle execution or license review.
 
-**Beschreibung:** Sieben Constraints haben keine ausgehende `constrains`-Kante (Team, Zeitplan, Vorgehensmodell, Entwicklungswerkzeuge, Versionsverwaltung, Open Source, Kodierrichtlinien).
+**Description:** Seven constraints have no outgoing `constrains` edge (team, schedule, process model, development tools, version control, open source, coding conventions).
 
-**Lösungsvorschlag:**
-> Für jede veröffentlichte Version werden der IDE-unabhängige Gradle-Build, die Unit- und Integrationstests sowie die CheckStyle-Prüfung dokumentiert. Der Veröffentlichungsnachweis benennt die unter GPLv3 bereitgestellten Quelltexte und die Lizenzbedingungen eingebundener Abhängigkeiten.
+**Suggested resolution:**
+> For each release, document the IDE-independent Gradle build, unit and integration tests, and CheckStyle check. The release evidence identifies the source code provided under GPLv3 and the license terms of integrated dependencies.
 
-### 4. Kontext ↔ Bausteine (S3 ↔ S5)
+### 4. Context ↔ Building Blocks (S3 ↔ S5)
 
-| Externer Partner | Kontext (S3) | Bausteinsicht (S5) | Status |
+| External partner | Context (S3) | Building-block view (S5) | Status |
 |---|---|---|---|
-| Menschlicher Gegner | Züge und Remisangebote | XBoard-Protokoll, keine Remisangebote | 🟡 |
-| Computergegner | gleicher Austausch | XBoard-Protokoll (inferiert) | 🟡 |
-| XBoard Client | externes Frontend | Standard-Ein-/Ausgabe → XBoard | ✅ |
-| Eröffnungen / Polyglot | optional, nur lesend | Subsystem Eröffnung, PolyglotOpeningBook | ✅ |
-| Endspiele | S3.1 optional, S3.2 nicht implementiert | keine Anbindung | 🟡 |
+| Human opponent | Moves and draw offers | XBoard Protocol, no draw offers | 🟡 |
+| Computer opponent | Same exchange | XBoard Protocol (inferred) | 🟡 |
+| XBoard client | External frontend | Standard input/output → XBoard | ✅ |
+| Openings / Polyglot | Optional, read-only | Opening subsystem, PolyglotOpeningBook | ✅ |
+| Endgames | Optional in S3.1, not implemented in S3.2 | No integration | 🟡 |
 
-#### KKB-01 Remisangebote im Kontext vorgesehen, im Baustein ausgeschlossen
-**Konflikttyp:** K1 – Kontextschnittstelle nur teilweise abgedeckt
-**Schwere:** 🟡 Warnung
-**Betroffene Dateien:**
-- [03-01-Fachlicher-Kontext.md](arc-doc/03-Kontextabgrenzung/03-01-Fachlicher-Kontext.md) — „beispielsweise über ihre Züge, oder über Remisangebote“.
-- [05-02-XBoard-Protokoll.md](arc-doc/05-Bausteinsicht/05-02-XBoard-Protokoll.md) — „Remis-Angebote und Aufgabe der anderen Seite“ nicht unterstützt, zugleich „reicht aber für die an DokChess gestellten Anforderungen aus“.
+#### KKB-01 Draw offers are included in the context but excluded from the building block
+**Conflict type:** K1 – context interface is only partly covered
+**Severity:** 🟡 Warning
+**Affected files:**
+- [03-01-Business-Context.md](arc-doc/03-Context-and-Scope/03-01-Business-Context.md) — “for example, through their moves or through draw offers.”
+- [05-02-XBoard-Protocol.md](arc-doc/05-Building-Block-View/05-02-XBoard-Protocol.md) — “draw offers and resignation by the other side” are unsupported, while the text also claims the implementation “is sufficient for DokChess’s requirements.”
 
-**Lösungsvorschlag:**
-> Der aktuell unterstützte Informationsaustausch umfasst Spielzüge. Remisangebote werden von der XBoard-Anbindung derzeit nicht unterstützt. Diese Einschränkung gilt für menschliche Gegner und Computergegner.
+**Suggested resolution:**
+> The currently supported information exchange includes game moves. Draw offers are not supported by the current XBoard integration. This limitation applies to both human and computer opponents.
 
-#### KKB-02 Endspielpartner ohne Kennzeichnung als Erweiterungsoption
-**Konflikttyp:** K1 – Kontextschnittstelle ohne Zuordnung in der Bausteinsicht
-**Schwere:** 🟡 Warnung
-**Betroffene Dateien:**
-- [03-01-Fachlicher-Kontext.md](arc-doc/03-Kontextabgrenzung/03-01-Fachlicher-Kontext.md) — „Endspiele (Fremdsystem)“.
-- [05-01-Ebene-1.md](arc-doc/05-Bausteinsicht/05-01-Ebene-1.md) — keine Schnittstelle.
+#### KKB-02 Endgame partner is not labeled as an extension option
+**Conflict type:** K1 – context interface has no building-block mapping
+**Severity:** 🟡 Warning
+**Affected files:**
+- [03-01-Business-Context.md](arc-doc/03-Context-and-Scope/03-01-Business-Context.md) — “Endgames (external system).”
+- [05-01-Level-1.md](arc-doc/05-Building-Block-View/05-01-Level-1.md) — no interface.
 
-**Beschreibung:** [3.2](arc-doc/03-Kontextabgrenzung/03-02-Technischer-Kontext.md) erklärt den Implementierungsverzicht, in 3.1 und im Diagramm fehlt die Trennung zwischen aktuellem Umfang und Erweiterungsoption.
+**Description:** [3.2](arc-doc/03-Context-and-Scope/03-02-Technical-Context.md) explains that implementation was omitted, but 3.1 and the diagram do not distinguish current scope from a possible extension.
 
-**Lösungsvorschlag:**
-> Endspielbibliotheken sind eine mögliche Erweiterung, keine aktuell verfügbare optionale Anbindung. In der Bausteinsicht ist hierfür keine Schnittstelle vorgesehen; siehe Abschnitt 3.2 „Zu Endspielen“.
+**Suggested resolution:**
+> Endgame books are a possible extension, not an optional integration that is currently available. No interface for them is provided in the building-block view; see section 3.2, “On Endgames.”
 
-### 5. Sichten-Konsistenz (S5 ↔ S6 ↔ S7)
+### 5. View Consistency (S5 ↔ S6 ↔ S7)
 
-| Baustein | S5 | S6 | S7 | Status |
+| Building block | S5 | S6 | S7 | Status |
 |---|---|---|---|---|
-| DokChess | Whitebox 5.1 | Subsysteme beteiligt | DokChess.jar (E) | ✅ |
-| XBoard-Protokoll | 5.2 | Zugermittlung (E) | DokChess.jar (E) | ✅ |
-| Spielregeln | 5.3 | Zugermittlung (E) | DokChess.jar (E) | ✅ |
-| Engine | 5.4 | Zugermittlung (E) | DokChess.jar (E) | ✅ |
-| Eröffnung | 5.5 | Zugermittlung (E) | DokChess.jar (E), Nutzung optional | ✅ |
-| Zugsuche | 5.7 | innerhalb der Engine (I) | DokChess.jar (I) | ✅ plausibel |
-| Stellungsbewertung | 5.8 | innerhalb der Engine (I) | DokChess.jar (I) | ✅ plausibel |
+| DokChess | White-box 5.1 | Subsystems involved | DokChess.jar (E) | ✅ |
+| XBoard Protocol | 5.2 | Move calculation (E) | DokChess.jar (E) | ✅ |
+| Chess Rules | 5.3 | Move calculation (E) | DokChess.jar (E) | ✅ |
+| Engine | 5.4 | Move calculation (E) | DokChess.jar (E) | ✅ |
+| Opening | 5.5 | Move calculation (E) | DokChess.jar (E), optional use | ✅ |
+| Move Search | 5.7 | within Engine (I) | DokChess.jar (I) | ✅ plausible |
+| Position Evaluation | 5.8 | within Engine (I) | DokChess.jar (I) | ✅ plausible |
 
-Keine belastbaren Konflikte nach K1–K6. Arena, JRE und Startskript sind externe Software bzw. Infrastruktur. S7 zeigt bewusst eine Konfiguration ohne Eröffnungsbibliothek. `ziehen` ändert den Engine-Zustand, `ermittleDeinenZug` führt keine Züge aus; das ist kein Widerspruch.
+No substantiated conflicts under K1–K6. Arena, JRE, and the startup script are external software or infrastructure. S7 intentionally shows a configuration without an opening book. `ziehen` changes the Engine state, while `ermittleDeinenZug` does not execute moves; this is not a contradiction.
 
-### 6. Konzepte ↔ Entscheidungen (S8 ↔ S9)
+### 6. Concepts ↔ Decisions (S8 ↔ S9)
 
-| Element | Zuordnung | Bezug |
+| Element | Mapping | Reference |
 |---|---|---|
-| 8.1 Abhängigkeiten | teilweise: Framework-Verzicht ist Entscheidung | KKE-01 |
-| 8.2 Domänenmodell | ja | `based_on` → ADR 09-02 |
-| 8.3 Benutzungsoberfläche | ja | `based_on` → ADR 09-01 |
-| 8.4 / 8.5 / 8.7 | ja | keine ADR zwingend |
-| 8.6 Logging | teilweise: begründeter Verzicht ist Entscheidung | KKE-02 |
+| 8.1 Dependencies | Partly: omitting a framework is a decision | KKE-01 |
+| 8.2 Domain model | Yes | `based_on` → ADR 09-02 |
+| 8.3 User interface | Yes | `based_on` → ADR 09-01 |
+| 8.4 / 8.5 / 8.7 | Yes | No ADR required |
+| 8.6 Logging | Partly: deliberate omission is a decision | KKE-02 |
 
-#### KKE-01 Framework-Verzicht nur im Abhängigkeitskonzept dokumentiert
-**Konflikttyp:** K2/K4
-**Schwere:** 🟡 Warnung
-**Betroffene Dateien:**
-- [08-01-Abhaengigkeiten.md](arc-doc/08-Konzepte/08-01-Abhaengigkeiten.md) — „DokChess verzichtet auf die Verwendung eines speziellen DI Frameworks.“
+#### KKE-01 Framework omission is documented only in the dependencies concept
+**Conflict type:** K2/K4
+**Severity:** 🟡 Warning
+**Affected files:**
+- [08-01-Dependencies.md](arc-doc/08-Cross-cutting-Concepts/08-01-Dependencies.md) — “DokChess does not use a dedicated DI framework.”
 
-**Beschreibung:** Setter-Injection gehört nach S8. Der bewusste Verzicht auf ein DI-Framework und auf annotationsgetriebene Konfiguration ist eine systemweite Entscheidung (Alternativen Spring/CDI genannt), die in S9 fehlt.
+**Description:** Setter injection belongs in S8. Deliberately omitting a DI framework and annotation-driven configuration is a system-wide decision (Spring/CDI are named as alternatives) that is missing from S9.
 
-**Lösungsvorschlag:** ADR in S9 mit dem Kern:
-> DokChess bindet kein DI-Framework verbindlich ein und verwendet keine annotationsgetriebene Konfiguration. Die Standardverdrahtung erfolgt in Glue-Code und Unit-Tests. Die Wahl eines DI-Frameworks bleibt für Erweiterungen offen; die Standardverdrahtung muss manuell gepflegt werden.
+**Suggested resolution:** Add an ADR to S9 with the following core:
+> DokChess does not mandate a DI framework and does not use annotation-driven configuration. Default wiring is performed in glue code and unit tests. Extensions may choose a DI framework; default wiring must be maintained manually.
 
-#### KKE-02 Verzicht auf internes Logging und Tracing verbleibt in S8
-**Konflikttyp:** K2/K4
-**Schwere:** 🟡 Warnung
-**Betroffene Dateien:**
-- [08-06-Logging.md](arc-doc/08-Konzepte/08-06-Logging.md) — „Aufgrund ihrer Verfügbarkeit wurde auf die Implementierung eines Kommunikationsprotokoll-Tracings innerhalb von DokChess verzichtet.“
-- [09-01-Anbindung.md](arc-doc/09-Entscheidungen/09-01-Anbindung.md) — nennt Debugging-Unterstützung durch Arena, entscheidet aber nicht über den Verzicht.
+#### KKE-02 Omission of internal logging and tracing remains in S8
+**Conflict type:** K2/K4
+**Severity:** 🟡 Warning
+**Affected files:**
+- [08-06-Logging.md](arc-doc/08-Cross-cutting-Concepts/08-06-Logging.md) — “Because of its availability, implementation of communication protocol tracing within DokChess was omitted.”
+- [09-01-Integration.md](arc-doc/09-Architecture-Decisions/09-01-Integration.md) — mentions debugging support through Arena but does not decide on omitting logging.
 
-**Lösungsvorschlag:** ADR in S9 mit dem Kern:
-> DokChess verzichtet auf feinkörniges internes Logging, eine integrierte Logging-Bibliothek und eigenes XBoard-Kommunikationstracing. Zur Diagnose dienen Unit-Tests und die Protokollierung des vorgeschalteten Clients. Interne Abläufe sind nicht über eigene Laufzeitlogs nachvollziehbar, Kommunikationstraces hängen vom Client ab.
+**Suggested resolution:** Add an ADR to S9 with the following core:
+> DokChess omits fine-grained internal logging, an integrated logging library, and its own XBoard communication tracing. Unit tests and logging by the preceding client are used for diagnostics. Internal operations cannot be traced through DokChess runtime logs, and communication traces depend on the client.
 
-### 7. Risiken ↔ Qualität (S11 ↔ S1/S10)
+### 7. Risks ↔ Quality (S11 ↔ S1/S10)
 
-| Qualitätsziel (Rang) | Bedrohende Risiken | Maßnahmen | Status |
+| Quality goal (rank) | Threatening risks | Measures | Status |
 |---|---|---|---|
-| Analysierbarkeit (1) | 11.1, 11.3 | Proof of Concept; Schachaufgaben-Tests sichern Verständlichkeit nicht | ⚠️ |
-| Änderbarkeit (2) | keine | keine | ⚠️ Verdachtsfall |
-| Interoperabilität (3) | 11.1 | Proof of Concept | ✅ |
-| Spielstärke (4) | 11.2, 11.3 | Umfangsreduktion, Schachaufgaben-Tests | ✅ |
-| Effizienz (5) | 11.3 | Zeitprüfungen außerhalb S11, nicht zugeordnet | ⚠️ |
+| Analyzability (1) | 11.1, 11.3 | Proof of Concept; chess-puzzle tests do not verify understandability | ⚠️ |
+| Modifiability (2) | none | none | ⚠️ Suspected gap |
+| Interoperability (3) | 11.1 | Proof of Concept | ✅ |
+| Playing strength (4) | 11.2, 11.3 | Scope reduction, chess-puzzle tests | ✅ |
+| Efficiency (5) | 11.3 | Timing checks outside S11, not mapped | ⚠️ |
 
-#### KRQ-01 Bekannte Validierungsrisiken fehlen im Risikokatalog
-**Konflikttyp:** K4
-**Schwere:** 🔴 Kritisch
-**Betroffene Dateien:**
-- [10-02-Qualitaetsszenarien.md](arc-doc/10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md) — F01 (regelkonformer Zug), Z02 (unzulässige Startstellung erkennen, Spiel beenden).
-- [08-04-Validierung.md](arc-doc/08-Konzepte/08-04-Validierung.md) — keine semantische Stellungsprüfung, „Im Extremfall antwortet die Engine mit einem ungültigen Zug.“
-- [08-05-Fehlerbehandlung.md](arc-doc/08-Konzepte/08-05-Fehlerbehandlung.md) — „DokChess arbeitet dann ‚normal‘ weiter“.
-- [11-01-Frontend.md](arc-doc/11-Risiken/11-01-Frontend.md), [11-02-Aufwand.md](arc-doc/11-Risiken/11-02-Aufwand.md), [11-03-Spielstaerke.md](arc-doc/11-Risiken/11-03-Spielstaerke.md) — kein Validierungsrisiko.
+#### KRQ-01 Known validation risks are missing from the risk register
+**Conflict type:** K4
+**Severity:** 🔴 Critical
+**Affected files:**
+- [10-02-Quality-Scenarios.md](arc-doc/10-Quality-Requirements/10-02-Quality-Scenarios.md) — F01 (legal move), Z02 (detect an illegal starting position and end the game).
+- [08-04-Validation.md](arc-doc/08-Cross-cutting-Concepts/08-04-Validation.md) — no semantic position check; “In the worst case, the Engine responds with an illegal move.”
+- [08-05-Error-Handling.md](arc-doc/08-Cross-cutting-Concepts/08-05-Error-Handling.md) — “DokChess then continues to operate ‘normally.’”
+- [11-01-Frontend.md](arc-doc/11-Risks-and-Technical-Debt/11-01-Frontend.md), [11-02-Effort.md](arc-doc/11-Risks-and-Technical-Debt/11-02-Effort.md), [11-03-Playing-Strength.md](arc-doc/11-Risks-and-Technical-Debt/11-03-Playing-Strength.md) — no validation risk.
 
-**Beschreibung:** Diese bekannten Gefährdungen von F01 und Z02 fehlen in S11. Schachaufgaben-Tests schließen sie nicht nachweislich.
+**Description:** These known threats to F01 and Z02 are missing from S11. Chess-puzzle tests do not demonstrably address them.
 
-**Lösungsvorschlag:**
-> Risiko „Unzulässige Eingaben und Bibliothekszüge“ ergänzen: gefährdet F01 und Z02. Maßnahmen: Startstellungen vor der Zugermittlung semantisch validieren und bei Unzulässigkeit das Spiel beenden; Bibliothekszüge vor Ausgabe auf Regelkonformität prüfen; negative Integrationstests für beide Fälle. 8.4 und 8.5 entsprechend anpassen.
+**Suggested resolution:**
+> Add the risk “Illegal input and book moves,” which threatens F01 and Z02. Measures: semantically validate starting positions before move calculation and end the game if invalid; check book moves for legality before output; add negative integration tests for both cases. Update 8.4 and 8.5 accordingly.
 
-#### KRQ-02 Änderbarkeit ohne eigene Risikobetrachtung
-**Konflikttyp:** K1
-**Schwere:** 🟡 Warnung
-**Betroffene Dateien:**
-- [01-02-Qualitaetsziele.md](arc-doc/01-Einfuehrung-und-Ziele/01-02-Qualitaetsziele.md) — Änderbarkeit, Rang 2.
-- [10-02-Qualitaetsszenarien.md](arc-doc/10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md) — W04, W05, P01.
-- [09-02-Stellungsobjekte.md](arc-doc/09-Entscheidungen/09-02-Stellungsobjekte.md) — Schnittstellenänderungen betreffen das Gesamtsystem.
+#### KRQ-02 Modifiability has no dedicated risk assessment
+**Conflict type:** K1
+**Severity:** 🟡 Warning
+**Affected files:**
+- [01-02-Quality-Goals.md](arc-doc/01-Introduction-and-Goals/01-02-Quality-Goals.md) — modifiability, rank 2.
+- [10-02-Quality-Scenarios.md](arc-doc/10-Quality-Requirements/10-02-Quality-Scenarios.md) — W04, W05, P01.
+- [09-02-Position-Objects.md](arc-doc/09-Architecture-Decisions/09-02-Position-Objects.md) — interface changes affect the entire system.
 
-**Beschreibung:** Keine eingehende `threatens`-Kante. Die breit wirkende Stellungsschnittstelle macht W05 zum plausiblen Restrisiko (Verdachtsfall, kein Nachweis).
+**Description:** There is no incoming `threatens` edge. The widely used position interface makes W05 a plausible residual risk (suspected, not proven).
 
-**Lösungsvorschlag:**
-> Risiko „Austauschbarkeit zentraler Komponenten nicht nachgewiesen“ ergänzen (gefährdet W04, W05, P01). Maßnahmen: exemplarische Austauschversuche mit dokumentiertem Aufwand; Einhaltung der Szenariogrenzen als Abnahmekriterium.
+**Suggested resolution:**
+> Add the risk “Replaceability of core components not demonstrated” (threatens W04, W05, P01). Measures: conduct example replacement exercises and record effort; use compliance with scenario limits as an acceptance criterion.
 
-#### KRQ-03 Risikominderung deckt den Zielkonflikt nur teilweise ab
-**Konflikttyp:** K2
-**Schwere:** 🟡 Warnung
-**Betroffene Dateien:**
-- [11-03-Spielstaerke.md](arc-doc/11-Risiken/11-03-Spielstaerke.md) — gefährdet Spielstärke, Zugänglichkeit und Effizienz, Maßnahme präzisiert vor allem Spielstärke.
-- [10-02-Qualitaetsszenarien.md](arc-doc/10-Qualitaetsanforderungen/10-02-Qualitaetsszenarien.md) — W01, E01, E02.
+#### KRQ-03 Risk mitigation only partly addresses the trade-off
+**Conflict type:** K2
+**Severity:** 🟡 Warning
+**Affected files:**
+- [11-03-Playing-Strength.md](arc-doc/11-Risks-and-Technical-Debt/11-03-Playing-Strength.md) — threatens playing strength, accessibility, and efficiency, but the mitigation primarily addresses playing strength.
+- [10-02-Quality-Scenarios.md](arc-doc/10-Quality-Requirements/10-02-Quality-Scenarios.md) — W01, E01, E02.
 
-**Lösungsvorschlag:**
-> Risikominderung 11.3 ergänzen: Schachaufgaben-Tests sichern F02–F04, die Zeitprüfungen aus 8.7 sichern E01/E02 auf definierter Referenzhardware. Änderungen zur Steigerung der Spielstärke werden anhand W01 auf Verständlichkeit geprüft; verbleibende Zielkonflikte werden dokumentiert.
+**Suggested resolution:**
+> Extend risk mitigation 11.3: chess-puzzle tests verify F02–F04, and the timing tests in 8.7 verify E01/E02 on defined reference hardware. Check changes intended to improve playing strength for understandability using W01; document any remaining trade-offs.
 
-K3 (Maßnahmenwiderspruch) nicht belegt. K5 nicht bewertbar, da alle Risiken `priority=nicht angegeben` tragen.
+K3 (contradictory measures) is not substantiated. K5 cannot be assessed because all risks have `priority=not specified`.
 
-## Konfliktkarte
+## Conflict Map
 
-| Sektion | Involviert in Konflikten |
+| Section | Involved in conflicts |
 |---|---|
-| S9 — Entscheidungen | 5 |
-| S10 — Qualitätsanforderungen | 5 |
-| S4 — Lösungsstrategie | 4 |
-| S8 — Konzepte | 4 |
-| S11 — Risiken | 3 |
-| S1 — Einführung/Ziele | 2 |
-| S3 — Kontextabgrenzung | 2 |
-| S5 — Bausteinsicht | 2 |
-| S2 — Randbedingungen | 1 |
+| S9 — Architecture Decisions | 5 |
+| S10 — Quality Requirements | 5 |
+| S4 — Solution Strategy | 4 |
+| S8 — Concepts | 4 |
+| S11 — Risks | 3 |
+| S1 — Introduction and Goals | 2 |
+| S3 — Context and Scope | 2 |
+| S5 — Building-Block View | 2 |
+| S2 — Constraints | 1 |
 
-## Zusammenfassung
+## Summary
 
-| Kategorie | Anzahl |
+| Category | Count |
 |---|---|
-| 🔴 Kritische Befunde | 4 (S8-01, S10-01, S11-01, KRQ-01) |
-| 🟡 Warnungen / Empfehlungen | 50 |
-| 🟢 Hinweise | 4 |
+| 🔴 Critical findings | 4 (S8-01, S10-01, S11-01, KRQ-01) |
+| 🟡 Warnings / recommendations | 50 |
+| 🟢 Notes | 4 |
 
-Die Befunde S8-01, S11-01 und KRQ-01 haben dieselbe Ursache, nämlich die fehlende Stellungs- und Bibliotheksvalidierung gegenüber Z02/F01.
+Findings S8-01, S11-01, and KRQ-01 share the same root cause: missing validation of positions and book moves against Z02/F01.
 
-### Handlungsempfehlungen
-1. **Validierungslücke schließen:** Entscheiden, ob DokChess unzulässige Stellungen und Bibliothekszüge validiert. Danach 8.4/8.5 anpassen, Z02/F01 abgleichen und ein Risiko in Sektion 11 aufnehmen (S8-01, S11-01, KRQ-01).
-2. **Messbare Qualitätsszenarien:** Partienszenario für Spielstärke ergänzen, E01/E02 entflechten und Referenzhardware sowie Teststellungen festlegen (S10-01/02/05, S02-02, S8-03).
-3. **Risikobewertung:** Wahrscheinlichkeit, Auswirkung und Priorität ergänzen. Änderbarkeit als Risiko aufnehmen und 11.3 auf alle gefährdeten Ziele ausweiten (S11-02, KRQ-02/03).
-4. **Fehlende ADRs:** DI/Zerlegung, Reactive Extensions, Polyglot-Format, DI-Framework-Verzicht und Logging-Verzicht dokumentieren (KSE-01/02, KKE-01/02).
-5. **Remisangebote und Endspiele klarstellen:** Umfang in 3.1 und 5.2 abgleichen, Endspiele als Erweiterungsoption kennzeichnen (S03-01, S05-01, KKB-01/02).
-6. **Zielnamen und Datierungen bereinigen:** „Attraktive Spielstärke“ auf 1.2 angleichen und ADR-Datum bzw. Messbasis einordnen (S04-01, S09-01/02).
-7. **Laufzeitsicht ergänzen:** Abbruch-/Fehlerpfade und Ebene-2-Zusammenspiel aufnehmen (S06-01/02/03, S05-02).
-8. **Glossar und Stakeholder nachziehen** (S12-01 bis S12-07, S01-01/02).
+### Recommendations
+1. **Close the validation gap:** Decide whether DokChess validates illegal positions and book moves. Then update 8.4/8.5, reconcile Z02/F01, and add a risk to section 11 (S8-01, S11-01, KRQ-01).
+2. **Make quality scenarios measurable:** Add a playing-strength game scenario, disentangle E01/E02, and define reference hardware and test positions (S10-01/02/05, S02-02, S8-03).
+3. **Assess risks:** Add likelihood, impact, and priority. Record modifiability as a risk and extend 11.3 to all threatened goals (S11-02, KRQ-02/03).
+4. **Add missing ADRs:** Document DI/decomposition, Reactive Extensions, Polyglot format, omitting a DI framework, and omitting logging (KSE-01/02, KKE-01/02).
+5. **Clarify draw offers and endgames:** Align the scope in 3.1 and 5.2 and label endgames as an extension option (S03-01, S05-01, KKB-01/02).
+6. **Align goal names and dates:** Make “Attractive Playing Strength” consistent with 1.2 and clarify the ADR date and measurement basis (S04-01, S09-01/02).
+7. **Extend the runtime view:** Add cancellation and error paths and the level 2 collaboration (S06-01/02/03, S05-02).
+8. **Update the glossary and stakeholders** (S12-01 through S12-07, S01-01/02).

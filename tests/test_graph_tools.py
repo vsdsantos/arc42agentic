@@ -12,6 +12,8 @@ SKILL = ROOT / ".agents" / "skills" / "arc42-knowledge-graph"
 CHECK_REVIEW = ROOT / ".agents" / "skills" / "arc42-review-format" / "scripts" / "check_review.py"
 sys.path.insert(0, str(SKILL / "scripts"))
 import validate_graph as vg  # noqa: E402
+sys.path.insert(0, str(CHECK_REVIEW.parent))
+import check_review as review_checker  # noqa: E402
 
 DOC = ROOT / "arc-doc"
 RUNS = sorted((ROOT / ".arc42-graph_demo_results").glob("FullReviewRun*"))
@@ -195,6 +197,16 @@ class GraphValidation(unittest.TestCase):
 
 
 class ReviewChecker(unittest.TestCase):
+    def test_normalizes_legacy_paths_without_changing_english_paths(self):
+        english_path = "arc-doc/12-Glossary/12-02-Terms.md"
+        legacy_path = "arc-doc/12-Glossar/12-02-Begriffe.md"
+
+        self.assertEqual(review_checker.normalize_legacy_path(english_path), english_path)
+        self.assertEqual(
+            review_checker.normalize_legacy_path(legacy_path),
+            english_path,
+        )
+
     def test_graph_reviews_pass(self):
         reports = sorted(ROOT.glob("FullReviewResultGraph*.md"))
         if not reports or not DOC.is_dir():

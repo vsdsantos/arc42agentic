@@ -127,10 +127,7 @@ LEGACY_PATHS = {
 
 
 def normalize_legacy_path(path):
-    normalized = path
-    for old, new in LEGACY_PATHS.items():
-        normalized = normalized.replace(old, new)
-    return normalized
+    return "/".join(LEGACY_PATHS.get(part, part) for part in path.split("/"))
 
 
 def check(report_path, doc, gold, out):
