@@ -19,7 +19,7 @@ HEADING = re.compile(r"^#{3,5} \[?([A-Z]{1,3}\d{0,2}-\d{1,2})\]?\s*(.*)$")
 SEVERITY = re.compile(r"(?:Severity|Schwere):?\*{0,2}:?\s*(🔴|🟡|🟢)", re.I)
 SUMMARY_ROW = re.compile(r"^\|\s*(🔴|🟡|🟢)[^|]*\|(.*)\|\s*$")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
-QUOTE = re.compile(r"„([^“”]{12,300})[“”]")
+QUOTE = re.compile(r'(?:„([^“”]{12,300})[“”]|[“"]([^”"]{12,300})[”"])')
 SUGGESTION = re.compile(r"(proposed change|recommendation|suggestion|Änderungsvorschlag|Lösungsvorschlag|Vorschlag)", re.I)
 SEVERITY_ORDER = {"🔴": 0, "🟡": 1, "🟢": 2}
 SEVERITY_NAME = {"🔴": "Critical", "🟡": "Warning", "🟢": "Note"}
@@ -127,10 +127,7 @@ LEGACY_PATHS = {
 
 
 def normalize_legacy_path(path):
-    normalized = path
-    for old, new in LEGACY_PATHS.items():
-        normalized = normalized.replace(old, new)
-    return normalized
+    return "/".join(LEGACY_PATHS.get(part, part) for part in path.split("/"))
 
 
 def check(report_path, doc, gold, out):
@@ -192,7 +189,8 @@ def check(report_path, doc, gold, out):
     for line in lines:
         if line.startswith(">"):
             continue
-        for q in QUOTE.findall(line):
+        for match in QUOTE.finditer(line):
+            q = match.group(1) or match.group(2)
             for part in re.split(r"\[…\]|\.\.\.|…", q):
                 if len(part.strip()) < 10:
                     continue

@@ -51,7 +51,7 @@ The system automatically detects three arc42 documentation layouts using the [`a
 | Type | Detection rule | Typical example |
 |---|---|---|
 | **Multi-folder** | Subfolders with numbered names | `01-Introduction-and-Goals/`, `02-Constraints/` |
-| **Flat files** | Only `.md` files in the directory, numbered or containing keywords | `chap-01-Anforderungen.md`, `chap-02-Constraints.md` |
+| **Flat files** | Only `.md` files in the directory, numbered or containing keywords | `chap-01-Requirements.md`, `chap-02-Constraints.md` |
 | **Single file** | One (or a few) `.md` files containing all chapters as `##` headings | `architecture.md`, `biking2-architecture.md` |
 
 The orchestrator detects the layout, maps sections to files, and gives each section agent the corresponding file paths or (for a single-file layout) the extracted inline content. Section agents do not need to know the documentation layout; the skill handles it.
@@ -137,7 +137,7 @@ Review results for `arc-doc/` are available for both analysis modes and three mo
 | GPT 6.1 Sol | [FullReviewResultGraphGPT61Sol.md](FullReviewResultGraphGPT61Sol.md) | [FullReviewResultFilesGPT61Sol.md](FullReviewResultFilesGPT61Sol.md) |
 | Sonnet 5.5 | [FullReviewResultGraphSonnet55.md](FullReviewResultGraphSonnet55.md) | [FullReviewResultFilesSonnet55.md](FullReviewResultFilesSonnet55.md) |
 
-Results vary by model and mode. An evaluation of the reviews is in [BewertungReviewResults.md](BewertungReviewResults.md), and an evaluation of the corresponding graphs is in [Bewertunggraphen.md](Bewertunggraphen.md).
+Results vary by model and mode. An evaluation of the reviews is in [Review-Results-Evaluation.md](Review-Results-Evaluation.md), and an evaluation of the corresponding graphs is in [Graph-Evaluation.md](Graph-Evaluation.md).
 
 The agent identifies all sections under `arc-doc/`:
 
