@@ -1,0 +1,12 @@
+{
+  "name": "arc42agentic",
+  "version": "0.1.0",
+  "description": "arc42 review and writing agents and skills for Oh My Pi",
+  "license": "CC-BY-SA-4.0",
+  "private": true,
+  "files": [
+    "agents/",
+    "skills/"
+  ],
+  "omp": {}
+}
