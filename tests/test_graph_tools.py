@@ -207,6 +207,19 @@ class ReviewChecker(unittest.TestCase):
             english_path,
         )
 
+    def test_detects_unmatched_english_quotation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            doc = tmp / "doc.md"
+            doc.write_text("A source sentence appears here.\n", encoding="utf-8")
+            report = tmp / "r.md"
+            report.write_text(
+                "# Review\n\nThis quote is unmatched: “This English-only wording is nowhere in the source.”\n",
+                encoding="utf-8",
+            )
+            result = run(CHECK_REVIEW, report, "--doc", doc)
+            self.assertIn("Quote has no literal match", result.stdout)
+
     def test_graph_reviews_pass(self):
         reports = sorted(ROOT.glob("FullReviewResultGraph*.md"))
         if not reports or not DOC.is_dir():

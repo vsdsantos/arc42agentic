@@ -870,7 +870,7 @@ Reviewed: [12-01-Introduction.md](arc-doc/12-Glossary/12-01-Introduction.md), [1
 **Description:** S2 mandates German arc42 terminology; the ADRs use English headings, and 09-01 also contains English prose.
 
 **Suggested resolution:** Change `Context` → `Kontext`, `Decision` → `Entscheidung`, and `Consequences` → `Konsequenzen` in both ADRs; translate the English prose in 09-01, for example:
-> A key requirement is that DokChess work with existing chess frontends. The communication protocol used determines which frontends the engine is compatible with and how easily it can be adapted to future chess software.
+> Als zentrale Anforderung muss DokChess mit vorhandenen Schach-Frontends zusammenarbeiten. Die Architekturentscheidung betrifft die Frage, wie die Engine an diese Frontends angebunden wird.
 
 **Count:** 🔴 0 · 🟡 1 · 🟢 0
 

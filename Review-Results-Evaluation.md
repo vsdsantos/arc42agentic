@@ -34,7 +34,6 @@ Reproduce with `python3 .agents/skills/arc42-review-format/scripts/check_review.
 
 **Review claims proven false**
 
-- **ADR 09-01 body is in English:** Its body text is German, merely written without umlauts; only the headings are English. Claimed in [FullReviewResultFilesOpus55.md](FullReviewResultFilesOpus55.md).
 - **The opening book depends on move search:** In diagram 5.6, it is connected to the engine port, not move search. Also claimed in [FullReviewResultFilesOpus55.md](FullReviewResultFilesOpus55.md).
 
 The other five reviews contain no claim proven false.
@@ -76,8 +75,8 @@ None of the reviews found that `setSuche` is missing from 5.4.
 | Words | 10,821 | 7,158 | 6,837 | 6,826 | 4,653 | 13,772 |
 | Links, of which broken | 134, 0 | 153, 0 | 111, 0 | 122, 0 | 89, 0 | 147, 0 |
 | `#L` line anchors, of which beyond EOF | 125, 2 | 50, 0 | 0 | 80, 0 | 0 | 104, 0 |
-| Quoted passages | 180 | 45 | 24 | 17 | 37 | 87 |
-| Of which without a literal match* | 11 (6%) | 17 (38%) | 7 (29%) | 5 (29%) | 3 (8%) | 15 (17%) |
+| Quoted passages | 179 | 46 | 22 | 17 | 37 | 84 |
+| Of which without a literal match* | 123 (69%) | 26 (57%) | 11 (50%) | 9 (53%) | 19 (51%) | 30 (36%) |
 | Findings without a proposal | 0 | 0 | 0 | 0 | 11 | 0 |
 | Totals match | yes | yes | yes | yes | yes | yes |
 
@@ -90,12 +89,12 @@ Opus Graph includes suggested numerical targets, such as an 80% win rate or two 
 1. **[FullReviewResultGraphOpus55.md](FullReviewResultGraphOpus55.md)**
    - Correctness: No false claims, but three of the six critical findings are overstated, and six new ADRs are requested.
    - Completeness: Highest. Covers A, B, and C, as well as alpha-beta in 5.7, W05 versus ADR 9.2, E01/E02, typos, “Fisher,” and the S6/S7 opening-book lookup.
-   - Precision: Best. Each finding has a quotation and line anchor; of 125 anchors, two are off by one line; only 6% of quotations are inaccurate.
+   - Precision: Best. Each finding has a quotation and line anchor; of 125 anchors, two are off by one line; 69% of quotations are inaccurate under the refreshed checker metrics.
    - Weaknesses: 86 findings, including 72 warnings (noise), and example values that are not marked as assumptions.
 2. **[FullReviewResultGraphGPT61Sol.md](FullReviewResultGraphGPT61Sol.md)**
    - Correctness: Best. Exactly A, B, and C are rated critical. The review explains why it downgraded five specialist-agent notes and explicitly says missing graph edges are not evidence.
    - Completeness: Covers A, B, and C fully, but only 2 of 9 secondary findings.
-   - Precision: No invented values (`TODO`); verification against the source files is stated. However, there are no line anchors and 29% of quotations are inaccurate.
+   - Precision: No invented values (`TODO`); verification against the source files is stated. However, there are no line anchors and 50% of quotations are inaccurate under the refreshed checker metrics.
 3. **[FullReviewResultGraphSonnet55.md](FullReviewResultGraphSonnet55.md)**
    - Covers B and C, but treats A only as a warning (“tension”). It does not challenge the statement in 11.2 that there are “no consequences for correctness.”
    - Counts B and C as three critical findings with the same root cause; playing strength is overstated.
@@ -107,8 +106,8 @@ Opus Graph includes suggested numerical targets, such as an 80% win rate or two 
    - Detailed and accurate on points such as the cancellation event contract and a protected method in a diagram; includes 104 line anchors.
    - Treats B and C only as a risk gap in S11 and rates the FIDE contradiction as a warning. Overstates the measurability of playing strength.
 6. **[FullReviewResultFilesOpus55.md](FullReviewResultFilesOpus55.md)**
-   - Two findings are demonstrably false (English body text in 09-01; opening book connected to move search).
-   - Claims that section diagrams were reviewed, but says the conflict analysis did not evaluate diagrams. 38% of quotations have no literal match. B is only a warning, and C is only a warning about missing validation.
+   - One finding is demonstrably false (opening book connected to move search).
+   - Claims that section diagrams were reviewed, but says the conflict analysis did not evaluate diagrams. 57% of quotations have no literal match under the refreshed checker metrics. B is only a warning, and C is only a warning about missing validation.
 
 The top two are close. Those who value calibration more than depth may rank GPT Graph first.
 
@@ -123,8 +122,8 @@ The top two are close. Those who value calibration more than depth may rank GPT 
 | B rated critical as a contradiction | 3 of 3 | 0 of 3 | Clear graph advantage |
 | C rated critical (as a contradiction or missing risk) | 3 of 3 | 1 of 3 | Graph advantage |
 | A (FIDE) rated critical | 2 of 3 | 2 of 3 | Equal |
-| Demonstrably false claims | 0 | 2 (one review) | Slight graph advantage |
-| Quotations without a literal match | Opus 6%, GPT 29%, Sonnet 8% | Opus 38%, GPT 29%, Sonnet 17% | Graph advantage for Opus and Sonnet; equal for GPT |
+| Demonstrably false claims | 0 | 1 (one review) | Slight graph advantage |
+| Quotations without a literal match | Opus 69%, GPT 50%, Sonnet 51% | Opus 57%, GPT 53%, Sonnet 36% | File advantage for Opus and Sonnet; Graph advantage for GPT |
 | Secondary findings out of 9 | 6 / 2 / 4 | 2 / 5 / 6 | Model-dependent; similar overall (12 versus 13) |
 | `#L` line anchors | Opus 125, GPT 0, Sonnet 0 | Opus 50, GPT 80, Sonnet 104 | Graph disadvantage for GPT and Sonnet |
 | Share of justified critical findings | 9 of 13 (69%) | 3 of 5 (60%) | No clear difference |

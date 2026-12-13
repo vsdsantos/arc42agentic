@@ -421,7 +421,7 @@ The thresholds are proposals for discussion, not existing requirements.
 **Finding:** The images use English terms, contrary to language convention 2.3. The images have no graph nodes.
 
 **Suggested change:**
-> Pieces: Pawn = pawn, Bishop = bishop, Knight = knight, Rook = rook, Queen = queen, King = king. Board: Square = square, Ranks = ranks (1–8), Files = files (a–h).
+> Teile: Bauer = pawn, Läufer = bishop, Springer = knight, Turm = rook, Dame = queen, König = king. Brett: Feld = square, Reihen = ranks (1–8), Linien = files (a–h).
 
 ## Cross-Section Conflicts
 
