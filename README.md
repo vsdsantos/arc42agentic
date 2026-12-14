@@ -82,9 +82,23 @@ mkdir -p .github
 ln -s .agents .github/agents
 ```
 
+### Option C — Oh My Pi plugin
+
+Install [Oh My Pi](https://github.com/can1357/oh-my-pi), then install this repository as a user-scoped plugin (Git is required):
+
+```bash
+omp plugin install github:vsdsantos/arc42agentic
+```
+
+In an existing session, run `/reload-plugins`. The plugin provides the 24 arc42 subagents and 17 skills, including the graph scripts. Check `/agents` and `/extensions` to see what was loaded. To develop from a local checkout, use `omp plugin link /path/to/arc42agentic`; changes to generated resources take effect after `/reload-plugins`.
+
+Ask the main session to delegate to a named agent, for example: "Use `arc42-review` to review `docs/architecture` in file mode." Specify the documentation path and analysis mode up front: subagents cannot ask the user directly. To let a review orchestrator delegate to section and conflict agents, set `task.maxRecursionDepth` to at least `2` in OMP settings. Writing agents also run as subagents, so relay their questions and answers through the main session.
+
+The canonical sources remain under `.agents/`. After changing an agent or skill, run `python3 tools/sync_omp_plugin.py` and commit the updated `agents/` and `skills/` resources. Run `python3 tools/sync_omp_plugin.py --check` to detect missing, stale, or obsolete generated files; remove obsolete generated files manually before regenerating.
+
 ## Usage
 
-Select the desired agent in GitHub Copilot. Do not delegate through `@arc42-review`: Copilot currently supports only one level of delegation, otherwise the subagents run sequentially in the same context.
+In GitHub Copilot, select the desired agent. Do not delegate through `@arc42-review`: Copilot currently supports only one level of delegation, otherwise the subagents run sequentially in the same context. For Oh My Pi, see [Option C](#option-c--oh-my-pi-plugin).
 
 ### Using graph or file mode
 
@@ -106,7 +120,7 @@ Force a rebuild by saying “rebuild the graph” or “ignore the cache” in y
 
 **Prerequisites.** Building requires Python 3 (standard library only) and terminal execution. If either is unavailable, the agent writes the GraphML and manifest directly according to the schema and notes that validation was not run. File mode requires neither.
 
-**Build and validate a graph manually.** This is useful for creating or checking a graph independently of a review. With an APM installation, skills are under `.github/skills/` instead of `.agents/skills/`:
+**Build and validate a graph manually.** This is useful for creating or checking a graph independently of a review. With an APM installation, skills are under `.github/skills/` instead of `.agents/skills/`. For an Oh My Pi installation, use the installed `arc42-knowledge-graph` skill directory shown in `/extensions` in place of `.agents/skills/arc42-knowledge-graph`:
 
 ```bash
 # Convert an extraction (JSON) into a graph; --doc can be a directory or a single file

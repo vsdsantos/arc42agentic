@@ -1,0 +1,150 @@
+{
+  "$comment": "Machine-readable contract for arc42 knowledge graphs. Source of truth for vocabulary, required attributes, edge signatures, and evidence rules. Read by scripts/validate_graph.py; the tables in SKILL.md describe the same contract in prose.",
+  "schema_version": "1.0.0",
+
+  "graphml": {
+    "namespace": "http://graphml.graphdrawing.org/xmlns",
+    "graph_id": "Arc42KnowledgeGraph",
+    "edgedefault": "directed",
+    "keys": {
+      "node": {
+        "d0": {"name": "label", "type": "string", "required": true},
+        "d1": {"name": "type", "type": "string", "required": true},
+        "d2": {"name": "section", "type": "string", "required": true},
+        "d3": {"name": "description", "type": "string", "required": true},
+        "d4": {"name": "status", "type": "string", "required": true},
+        "d5": {"name": "priority", "type": "string", "required": true},
+        "d6": {"name": "category", "type": "string", "required": true},
+        "d7": {"name": "source_file", "type": "string", "required": true},
+        "d8": {"name": "source_anchor", "type": "string", "required": true},
+        "d9": {"name": "changed", "type": "boolean", "required": false},
+        "d10": {"name": "change_type", "type": "string", "required": false}
+      },
+      "edge": {
+        "e0": {"name": "label", "type": "string", "required": true},
+        "e1": {"name": "description", "type": "string", "required": true},
+        "e2": {"name": "evidence", "type": "string", "required": true},
+        "e3": {"name": "changed", "type": "boolean", "required": false}
+      }
+    },
+    "edge_id_pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+  },
+
+  "id_patterns": {
+    "node": "^s\\d{2}-[a-z0-9]+(-[a-z0-9]+)*$",
+    "community": "^c-(s\\d{2}|qs|sd|cc|cb|vc|ke|rq)$"
+  },
+
+  "provenance_required": ["label", "section", "source_file", "source_anchor"],
+  "section_attribute_pattern": "^\\d{1,2}([._ -].*)?$",
+  "doc_extensions": [".md", ".markdown", ".adoc", ".asciidoc", ".rst"],
+  "evidence_values": ["explicit", "structural", "inferred"],
+  "explicit_description_markers": ["„", "“", "\"", "»", "«", "→", "->", "see ", "table", "section", "chapter", "ADR", "siehe", "Tabelle", "Abschnitt", "Kapitel"],
+
+  "node_types": {
+    "Requirement":         {"sections": [1],  "required": ["description"]},
+    "QualityGoal":         {"sections": [1],  "required": ["description", "priority"],
+                            "patterns": {"priority": "^[1-9][0-9]*$"}},
+    "Stakeholder":         {"sections": [1],  "required": ["description", "category"]},
+    "Constraint":          {"sections": [2],  "required": ["description", "category"],
+                            "enums": {"category": ["technisch", "organisatorisch", "konvention"]}},
+    "ExternalPartner":     {"sections": [3],  "required": ["description", "category"],
+                            "enums": {"category": ["mensch", "system"]}},
+    "StrategyApproach":    {"sections": [4],  "required": ["description"],
+                            "patterns": {"priority": "^[1-9][0-9]*$"}},
+    "BuildingBlock":       {"sections": [5],  "required": ["description", "priority", "category"],
+                            "enums": {"category": ["blackbox", "whitebox"]},
+                            "patterns": {"priority": "^[1-9]$"}},
+    "InternalInterface":   {"sections": [5],  "required": ["description"]},
+    "RuntimeScenario":     {"sections": [6],  "required": ["description", "category"],
+                            "enums": {"category": ["normal", "fehler", "betrieb"]}},
+    "InfrastructureNode":  {"sections": [7],  "required": ["description", "priority"],
+                            "patterns": {"priority": "^[1-9]$"}},
+    "CrossCuttingConcept": {"sections": [8],  "required": ["description", "category"],
+                            "suggested": {"category": ["muster", "regel", "prinzip", "domänenmodell"]}},
+    "DomainModelElement":  {"sections": [8],  "required": ["description"]},
+    "ArchitectureDecision":{"sections": [9],  "required": ["description", "status", "source_anchor"],
+                            "enums": {"status": ["proposed", "accepted", "deprecated", "superseded"]}},
+    "QualityScenario":     {"sections": [10], "required": ["description", "category"],
+                            "enums": {"category": ["usage", "change", "fault"]}},
+    "Risk":                {"sections": [11], "required": ["description", "priority", "category"],
+                            "enums": {"priority": ["hoch", "mittel", "niedrig", "nicht angegeben"]},
+                            "$comment": "Examples on examples.arc42.org usually do not rate risks; where they do, they use Low/Medium/High (docToolchain: probability × impact → priority; NFDI4Earth: high/medium/low). Use only a rating stated in the documentation; otherwise use 'not specified'. Record probability and impact in description."},
+    "Mitigation":          {"sections": [11], "required": ["description"]},
+    "GlossaryTerm":        {"sections": [12], "required": ["description"]},
+    "System":              {"sections": [0],  "required": ["description"]},
+    "Community":           {"sections": [],   "required": ["label", "description"], "provenance": false}
+  },
+
+  "edge_types": {
+    "addresses":         {"source": ["StrategyApproach"], "target": ["QualityGoal"], "evidence": ["explicit", "inferred"]},
+    "concretizes":       {"source": ["QualityScenario"], "target": ["QualityGoal"], "evidence": ["explicit", "inferred"]},
+    "realizes":          {"source": ["ArchitectureDecision"], "target": ["StrategyApproach"], "evidence": ["explicit", "inferred"]},
+    "supersedes":        {"source": ["ArchitectureDecision"], "target": ["ArchitectureDecision"], "evidence": ["explicit"]},
+    "constrains":        {"source": ["Constraint"], "target": ["StrategyApproach", "CrossCuttingConcept", "ArchitectureDecision", "BuildingBlock"], "evidence": ["explicit", "inferred"]},
+    "communicates_with": {"source": ["ExternalPartner", "BuildingBlock"], "target": ["BuildingBlock", "ExternalPartner"], "bidirectional": true, "evidence": ["explicit", "inferred"]},
+    "contains":          {"source": ["BuildingBlock"], "target": ["BuildingBlock"], "evidence": ["structural", "explicit"]},
+    "provides":          {"source": ["BuildingBlock"], "target": ["InternalInterface"], "evidence": ["explicit", "inferred"]},
+    "consumes":          {"source": ["BuildingBlock"], "target": ["InternalInterface"], "evidence": ["explicit", "inferred"]},
+    "involves":          {"source": ["RuntimeScenario"], "target": ["BuildingBlock"], "evidence": ["explicit", "inferred"]},
+    "deployed_on":       {"source": ["BuildingBlock"], "target": ["InfrastructureNode"], "evidence": ["explicit", "inferred"]},
+    "refines":           {"source": ["InfrastructureNode"], "target": ["InfrastructureNode"], "evidence": ["structural", "explicit"]},
+    "affects":           {"source": ["CrossCuttingConcept"], "target": ["BuildingBlock"], "evidence": ["explicit", "inferred"]},
+    "models":            {"source": ["CrossCuttingConcept"], "target": ["DomainModelElement"], "evidence": ["explicit", "inferred"]},
+    "based_on":          {"source": ["CrossCuttingConcept"], "target": ["ArchitectureDecision"], "evidence": ["explicit", "inferred"]},
+    "requires_concept":  {"source": ["ArchitectureDecision"], "target": ["CrossCuttingConcept"], "evidence": ["explicit", "inferred"]},
+    "threatens":         {"source": ["Risk"], "target": ["QualityGoal"], "evidence": ["explicit", "inferred"]},
+    "mitigates":         {"source": ["Risk", "Mitigation"], "target": ["StrategyApproach", "QualityScenario", "BuildingBlock"], "evidence": ["explicit", "inferred"]},
+    "contradicts":       {"source": ["Risk", "Mitigation"], "target": ["QualityScenario"], "evidence": ["explicit", "inferred"]},
+    "defines_term_for":  {"source": ["GlossaryTerm"], "target": ["*"], "evidence": ["explicit", "inferred"]},
+    "references":        {"source": ["*"], "target": ["*"], "evidence": ["explicit", "inferred"]},
+    "member_of":         {"source": ["*"], "target": ["Community"], "evidence": ["structural"]}
+  },
+
+  "communities": {
+    "sections": {
+      "c-s00": {"section": 0, "required": false, "label": "Section 0: Overview"},
+      "c-s01": {"section": 1, "required": true, "label": "Section 1: Introduction and Goals"},
+      "c-s02": {"section": 2, "required": true, "label": "Section 2: Constraints"},
+      "c-s03": {"section": 3, "required": true, "label": "Section 3: Context and Scope"},
+      "c-s04": {"section": 4, "required": true, "label": "Section 4: Solution Strategy"},
+      "c-s05": {"section": 5, "required": true, "label": "Section 5: Building Block View"},
+      "c-s06": {"section": 6, "required": true, "label": "Section 6: Runtime View"},
+      "c-s07": {"section": 7, "required": true, "label": "Section 7: Deployment View"},
+      "c-s08": {"section": 8, "required": true, "label": "Section 8: Cross-cutting Concepts"},
+      "c-s09": {"section": 9, "required": true, "label": "Section 9: Architecture Decisions"},
+      "c-s10": {"section": 10, "required": true, "label": "Section 10: Quality Requirements"},
+      "c-s11": {"section": 11, "required": true, "label": "Section 11: Risks and Technical Debt"},
+      "c-s12": {"section": 12, "required": true, "label": "Section 12: Glossary"}
+    },
+    "conflict_dimensions": {
+      "c-qs": {"sections": [1, 4, 10], "label": "Quality thread (S1 ↔ S4 ↔ S10)"},
+      "c-sd": {"sections": [4, 9], "label": "Strategy ↔ decisions (S4 ↔ S9)"},
+      "c-cc": {"sections": [2, 4, 8, 9], "label": "Constraint compliance (S2 ↔ S4/S8/S9)"},
+      "c-cb": {"sections": [3, 5], "label": "Context ↔ building blocks (S3 ↔ S5)"},
+      "c-vc": {"sections": [5, 6, 7], "label": "View consistency (S5 ↔ S6 ↔ S7)"},
+      "c-ke": {"sections": [8, 9], "label": "Concepts ↔ decisions (S8 ↔ S9)"},
+      "c-rq": {"sections": [1, 10, 11], "label": "Risks ↔ quality (S11 ↔ S1/S10)"}
+    }
+  },
+
+  "extraction": {
+    "$comment": "Intermediate format written by the model and converted to GraphML and a manifest by scripts/build_graph.py. The script generates communities, member_of edges, edge IDs, hashes, and the manifest.",
+    "node_fields": {
+      "required": ["id", "type", "label", "section", "description", "source_file", "source_anchor"],
+      "optional": ["status", "priority", "category"]
+    },
+    "edge_fields": {
+      "required": ["source", "target", "label", "evidence", "description"],
+      "optional": []
+    },
+    "top_level": ["nodes", "edges"],
+    "forbidden_node_types": ["Community"],
+    "forbidden_edge_labels": ["member_of"]
+  },
+
+  "manifest": {
+    "top_level_required": ["doc_path", "graph", "files"],
+    "file_entry_required": ["sha256", "nodes", "edges"]
+  }
+}
